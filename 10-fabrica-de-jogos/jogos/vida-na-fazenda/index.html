@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Vida na Fazenda — Fábrica de Jogos INEMA</title>
+<style>
+  :root { --amarelo:#FACC15; --preto:#0c0c10; --texto:#f5f5f5; --verde:#22c55e }
+  /* a página rola (para o painel INEMA.CLUB embaixo), mas o jogo fica fixo atrás */
+  html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
+  html,body { margin:0; background:#7ccf5a; color:var(--texto);
+              touch-action:pan-y; user-select:none; -webkit-user-select:none; font-family:system-ui,-apple-system,"Segoe UI",sans-serif }
+  /* só o canvas trava o gesto: arrastar nos canteiros não rola a página */
+  #c { display:block; position:fixed; inset:0; width:100vw; height:100vh; touch-action:none }
+  /* ---- barra do topo (moedas, nível, missão, celeiro) ---- */
+  #topo { position:fixed; top:8px; left:8px; right:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:stretch; z-index:2 }
+  .chip { background:rgba(12,12,16,.82); border:2px solid var(--preto); border-radius:12px; padding:5px 10px;
+          font-weight:800; font-size:clamp(13px,1.9vw,17px); display:flex; align-items:center; gap:6px; white-space:nowrap }
+  #c-moedas { color:var(--amarelo); font-size:clamp(17px,2.6vw,24px); min-width:86px }
+  #c-nivel { flex-direction:column; align-items:stretch; gap:3px; min-width:96px }
+  .barra { height:8px; background:#333; border-radius:99px; overflow:hidden }
+  .barra > i { display:block; height:100%; width:0; background:var(--amarelo); transition:width .25s }
+  #c-missao { flex:1 1 200px; flex-direction:column; align-items:stretch; gap:3px; min-width:0 }
+  #c-missao b { overflow:hidden; text-overflow:ellipsis }
+  #c-missao .barra > i { background:var(--verde) }
+  #c-missao.feita { background:#166534 }
+  .mini { background:rgba(12,12,16,.82); color:#fff; border:2px solid var(--preto); border-radius:12px; font-size:18px;
+          width:42px; cursor:pointer; padding:0 }
+  #celeiro { flex-basis:100%; display:flex; gap:5px; overflow:hidden; font-size:clamp(12px,1.7vw,15px) }
+  #celeiro span { background:rgba(255,255,255,.88); color:#1c1917; border:2px solid var(--preto); border-radius:99px;
+                  padding:1px 8px; font-weight:800; white-space:nowrap }
+  /* ---- barra de sementes (embaixo) ---- */
+  #sementes { position:fixed; left:8px; right:8px; bottom:61px; display:flex; gap:6px; justify-content:center; z-index:2 }
+  .sem { flex:1 1 0; max-width:130px; min-width:0; background:#fff8e1; color:#1c1917; border:3px solid var(--preto);
+         border-radius:14px; box-shadow:0 4px 0 var(--preto); padding:4px 2px; cursor:pointer; font-weight:800;
+         display:flex; flex-direction:column; align-items:center; line-height:1.1; font-size:clamp(11px,1.6vw,14px) }
+  .sem .e { font-size:clamp(22px,3.4vw,30px) }
+  .sem.sel { background:var(--amarelo); transform:translateY(-5px); box-shadow:0 9px 0 var(--preto) }
+  .sem.bloq { background:#9ca3af; color:#374151; cursor:default }
+  /* ---- telas (início, criar) ---- */
+  .btn { background:var(--amarelo); color:#1a1206; border:0; border-radius:12px; font-weight:800;
+         padding:12px 16px; font-size:clamp(14px,2vw,17px); cursor:pointer; box-shadow:0 4px 0 #a16207 }
+  .btn.sec { background:#1f2937; color:#fff; box-shadow:0 4px 0 #000 }
+  #tela { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(12,12,16,.86); z-index:5 }
+  #tela .caixa { max-width:560px; width:calc(100% - 32px); max-height:calc(100% - 32px); overflow:auto; text-align:center;
+                 padding:20px; border:1px solid #333; border-radius:16px; background:#14141b; box-sizing:border-box }
+  #tela h1 { margin:.2em 0; font-size:clamp(28px,6vw,46px); color:var(--amarelo) }
+  #tela p { line-height:1.45; color:#d4d4d8 }
+  #tela .linha { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px }
+  #aviso { position:fixed; left:50%; top:45%; transform:translateX(-50%); background:#000d; padding:9px 15px; border-radius:12px;
+           font-weight:800; pointer-events:none; opacity:0; transition:opacity .3s; z-index:4; text-align:center;
+           font-size:clamp(14px,2.2vw,18px); max-width:90vw }
+  #banner { position:fixed; left:50%; top:38%; transform:translate(-50%,-50%) scale(0); z-index:4; pointer-events:none;
+            background:var(--amarelo); color:var(--preto); border:4px solid var(--preto); border-radius:20px; padding:14px 22px;
+            text-align:center; font-weight:900; font-size:clamp(20px,4vw,34px); box-shadow:0 8px 0 var(--preto);
+            transition:transform .35s cubic-bezier(.3,1.6,.5,1); max-width:86vw }
+  #banner small { display:block; font-size:clamp(13px,2vw,17px); font-weight:700; margin-top:4px }
+  #banner.on { transform:translate(-50%,-50%) scale(1) }
+  #dedo { position:fixed; width:44px; height:44px; margin:-8px 0 0 -14px; font-size:38px; pointer-events:none; z-index:6;
+          filter:drop-shadow(0 3px 2px #0008); transition:transform .1s }
+  #dedo.toca { transform:scale(.8) }
+  #rodape { position:fixed; left:0; right:0; text-align:center; bottom:47px; font-size:10px; color:#ffffffaa; pointer-events:none; z-index:1 }
+  .hidden { display:none !important }
+  pre { text-align:left; background:#0b0b0f; padding:10px; border-radius:10px; overflow:auto; max-height:32vh; font-size:12px; white-space:pre-wrap }
+
+  /* ---------- painel INEMA.CLUB embaixo do jogo (deslize a tela para cima) ---------- */
+  #rolagem { position:relative; z-index:4; pointer-events:none }
+  #espaco { height:calc(100vh - 46px); height:calc(100dvh - 46px) }
+  #painel { pointer-events:auto; background:var(--preto); touch-action:pan-y; text-align:center; padding-bottom:28px }
+  #puxador { display:block; width:100%; height:46px; border:0; background:var(--amarelo); color:#1a1206; cursor:pointer;
+             font:800 clamp(14px,3.8vw,18px)/46px Sora,system-ui,sans-serif; box-shadow:0 -4px 14px #0008 }
+  #painel .faixa-g { background:var(--amarelo); color:#1a1206; font:800 clamp(24px,7vw,44px)/1.15 Sora,system-ui,sans-serif;
+                     padding:22px 16px 26px; border-top:4px solid var(--preto) }
+  #painel .faixa-g b { display:inline-block; background:var(--preto); color:var(--amarelo); padding:2px 14px; border-radius:10px; margin-top:8px }
+  #painel .qr-g { display:inline-block; background:#fff; color:#111; border-radius:16px; padding:14px 14px 10px; margin:22px 16px 10px }
+  #painel .qr-g svg { width:min(64vw,260px); height:auto; display:block }
+  #painel .qr-g p { margin:8px 0 0; font-weight:800 }
+  #painel .acoes-p { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:12px 16px }
+  #painel .txt-p { color:#d4d4d8; max-width:520px; margin:10px auto 0; padding:0 16px; line-height:1.5 }
+  #painel a { color:var(--amarelo) }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="topo">
+  <div class="chip" id="c-moedas">🪙 0</div>
+  <div class="chip" id="c-nivel"><span id="t-nivel">Nível 1</span><div class="barra"><i id="b-xp"></i></div></div>
+  <div class="chip" id="c-missao"><b id="t-missao">…</b><div class="barra"><i id="b-missao"></i></div></div>
+  <button class="mini" id="b-som" title="Som">🔊</button>
+  <button class="mini" id="b-menu" title="Menu">☰</button>
+  <div id="celeiro"></div>
+</div>
+<div id="sementes"></div>
+<div id="aviso"></div>
+<div id="banner"></div>
+<div id="dedo" class="hidden">👆</div>
+<div id="rodape">Fábrica de Jogos INEMA · v0.2.0</div>
+<!-- faixa amarela fixa embaixo; ao tocar nela (ou deslizar a tela para cima) aparece o painel INEMA.CLUB -->
+<div id="rolagem">
+  <div id="espaco"></div>
+  <div id="painel">
+    <button id="puxador">⬆ INEMA.CLUB · Jogue no seu celular</button>
+    <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>INEMA.CLUB</b></div>
+    <div class="qr-g"><div id="qr-painel"></div><p>📱 Jogue no seu celular</p></div>
+    <div class="acoes-p">
+      <button class="btn" id="p-baixar">⬇ Baixar o jogo</button>
+      <button class="btn" id="p-voltar">⬆ Voltar ao jogo</button>
+    </div>
+    <p class="txt-p">Baixe o jogo, abra num editor de texto e mude o <b>CONFIG</b>: sementes, preços, animais e máquinas.
+      Depois peça para uma IA criar plantações, bichos e receitas novas para a sua fazenda.
+      Mais jogos na <a href="../../">Fábrica de Jogos INEMA</a> · cursos grátis em <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a></p>
+  </div>
+</div>
+<div id="tela"><div class="caixa" id="tela-conteudo"></div></div>
+<!-- QR code com o endereço do jogo (vem do arquivo qr-jogo.svg; fica aqui dentro para funcionar sem internet) -->
+<template id="tpl-qr"><svg version="1.1" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM10,2H11V3H10zM11,2H12V3H11zM12,2H13V3H12zM14,2H15V3H14zM16,2H17V3H16zM17,2H18V3H17zM18,2H19V3H18zM20,2H21V3H20zM21,2H22V3H21zM22,2H23V3H22zM25,2H26V3H25zM26,2H27V3H26zM30,2H31V3H30zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM35,2H36V3H35zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM2,3H3V4H2zM8,3H9V4H8zM10,3H11V4H10zM14,3H15V4H14zM19,3H20V4H19zM20,3H21V4H20zM22,3H23V4H22zM25,3H26V4H25zM26,3H27V4H26zM27,3H28V4H27zM28,3H29V4H28zM32,3H33V4H32zM38,3H39V4H38zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM11,4H12V5H11zM13,4H14V5H13zM17,4H18V5H17zM22,4H23V5H22zM27,4H28V5H27zM28,4H29V5H28zM29,4H30V5H29zM30,4H31V5H30zM32,4H33V5H32zM34,4H35V5H34zM35,4H36V5H35zM36,4H37V5H36zM38,4H39V5H38zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM14,5H15V6H14zM16,5H17V6H16zM17,5H18V6H17zM19,5H20V6H19zM21,5H22V6H21zM22,5H23V6H22zM24,5H25V6H24zM26,5H27V6H26zM27,5H28V6H27zM30,5H31V6H30zM32,5H33V6H32zM34,5H35V6H34zM35,5H36V6H35zM36,5H37V6H36zM38,5H39V6H38zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM11,6H12V7H11zM14,6H15V7H14zM15,6H16V7H15zM16,6H17V7H16zM17,6H18V7H17zM19,6H20V7H19zM21,6H22V7H21zM23,6H24V7H23zM26,6H27V7H26zM27,6H28V7H27zM28,6H29V7H28zM29,6H30V7H29zM30,6H31V7H30zM32,6H33V7H32zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM38,6H39V7H38zM2,7H3V8H2zM8,7H9V8H8zM12,7H13V8H12zM13,7H14V8H13zM17,7H18V8H17zM20,7H21V8H20zM21,7H22V8H21zM22,7H23V8H22zM28,7H29V8H28zM30,7H31V8H30zM32,7H33V8H32zM38,7H39V8H38zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM30,8H31V9H30zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM35,8H36V9H35zM36,8H37V9H36zM37,8H38V9H37zM38,8H39V9H38zM10,9H11V10H10zM11,9H12V10H11zM13,9H14V10H13zM14,9H15V10H14zM15,9H16V10H15zM19,9H20V10H19zM22,9H23V10H22zM24,9H25V10H24zM26,9H27V10H26zM30,9H31V10H30zM2,10H3V11H2zM4,10H5V11H4zM5,10H6V11H5zM7,10H8V11H7zM8,10H9V11H8zM9,10H10V11H9zM11,10H12V11H11zM13,10H14V11H13zM16,10H17V11H16zM17,10H18V11H17zM18,10H19V11H18zM19,10H20V11H19zM20,10H21V11H20zM21,10H22V11H21zM23,10H24V11H23zM25,10H26V11H25zM28,10H29V11H28zM30,10H31V11H30zM32,10H33V11H32zM35,10H36V11H35zM37,10H38V11H37zM38,10H39V11H38zM3,11H4V12H3zM4,11H5V12H4zM5,11H6V12H5zM6,11H7V12H6zM12,11H13V12H12zM16,11H17V12H16zM17,11H18V12H17zM18,11H19V12H18zM20,11H21V12H20zM21,11H22V12H21zM22,11H23V12H22zM25,11H26V12H25zM27,11H28V12H27zM30,11H31V12H30zM33,11H34V12H33zM35,11H36V12H35zM36,11H37V12H36zM37,11H38V12H37zM5,12H6V13H5zM6,12H7V13H6zM7,12H8V13H7zM8,12H9V13H8zM9,12H10V13H9zM10,12H11V13H10zM13,12H14V13H13zM16,12H17V13H16zM17,12H18V13H17zM19,12H20V13H19zM20,12H21V13H20zM23,12H24V13H23zM24,12H25V13H24zM25,12H26V13H25zM27,12H28V13H27zM30,12H31V13H30zM31,12H32V13H31zM32,12H33V13H32zM33,12H34V13H33zM34,12H35V13H34zM35,12H36V13H35zM4,13H5V14H4zM6,13H7V14H6zM9,13H10V14H9zM10,13H11V14H10zM11,13H12V14H11zM12,13H13V14H12zM14,13H15V14H14zM17,13H18V14H17zM20,13H21V14H20zM21,13H22V14H21zM22,13H23V14H22zM26,13H27V14H26zM27,13H28V14H27zM29,13H30V14H29zM31,13H32V14H31zM34,13H35V14H34zM35,13H36V14H35zM36,13H37V14H36zM4,14H5V15H4zM6,14H7V15H6zM8,14H9V15H8zM10,14H11V15H10zM11,14H12V15H11zM14,14H15V15H14zM19,14H20V15H19zM26,14H27V15H26zM27,14H28V15H27zM28,14H29V15H28zM31,14H32V15H31zM32,14H33V15H32zM34,14H35V15H34zM35,14H36V15H35zM36,14H37V15H36zM37,14H38V15H37zM38,14H39V15H38zM2,15H3V16H2zM4,15H5V16H4zM5,15H6V16H5zM6,15H7V16H6zM7,15H8V16H7zM10,15H11V16H10zM12,15H13V16H12zM14,15H15V16H14zM17,15H18V16H17zM18,15H19V16H18zM19,15H20V16H19zM21,15H22V16H21zM23,15H24V16H23zM28,15H29V16H28zM29,15H30V16H29zM30,15H31V16H30zM31,15H32V16H31zM32,15H33V16H32zM33,15H34V16H33zM34,15H35V16H34zM35,15H36V16H35zM37,15H38V16H37zM38,15H39V16H38zM2,16H3V17H2zM6,16H7V17H6zM7,16H8V17H7zM8,16H9V17H8zM11,16H12V17H11zM12,16H13V17H12zM14,16H15V17H14zM16,16H17V17H16zM18,16H19V17H18zM21,16H22V17H21zM23,16H24V17H23zM28,16H29V17H28zM30,16H31V17H30zM32,16H33V17H32zM34,16H35V17H34zM36,16H37V17H36zM37,16H38V17H37zM2,17H3V18H2zM4,17H5V18H4zM6,17H7V18H6zM9,17H10V18H9zM12,17H13V18H12zM13,17H14V18H13zM18,17H19V18H18zM21,17H22V18H21zM23,17H24V18H23zM25,17H26V18H25zM26,17H27V18H26zM28,17H29V18H28zM29,17H30V18H29zM30,17H31V18H30zM33,17H34V18H33zM34,17H35V18H34zM3,18H4V19H3zM4,18H5V19H4zM5,18H6V19H5zM6,18H7V19H6zM7,18H8V19H7zM8,18H9V19H8zM9,18H10V19H9zM11,18H12V19H11zM13,18H14V19H13zM18,18H19V19H18zM22,18H23V19H22zM23,18H24V19H23zM24,18H25V19H24zM25,18H26V19H25zM27,18H28V19H27zM35,18H36V19H35zM36,18H37V19H36zM37,18H38V19H37zM2,19H3V20H2zM3,19H4V20H3zM5,19H6V20H5zM7,19H8V20H7zM9,19H10V20H9zM13,19H14V20H13zM14,19H15V20H14zM16,19H17V20H16zM18,19H19V20H18zM22,19H23V20H22zM23,19H24V20H23zM24,19H25V20H24zM25,19H26V20H25zM26,19H27V20H26zM27,19H28V20H27zM29,19H30V20H29zM30,19H31V20H30zM32,19H33V20H32zM33,19H34V20H33zM36,19H37V20H36zM37,19H38V20H37zM38,19H39V20H38zM4,20H5V21H4zM5,20H6V21H5zM6,20H7V21H6zM7,20H8V21H7zM8,20H9V21H8zM11,20H12V21H11zM12,20H13V21H12zM15,20H16V21H15zM16,20H17V21H16zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM24,20H25V21H24zM27,20H28V21H27zM28,20H29V21H28zM29,20H30V21H29zM30,20H31V21H30zM31,20H32V21H31zM33,20H34V21H33zM36,20H37V21H36zM37,20H38V21H37zM38,20H39V21H38zM2,21H3V22H2zM4,21H5V22H4zM7,21H8V22H7zM14,21H15V22H14zM15,21H16V22H15zM19,21H20V22H19zM20,21H21V22H20zM21,21H22V22H21zM22,21H23V22H22zM24,21H25V22H24zM25,21H26V22H25zM29,21H30V22H29zM31,21H32V22H31zM32,21H33V22H32zM33,21H34V22H33zM34,21H35V22H34zM35,21H36V22H35zM37,21H38V22H37zM2,22H3V23H2zM3,22H4V23H3zM4,22H5V23H4zM8,22H9V23H8zM10,22H11V23H10zM15,22H16V23H15zM18,22H19V23H18zM19,22H20V23H19zM22,22H23V23H22zM23,22H24V23H23zM25,22H26V23H25zM28,22H29V23H28zM31,22H32V23H31zM33,22H34V23H33zM34,22H35V23H34zM38,22H39V23H38zM6,23H7V24H6zM7,23H8V24H7zM9,23H10V24H9zM10,23H11V24H10zM11,23H12V24H11zM12,23H13V24H12zM13,23H14V24H13zM14,23H15V24H14zM15,23H16V24H15zM16,23H17V24H16zM18,23H19V24H18zM19,23H20V24H19zM20,23H21V24H20zM21,23H22V24H21zM22,23H23V24H22zM23,23H24V24H23zM25,23H26V24H25zM27,23H28V24H27zM30,23H31V24H30zM35,23H36V24H35zM37,23H38V24H37zM6,24H7V25H6zM8,24H9V25H8zM12,24H13V25H12zM13,24H14V25H13zM14,24H15V25H14zM18,24H19V25H18zM20,24H21V25H20zM22,24H23V25H22zM25,24H26V25H25zM26,24H27V25H26zM27,24H28V25H27zM30,24H31V25H30zM32,24H33V25H32zM33,24H34V25H33zM3,25H4V26H3zM5,25H6V26H5zM6,25H7V26H6zM9,25H10V26H9zM15,25H16V26H15zM20,25H21V26H20zM21,25H22V26H21zM22,25H23V26H22zM26,25H27V26H26zM27,25H28V26H27zM28,25H29V26H28zM30,25H31V26H30zM31,25H32V26H31zM32,25H33V26H32zM34,25H35V26H34zM35,25H36V26H35zM36,25H37V26H36zM38,25H39V26H38zM2,26H3V27H2zM3,26H4V27H3zM4,26H5V27H4zM6,26H7V27H6zM8,26H9V27H8zM9,26H10V27H9zM11,26H12V27H11zM12,26H13V27H12zM15,26H16V27H15zM20,26H21V27H20zM22,26H23V27H22zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM31,26H32V27H31zM32,26H33V27H32zM34,26H35V27H34zM36,26H37V27H36zM38,26H39V27H38zM3,27H4V28H3zM7,27H8V28H7zM10,27H11V28H10zM11,27H12V28H11zM12,27H13V28H12zM14,27H15V28H14zM16,27H17V28H16zM18,27H19V28H18zM21,27H22V28H21zM23,27H24V28H23zM26,27H27V28H26zM27,27H28V28H27zM29,27H30V28H29zM30,27H31V28H30zM31,27H32V28H31zM32,27H33V28H32zM33,27H34V28H33zM34,27H35V28H34zM37,27H38V28H37zM38,27H39V28H38zM3,28H4V29H3zM6,28H7V29H6zM8,28H9V29H8zM10,28H11V29H10zM13,28H14V29H13zM15,28H16V29H15zM17,28H18V29H17zM18,28H19V29H18zM19,28H20V29H19zM20,28H21V29H20zM21,28H22V29H21zM22,28H23V29H22zM27,28H28V29H27zM31,28H32V29H31zM33,28H34V29H33zM35,28H36V29H35zM36,28H37V29H36zM37,28H38V29H37zM2,29H3V30H2zM5,29H6V30H5zM7,29H8V30H7zM9,29H10V30H9zM10,29H11V30H10zM11,29H12V30H11zM13,29H14V30H13zM15,29H16V30H15zM16,29H17V30H16zM18,29H19V30H18zM23,29H24V30H23zM24,29H25V30H24zM25,29H26V30H25zM28,29H29V30H28zM30,29H31V30H30zM31,29H32V30H31zM32,29H33V30H32zM33,29H34V30H33zM35,29H36V30H35zM37,29H38V30H37zM4,30H5V31H4zM6,30H7V31H6zM8,30H9V31H8zM9,30H10V31H9zM10,30H11V31H10zM16,30H17V31H16zM17,30H18V31H17zM23,30H24V31H23zM24,30H25V31H24zM25,30H26V31H25zM26,30H27V31H26zM27,30H28V31H27zM29,30H30V31H29zM30,30H31V31H30zM31,30H32V31H31zM32,30H33V31H32zM33,30H34V31H33zM34,30H35V31H34zM36,30H37V31H36zM38,30H39V31H38zM10,31H11V32H10zM11,31H12V32H11zM12,31H13V32H12zM14,31H15V32H14zM15,31H16V32H15zM17,31H18V32H17zM18,31H19V32H18zM19,31H20V32H19zM20,31H21V32H20zM22,31H23V32H22zM23,31H24V32H23zM24,31H25V32H24zM25,31H26V32H25zM26,31H27V32H26zM27,31H28V32H27zM28,31H29V32H28zM30,31H31V32H30zM34,31H35V32H34zM36,31H37V32H36zM38,31H39V32H38zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM7,32H8V33H7zM8,32H9V33H8zM10,32H11V33H10zM11,32H12V33H11zM13,32H14V33H13zM16,32H17V33H16zM17,32H18V33H17zM19,32H20V33H19zM22,32H23V33H22zM23,32H24V33H23zM24,32H25V33H24zM26,32H27V33H26zM27,32H28V33H27zM30,32H31V33H30zM32,32H33V33H32zM34,32H35V33H34zM36,32H37V33H36zM37,32H38V33H37zM38,32H39V33H38zM2,33H3V34H2zM8,33H9V34H8zM10,33H11V34H10zM11,33H12V34H11zM14,33H15V34H14zM15,33H16V34H15zM16,33H17V34H16zM21,33H22V34H21zM22,33H23V34H22zM24,33H25V34H24zM25,33H26V34H25zM29,33H30V34H29zM30,33H31V34H30zM34,33H35V34H34zM2,34H3V35H2zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM8,34H9V35H8zM11,34H12V35H11zM13,34H14V35H13zM20,34H21V35H20zM21,34H22V35H21zM23,34H24V35H23zM25,34H26V35H25zM26,34H27V35H26zM30,34H31V35H30zM31,34H32V35H31zM32,34H33V35H32zM33,34H34V35H33zM34,34H35V35H34zM35,34H36V35H35zM2,35H3V36H2zM4,35H5V36H4zM5,35H6V36H5zM6,35H7V36H6zM8,35H9V36H8zM10,35H11V36H10zM11,35H12V36H11zM13,35H14V36H13zM16,35H17V36H16zM17,35H18V36H17zM20,35H21V36H20zM21,35H22V36H21zM22,35H23V36H22zM25,35H26V36H25zM31,35H32V36H31zM32,35H33V36H32zM34,35H35V36H34zM36,35H37V36H36zM38,35H39V36H38zM2,36H3V37H2zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM8,36H9V37H8zM10,36H11V37H10zM11,36H12V37H11zM12,36H13V37H12zM14,36H15V37H14zM18,36H19V37H18zM19,36H20V37H19zM22,36H23V37H22zM23,36H24V37H23zM24,36H25V37H24zM25,36H26V37H25zM26,36H27V37H26zM29,36H30V37H29zM30,36H31V37H30zM31,36H32V37H31zM32,36H33V37H32zM34,36H35V37H34zM35,36H36V37H35zM2,37H3V38H2zM8,37H9V38H8zM11,37H12V38H11zM13,37H14V38H13zM14,37H15V38H14zM16,37H17V38H16zM18,37H19V38H18zM20,37H21V38H20zM22,37H23V38H22zM25,37H26V38H25zM26,37H27V38H26zM27,37H28V38H27zM31,37H32V38H31zM33,37H34V38H33zM34,37H35V38H34zM35,37H36V38H35zM36,37H37V38H36zM2,38H3V39H2zM3,38H4V39H3zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM7,38H8V39H7zM8,38H9V39H8zM10,38H11V39H10zM11,38H12V39H11zM12,38H13V39H12zM15,38H16V39H15zM16,38H17V39H16zM17,38H18V39H17zM18,38H19V39H18zM19,38H20V39H19zM20,38H21V39H20zM22,38H23V39H22zM24,38H25V39H24zM25,38H26V39H25zM26,38H27V39H26zM27,38H28V39H27zM28,38H29V39H28zM31,38H32V39H31zM34,38H35V39H34zM35,38H36V39H35zM36,38H37V39H36zM37,38H38V39H37zM38,38H39V39H38z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none" /></svg></template>
+
+<script>
+/* =====================================================================
+   VIDA NA FAZENDA — Fábrica de Jogos INEMA (versão 0.2.0)
+   ---------------------------------------------------------------------
+   QUER CRIAR A SUA VERSÃO? Comece mudando os valores do CONFIG abaixo.
+   Salve o arquivo e abra de novo no navegador para ver o efeito.
+   Depois, peça para uma IA: "neste jogo, adicione uma ovelha que dá lã..."
+   ===================================================================== */
+const CONFIG = {
+  titulo: "Vida na Fazenda",
+  moedasIniciais: 20,          // com quantas moedas você começa
+  presenteVizinho: 5,          // moedas que o vizinho dá se você ficar sem nada (assim ninguém fica preso)
+
+  // SEMENTES: preço da semente, preço de venda, tempo para crescer (segundos),
+  // XP ganho ao colher e o nível em que a semente aparece.
+  sementes: [
+    { id: "cenoura", nome: "Cenoura",         curto: "Cenoura", emoji: "🥕", preco: 1,  venda: 4,  tempo: 3, xp: 2,  nivel: 1 },
+    { id: "trigo",   nome: "Trigo",           curto: "Trigo",   emoji: "🌾", preco: 2,  venda: 5,  tempo: 4, xp: 3,  nivel: 2 },
+    { id: "milho",   nome: "Milho",           curto: "Milho",   emoji: "🌽", preco: 3,  venda: 9,  tempo: 5, xp: 4,  nivel: 3 },
+    { id: "morango", nome: "Morango",         curto: "Morango", emoji: "🍓", preco: 5,  venda: 15, tempo: 6, xp: 6,  nivel: 4 },
+    { id: "abobora", nome: "Abóbora gigante", curto: "Abóbora", emoji: "🎃", preco: 12, venda: 45, tempo: 9, xp: 15, nivel: 7 },
+  ],
+
+  // ANIMAIS: compre uma vez e eles produzem sozinhos a cada "tempo" segundos.
+  animais: [
+    { id: "galinha", nome: "Galinha", produto: "ovo",   preco: 30,  tempo: 5, nivel: 2 },
+    { id: "vaca",    nome: "Vaca",    produto: "leite", preco: 100, tempo: 7, nivel: 4 },
+    { id: "abelha",  nome: "Abelhas", produto: "mel",   preco: 120, tempo: 8, nivel: 6 },
+  ],
+
+  // MÁQUINAS: juntam ingredientes do celeiro e fazem um produto mais caro.
+  maquinas: [
+    { id: "padaria",    nome: "Padaria",    receita: { trigo: 1, ovo: 1 },     produto: "pao",     preco: 60,  tempo: 4, nivel: 3 },
+    { id: "sorveteria", nome: "Sorveteria", receita: { leite: 1, morango: 1 }, produto: "sorvete", preco: 150, tempo: 5, nivel: 6 },
+  ],
+
+  // ROBÔ AJUDANTE: anda pela fazenda e colhe sozinho.
+  robo: { nome: "Robô ajudante", preco: 150, nivel: 5, velocidade: 150 },
+
+  // PRODUTOS dos animais e das máquinas (preço de venda e XP ao pegar)
+  produtos: {
+    ovo:     { nome: "Ovo",     emoji: "🥚", venda: 6,  xp: 2 },
+    leite:   { nome: "Leite",   emoji: "🥛", venda: 12, xp: 3 },
+    mel:     { nome: "Mel",     emoji: "🍯", venda: 18, xp: 4 },
+    pao:     { nome: "Pão",     emoji: "🍞", venda: 25, xp: 8 },
+    sorvete: { nome: "Sorvete", emoji: "🍦", venda: 45, xp: 12 },
+  },
+
+  // NÍVEIS: XP total para chegar em cada nível e quantos canteiros ficam liberados.
+  niveis: [
+    { xp: 0,   canteiros: 4 },   // nível 1
+    { xp: 15,  canteiros: 6 },   // nível 2
+    { xp: 45,  canteiros: 6 },   // nível 3
+    { xp: 90,  canteiros: 8 },   // nível 4
+    { xp: 150, canteiros: 8 },   // nível 5
+    { xp: 230, canteiros: 9 },   // nível 6
+    { xp: 330, canteiros: 12 },  // nível 7
+    { xp: 460, canteiros: 12 },  // nível 8
+  ],
+  xpExtraPorNivel: 180,        // depois do último nível da lista, cada nível novo pede mais isto de XP
+  bonusVendaPorNivel: 0.05,    // +5% no preço de venda a cada nível
+  reservaIngredientes: 2,      // o caminhão deixa no celeiro até 2 de cada ingrediente das suas máquinas
+  caminhaoVolta: 1.6,          // segundos que o caminhão leva para ir à feira e voltar
+
+  // MISSÕES em ordem. Tipos: plantar, colher, coletar (de animal), produzir (máquina),
+  // vender (item ou "qualquer"), comprar (animal, máquina ou "robo"), ganhar (moedas).
+  // Quando a lista acaba (ou a próxima ainda não dá), o jogo inventa missões sozinho.
+  missoes: [
+    { tipo: "plantar",  item: "cenoura",  qtd: 4,   texto: "Plante 4 cenouras",          moedas: 5,  xp: 5 },
+    { tipo: "colher",   item: "cenoura",  qtd: 5,   texto: "Colha 5 cenouras",           moedas: 8,  xp: 6 },
+    { tipo: "vender",   item: "qualquer", qtd: 5,   texto: "Venda 5 itens no caminhão",  moedas: 10, xp: 6 },
+    { tipo: "comprar",  item: "galinha",  qtd: 1,   texto: "Compre uma galinha",         moedas: 10, xp: 8 },
+    { tipo: "colher",   item: "trigo",    qtd: 3,   texto: "Colha 3 trigos",             moedas: 10, xp: 8 },
+    { tipo: "coletar",  item: "ovo",      qtd: 2,   texto: "Pegue 2 ovos da galinha",    moedas: 10, xp: 8 },
+    { tipo: "comprar",  item: "padaria",  qtd: 1,   texto: "Compre a padaria",           moedas: 15, xp: 10 },
+    { tipo: "produzir", item: "pao",      qtd: 1,   texto: "Asse 1 pão",                 moedas: 15, xp: 10 },
+    { tipo: "vender",   item: "pao",      qtd: 1,   texto: "Venda 1 pão",                moedas: 15, xp: 10 },
+    { tipo: "colher",   item: "milho",    qtd: 4,   texto: "Colha 4 milhos",             moedas: 15, xp: 12 },
+    { tipo: "comprar",  item: "vaca",     qtd: 1,   texto: "Compre uma vaca",            moedas: 20, xp: 12 },
+    { tipo: "colher",   item: "morango",  qtd: 3,   texto: "Colha 3 morangos",           moedas: 20, xp: 12 },
+    { tipo: "comprar",  item: "robo",     qtd: 1,   texto: "Compre o robô ajudante",     moedas: 25, xp: 15 },
+    { tipo: "ganhar",   item: null,       qtd: 100, texto: "Ganhe 100 moedas vendendo",  moedas: 25, xp: 15 },
+    { tipo: "comprar",  item: "abelha",   qtd: 1,   texto: "Compre as abelhas",          moedas: 25, xp: 15 },
+    { tipo: "comprar",  item: "sorveteria", qtd: 1, texto: "Compre a sorveteria",        moedas: 30, xp: 18 },
+    { tipo: "produzir", item: "sorvete",  qtd: 1,   texto: "Faça 1 sorvete",             moedas: 30, xp: 18 },
+    { tipo: "colher",   item: "abobora",  qtd: 1,   texto: "Colha 1 abóbora gigante",    moedas: 40, xp: 25 },
+  ],
+
+  // CORES do cenário
+  cores: { ceu: "#8fd3ff", grama: "#7ccf5a", grama2: "#6fc04e", terra: "#9a5b34", terraEscura: "#7a4426", contorno: "#2b1a10" },
+
+  demoReiniciaNoNivel: 8,      // no ?demo=1, quando chega neste nível a fazenda recomeça (vitrine do estande)
+};
+/* ===================== daqui para baixo é o motor ===================== */
+
+const VERSAO = "0.2.0";
+// guarda o HTML original agora, antes de o jogo mexer na página (é ele que o botão "Baixar" entrega)
+const FONTE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const $ = id => document.getElementById(id);
+const QR_SVG = $("tpl-qr").innerHTML;           // o desenho do QR code (fica no <template> lá em cima)
+// painel embaixo do jogo: o puxador amarelo sobe o painel; "Voltar ao jogo" desce
+$("qr-painel").innerHTML = QR_SVG;
+$("puxador").onclick = () => scrollTo({ top: $("painel").offsetTop, behavior: "smooth" });
+$("p-voltar").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+$("p-baixar").onclick = () => baixar();
+const params = new URLSearchParams(location.search);
+const DEMO = params.has("demo");          // ?demo=1 → o jogo joga sozinho (vitrine do estande)
+const CHAVE_SAVE = "vida-na-fazenda-save", CHAVE_RECORDE = "vida-na-fazenda-recorde";
+
+// ---------- utilidades ----------
+const rnd = (a, b) => a + Math.random() * (b - a);
+const rndInt = (a, b) => Math.floor(rnd(a, b + 1));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const SEMENTE = Object.fromEntries(CONFIG.sementes.map(s => [s.id, s]));
+const ANIMAL = Object.fromEntries(CONFIG.animais.map(a => [a.id, a]));
+const MAQUINA = Object.fromEntries(CONFIG.maquinas.map(m => [m.id, m]));
+// informações de qualquer item (semente colhida ou produto)
+function item(id) {
+  if (SEMENTE[id]) return { nome: SEMENTE[id].nome, emoji: SEMENTE[id].emoji, venda: SEMENTE[id].venda };
+  return CONFIG.produtos[id] || { nome: id, emoji: "❓", venda: 1 };
+}
+// algo comprável: animal, máquina ou robô
+function compravel(id) { return ANIMAL[id] || MAQUINA[id] || (id === "robo" ? CONFIG.robo : null); }
+
+// ---------- tela do canvas ----------
+let LW = innerWidth, LH = innerHeight, DPR = 1;
+function redimensiona() {
+  DPR = window.devicePixelRatio || 1; LW = innerWidth; LH = innerHeight;
+  cv.width = LW * DPR; cv.height = LH * DPR;
+}
+addEventListener("resize", redimensiona); redimensiona();
+
+// ---------- som (feito na hora, sem arquivos) ----------
+let audio = null, somLigado = true;
+function bip(freq, dur = 0.08, tipo = "square", vol = 0.05) {
+  if (DEMO || !somLigado) return;
+  try {
+    if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = tipo; o.frequency.value = freq; g.gain.value = vol;
+    g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + dur);
+    o.connect(g); g.connect(audio.destination); o.start(); o.stop(audio.currentTime + dur);
+  } catch (e) {}
+}
+const somPlantar = () => bip(330, 0.06, "triangle");
+const somColher = () => { bip(660, 0.06); setTimeout(() => bip(880, 0.07), 50); };
+const somMoeda = () => { bip(988, 0.05, "square", 0.04); setTimeout(() => bip(1319, 0.12, "square", 0.04), 60); };
+const somFesta = () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => bip(f, 0.12, "triangle", 0.07), i * 90));
+
+// ---------- avisos ----------
+let avisoTimer = 0, bannerTimer = 0;
+function aviso(txt) { const a = $("aviso"); a.textContent = txt; a.style.opacity = 1; avisoTimer = 2.2; }
+function banner(titulo, sub = "") {
+  const b = $("banner"); b.innerHTML = titulo + (sub ? `<small>${sub}</small>` : "");
+  b.classList.add("on"); bannerTimer = 2.6;
+}
+
+// ---------- estado do jogo ----------
+let estado, rodando = false, robo = null, moedasMostradas = 0, tempoDemo = 0, seleciona = "cenoura", cursor = 0;
+let particulas = [], voando = [], textos = [], caminhao = { anim: 0 }, slots = [], cena = { x: 0, y: 0, w: 0, h: 0 };
+
+function estadoNovo() {
+  return {
+    moedas: CONFIG.moedasIniciais, xp: 0, nivel: 1,
+    canteiros: Array.from({ length: 12 }, () => ({ s: null, t: 0 })),  // s = semente plantada, t = tempo crescendo
+    inv: {},                                                            // celeiro: { cenoura: 3, ovo: 1 ... }
+    animais: {},  maquinas: {},  robo: false,
+    missao: null, seqFeitas: [], missoesFeitas: 0, proximaMissao: 0,
+    ganhou: 0, colheitas: 0,
+  };
+}
+
+// ---------- níveis ----------
+function xpDoNivel(n) {  // XP total para chegar no nível n
+  const L = CONFIG.niveis;
+  return n <= L.length ? L[n - 1].xp : L[L.length - 1].xp + (n - L.length) * CONFIG.xpExtraPorNivel;
+}
+const canteirosLiberados = () => CONFIG.niveis[Math.min(estado.nivel, CONFIG.niveis.length) - 1].canteiros;
+function nivelDoCanteiro(i) { const k = CONFIG.niveis.findIndex(n => n.canteiros > i); return k < 0 ? 99 : k + 1; }
+const multVenda = () => 1 + CONFIG.bonusVendaPorNivel * (estado.nivel - 1);
+
+function ganhaXp(q) {
+  estado.xp += q;
+  while (estado.xp >= xpDoNivel(estado.nivel + 1)) {
+    const antes = canteirosLiberados();
+    estado.nivel++;
+    // o que chegou de novo neste nível?
+    const n = estado.nivel, novos = [];
+    if (canteirosLiberados() > antes) novos.push(`+${canteirosLiberados() - antes} canteiros`);
+    CONFIG.sementes.filter(s => s.nivel === n).forEach(s => novos.push(`${s.emoji} ${s.nome}`));
+    CONFIG.animais.filter(a => a.nivel === n).forEach(a => novos.push(`${a.nome} na loja`));
+    CONFIG.maquinas.filter(m => m.nivel === n).forEach(m => novos.push(`${m.nome} na loja`));
+    if (CONFIG.robo.nivel === n) novos.push("🤖 Robô ajudante na loja");
+    if (!novos.length) novos.push(`Vendas +${Math.round(CONFIG.bonusVendaPorNivel * 100)}%`);
+    banner(`⭐ Nível ${n}!`, "Chegou: " + novos.join(" · "));
+    confete(LW / 2, LH * 0.38, 70); somFesta();
+    montaSementes();
+    if (!DEMO) try { if (n > (+localStorage.getItem(CHAVE_RECORDE) || 0)) localStorage.setItem(CHAVE_RECORDE, n); } catch (e) {}
+  }
+}
+
+// ---------- celeiro ----------
+function poeNoCeleiro(id, q, x, y) {
+  estado.inv[id] = (estado.inv[id] || 0) + q;
+  const alvo = $("celeiro").getBoundingClientRect();
+  voando.push({ id, x0: x, y0: y, x1: alvo.left + 40, y1: alvo.top + 10, t: 0, dur: 0.6 });
+}
+const totalCeleiro = () => Object.values(estado.inv).reduce((s, v) => s + v, 0);
+
+// ---------- ações do jogador (tocar, robô e demo usam as mesmas) ----------
+function acaoCanteiro(i, deslizando = false, porRobo = false) {
+  if (i >= canteirosLiberados()) { if (!deslizando) aviso(`🔒 Esse canteiro abre no nível ${nivelDoCanteiro(i)}`); return false; }
+  const c = estado.canteiros[i], r = slots.find(s => s.tipo === "canteiro" && s.i === i);
+  const cx = r ? r.x + r.w / 2 : LW / 2, cy = r ? r.y + r.h / 2 : LH / 2;
+  if (!c.s) {                                   // vazio → planta a semente escolhida
+    if (porRobo) return false;
+    const s = SEMENTE[seleciona];
+    if (s.nivel > estado.nivel) { aviso(`🔒 ${s.nome} chega no nível ${s.nivel}`); return false; }
+    if (estado.moedas < s.preco) { if (!deslizando) aviso("Sem moedas: venda no caminhão! 🚚"); return false; }
+    estado.moedas -= s.preco; c.s = s.id; c.t = 0;
+    poeira(cx, cy + 10, "#7a4426", 8); somPlantar();
+    evento("plantar", s.id, 1);
+    return true;
+  }
+  const s = SEMENTE[c.s];
+  if (c.t >= s.tempo) {                         // maduro → colhe
+    c.s = null; c.t = 0;
+    poeNoCeleiro(s.id, 1, cx, cy);
+    texto(`+1 ${s.emoji}`, cx, cy - 20, "#fff");
+    estrelas(cx, cy, 10); somColher();
+    estado.colheitas++;
+    ganhaXp(s.xp); evento("colher", s.id, 1);
+    return true;
+  }
+  if (!deslizando && !porRobo) texto(`${Math.ceil(s.tempo - c.t)} s`, cx, cy - 10, "#fff");
+  return false;
+}
+
+function comprar(id) {
+  const c = compravel(id);
+  if (c.nivel > estado.nivel) { aviso(`🔒 ${c.nome} chega no nível ${c.nivel}`); return false; }
+  if (estado.moedas < c.preco) { aviso(`Faltam 🪙 ${c.preco - Math.floor(estado.moedas)} para comprar ${c.nome}`); return false; }
+  estado.moedas -= c.preco;
+  if (ANIMAL[id]) estado.animais[id] = { t: 0, pronto: false };
+  else if (MAQUINA[id]) estado.maquinas[id] = { t: 0, fazendo: false, pronto: false };
+  else { estado.robo = true; criaRobo(); }
+  const r = slots.find(s => s.id === id);
+  if (r) confete(r.x + r.w / 2, r.y + r.h / 2, 40);
+  banner(`🎉 ${c.nome}!`, ANIMAL[id] ? `Produz ${item(ANIMAL[id].produto).emoji} sozinha` :
+         MAQUINA[id] ? receitaTexto(MAQUINA[id]) : "Ele colhe sozinho para você");
+  somFesta(); evento("comprar", id, 1);
+  return true;
+}
+const receitaTexto = m => Object.keys(m.receita).map(k => item(k).emoji + " " + item(k).nome).join(" + ") + " = " + item(m.produto).emoji + " " + item(m.produto).nome;
+
+function acaoAnimal(id, porRobo = false) {
+  const a = estado.animais[id];
+  if (!a) return porRobo ? false : comprar(id);
+  const r = slots.find(s => s.id === id);
+  if (!a.pronto) { if (!porRobo) texto(`${Math.ceil(ANIMAL[id].tempo - a.t)} s`, r.x + r.w / 2, r.y + 20, "#fff"); return false; }
+  const p = ANIMAL[id].produto;
+  a.pronto = false; a.t = 0;
+  poeNoCeleiro(p, 1, r.x + r.w / 2, r.y + r.h * 0.3);
+  texto(`+1 ${item(p).emoji}`, r.x + r.w / 2, r.y + 10, "#fff"); estrelas(r.x + r.w / 2, r.y + r.h * 0.3, 8); somColher();
+  ganhaXp(CONFIG.produtos[p].xp); evento("coletar", p, 1);
+  return true;
+}
+
+function acaoMaquina(id, porRobo = false) {
+  const m = estado.maquinas[id];
+  if (!m) return porRobo ? false : comprar(id);
+  const r = slots.find(s => s.id === id), M = MAQUINA[id];
+  if (m.pronto) {
+    m.pronto = false; m.t = 0;
+    poeNoCeleiro(M.produto, 1, r.x + r.w / 2, r.y + r.h * 0.3);
+    texto(`+1 ${item(M.produto).emoji}`, r.x + r.w / 2, r.y + 10, "#fff"); estrelas(r.x + r.w / 2, r.y + r.h * 0.3, 12); somColher();
+    ganhaXp(CONFIG.produtos[M.produto].xp); evento("produzir", M.produto, 1);
+    return true;
+  }
+  if (!porRobo) aviso(m.fazendo ? `${M.nome} trabalhando… ${Math.ceil(M.tempo - m.t)} s` : `${M.nome} precisa de: ${receitaTexto(M)}`);
+  return false;
+}
+
+function vender() {
+  if (caminhao.anim > 0) { aviso("O caminhão já volta! 🚚"); return false; }
+  // ingredientes das máquinas que você tem ficam guardados (até "reservaIngredientes")
+  const guarda = {};
+  for (const id in estado.maquinas) for (const k in MAQUINA[id].receita) guarda[k] = CONFIG.reservaIngredientes;
+  let total = 0, qtd = 0;
+  for (const id in estado.inv) {
+    const v = Math.max(0, estado.inv[id] - (guarda[id] || 0));
+    if (!v) continue;
+    estado.inv[id] -= v; qtd += v;
+    total += item(id).venda * v;
+    evento("vender", id, v);
+  }
+  if (!qtd) { aviso(totalCeleiro() ? "Guardei os ingredientes das máquinas 😉" : "Celeiro vazio: colha algo primeiro 🌱"); return false; }
+  total = Math.round(total * multVenda());
+  estado.moedas += total; estado.ganhou += total;
+  const r = slots.find(s => s.tipo === "caminhao");
+  if (r) { moedasVoando(r.x + r.w / 2, r.y + r.h / 2, Math.min(14, 3 + qtd)); texto(`+${total} 🪙`, r.x + r.w / 2, r.y + 20, "#FACC15", 30); }
+  caminhao.anim = CONFIG.caminhaoVolta; somMoeda();
+  ganhaXp(1 + Math.floor(total / 15));
+  evento("ganhar", null, total);
+  return true;
+}
+
+// ---------- missões ----------
+function itemDisponivel(id) {  // dá para conseguir esse item agora?
+  if (SEMENTE[id]) return SEMENTE[id].nivel <= estado.nivel;
+  return CONFIG.animais.some(a => a.produto === id && estado.animais[a.id]) ||
+         CONFIG.maquinas.some(m => m.produto === id && estado.maquinas[m.id]);
+}
+function missaoDisponivel(m) {
+  if (m.tipo === "comprar") return compravel(m.item).nivel <= estado.nivel;
+  if (m.tipo === "ganhar" || m.item === "qualquer") return true;
+  return itemDisponivel(m.item);
+}
+const jaTem = id => !!(estado.animais[id] || estado.maquinas[id] || (id === "robo" && estado.robo));
+function missaoAleatoria() {
+  const n = estado.nivel, op = [];
+  const sem = CONFIG.sementes.filter(s => s.nivel <= n);
+  const s = sem[rndInt(Math.max(0, sem.length - 3), sem.length - 1)], q = s.id === "abobora" ? 2 : rndInt(3, 6);
+  op.push({ tipo: "colher", item: s.id, qtd: q, texto: `Colha ${q} × ${s.emoji} ${s.nome}` });
+  const v = rndInt(6, 12); op.push({ tipo: "vender", item: "qualquer", qtd: v, texto: `Venda ${v} itens no caminhão` });
+  const g = 60 + n * 30; op.push({ tipo: "ganhar", item: null, qtd: g, texto: `Ganhe ${g} moedas vendendo` });
+  for (const a of CONFIG.animais) if (estado.animais[a.id]) { const k = rndInt(2, 3); op.push({ tipo: "coletar", item: a.produto, qtd: k, texto: `Pegue ${k} × ${item(a.produto).emoji} ${item(a.produto).nome}` }); }
+  for (const m of CONFIG.maquinas) if (estado.maquinas[m.id]) { const k = rndInt(1, 2); op.push({ tipo: "produzir", item: m.produto, qtd: k, texto: `Faça ${k} × ${item(m.produto).emoji} ${item(m.produto).nome}` }); }
+  const m = op[rndInt(0, op.length - 1)];
+  return { ...m, moedas: 5 + n * 4, xp: 6 + n * 3 };
+}
+function novaMissao() {
+  let m = null;
+  for (let k = 0; k < CONFIG.missoes.length; k++) {
+    if (estado.seqFeitas.includes(k)) continue;
+    const c = CONFIG.missoes[k];
+    if (c.tipo === "comprar" && jaTem(c.item)) { estado.seqFeitas.push(k); continue; }  // já comprou antes
+    if (missaoDisponivel(c)) { m = { ...c, seq: k }; break; }
+  }
+  if (!m) m = missaoAleatoria();
+  estado.missao = { ...m, prog: 0, feita: false };
+}
+function evento(tipo, id, q) {
+  const m = estado.missao;
+  if (!m || m.feita || m.tipo !== tipo) return;
+  if (m.item && m.item !== "qualquer" && m.item !== id) return;
+  m.prog = Math.min(m.qtd, m.prog + q);
+  if (m.prog >= m.qtd) {
+    m.feita = true; estado.missoesFeitas++;
+    if (m.seq !== undefined) estado.seqFeitas.push(m.seq);
+    estado.moedas += m.moedas;
+    aviso(`✅ Missão cumprida! +${m.moedas} 🪙  +${m.xp} XP`);
+    confete(LW / 2, 60, 50); somFesta();
+    estado.proximaMissao = 1.2;  // próxima missão em 1,2 s
+    ganhaXp(m.xp);
+  }
+}
+
+// ---------- robô ajudante ----------
+function criaRobo() {
+  const d = slots.find(s => s.id === "robo");
+  robo = { x: d ? d.x + d.w / 2 : LW / 2, y: d ? d.y + d.h / 2 : LH / 2, alvo: null, dir: 1, t: 0 };
+}
+function alvosProntos() {  // tudo que está pronto para pegar
+  const lista = [];
+  for (const s of slots) {
+    if (s.tipo === "canteiro") { const c = estado.canteiros[s.i]; if (c.s && c.t >= SEMENTE[c.s].tempo) lista.push(s); }
+    else if (s.tipo === "animal" && estado.animais[s.id]?.pronto) lista.push(s);
+    else if (s.tipo === "maquina" && estado.maquinas[s.id]?.pronto) lista.push(s);
+  }
+  return lista;
+}
+function passoRobo(dt) {
+  if (!estado.robo) { robo = null; return; }
+  if (!robo) criaRobo();
+  robo.t += dt;
+  if (!robo.alvo || !alvosProntos().includes(robo.alvo)) {
+    const lista = alvosProntos();
+    lista.sort((a, b) => Math.hypot(a.x + a.w / 2 - robo.x, a.y + a.h / 2 - robo.y) - Math.hypot(b.x + b.w / 2 - robo.x, b.y + b.h / 2 - robo.y));
+    robo.alvo = lista[0] || null;
+  }
+  const casa = slots.find(s => s.id === "robo");
+  const ax = robo.alvo ? robo.alvo.x + robo.alvo.w / 2 : casa.x + casa.w / 2;
+  const ay = robo.alvo ? robo.alvo.y + robo.alvo.h * 0.55 : casa.y + casa.h * 0.55;
+  const dx = ax - robo.x, dy = ay - robo.y, d = Math.hypot(dx, dy);
+  const vel = CONFIG.robo.velocidade * Math.max(0.6, Math.min(LW, LH) / 600);
+  if (d > 6) { robo.x += dx / d * Math.min(d, vel * dt); robo.y += dy / d * Math.min(d, vel * dt); if (Math.abs(dx) > 2) robo.dir = Math.sign(dx); }
+  else if (robo.alvo) {
+    const a = robo.alvo; robo.alvo = null;
+    if (a.tipo === "canteiro") acaoCanteiro(a.i, true, true);
+    else if (a.tipo === "animal") acaoAnimal(a.id, true);
+    else acaoMaquina(a.id, true);
+  }
+}
+
+// ---------- tempo passando ----------
+function passo(dt) {
+  if (avisoTimer > 0 && (avisoTimer -= dt) <= 0) $("aviso").style.opacity = 0;
+  if (bannerTimer > 0 && (bannerTimer -= dt) <= 0) $("banner").classList.remove("on");
+  atualizaEfeitos(dt);
+  if (!rodando) return;
+  // plantas crescem
+  for (const c of estado.canteiros) if (c.s) c.t = Math.min(SEMENTE[c.s].tempo, c.t + dt);
+  // animais produzem
+  for (const id in estado.animais) { const a = estado.animais[id]; if (!a.pronto && (a.t += dt) >= ANIMAL[id].tempo) a.pronto = true; }
+  // máquinas puxam ingredientes do celeiro e trabalham
+  for (const id in estado.maquinas) {
+    const m = estado.maquinas[id], M = MAQUINA[id];
+    if (!m.fazendo && !m.pronto && Object.entries(M.receita).every(([k, q]) => (estado.inv[k] || 0) >= q)) {
+      for (const k in M.receita) estado.inv[k] -= M.receita[k];
+      m.fazendo = true; m.t = 0;
+    }
+    if (m.fazendo && (m.t += dt) >= M.tempo) { m.fazendo = false; m.pronto = true; }
+  }
+  if (caminhao.anim > 0) caminhao.anim = Math.max(0, caminhao.anim - dt);
+  passoRobo(dt);
+  if (estado.missao?.feita && (estado.proximaMissao -= dt) <= 0) novaMissao();
+  // ninguém fica preso: sem moedas, sem planta, sem nada no celeiro → o vizinho ajuda
+  const barata = Math.min(...CONFIG.sementes.map(s => s.preco));
+  if (estado.moedas < barata && !estado.canteiros.some(c => c.s) && totalCeleiro() === 0 && caminhao.anim === 0) {
+    estado.moedas += CONFIG.presenteVizinho; aviso(`🎁 O vizinho te deu ${CONFIG.presenteVizinho} moedas!`);
+  }
+  if (DEMO) passoDemo(dt);
+  else salvaDeVezEmQuando(dt);
+}
+
+// ---------- salvar progresso ----------
+let timerSave = 0;
+function salvaDeVezEmQuando(dt) {
+  if ((timerSave += dt) < 3) return; timerSave = 0;
+  try { localStorage.setItem(CHAVE_SAVE, JSON.stringify(estado)); } catch (e) {}
+}
+function carregaSave() {
+  try { const s = JSON.parse(localStorage.getItem(CHAVE_SAVE)); if (s && s.canteiros) return Object.assign(estadoNovo(), s); } catch (e) {}
+  return null;
+}
+
+// ---------- layout: onde fica cada coisa na tela ----------
+function grade(r, cols, rows, itens, gap) {
+  const cw = (r.w - gap * (cols - 1)) / cols, ch = (r.h - gap * (rows - 1)) / rows;
+  let col = 0, lin = 0;
+  for (const it of itens) {
+    const span = it.span || 1;
+    if (col + span > cols) { col = 0; lin++; }
+    slots.push({ ...it, x: r.x + col * (cw + gap), y: r.y + lin * (ch + gap), w: cw * span + gap * (span - 1), h: ch });
+    col += span;
+  }
+}
+function layout() {
+  const topo = $("topo").getBoundingClientRect().bottom + 6, base = $("sementes").getBoundingClientRect().top - 8;
+  cena = { x: 8, y: topo, w: LW - 16, h: Math.max(200, base - topo) };
+  slots = [];
+  const canteiros = Array.from({ length: 12 }, (_, i) => ({ tipo: "canteiro", i }));
+  const extras = [
+    ...CONFIG.animais.map(a => ({ tipo: "animal", id: a.id })),
+    { tipo: "robo", id: "robo" },
+    ...CONFIG.maquinas.map(m => ({ tipo: "maquina", id: m.id })),
+    { tipo: "caminhao", id: "caminhao", span: 2 },
+  ];
+  const gap = Math.max(5, Math.min(LW, LH) * 0.012);
+  if (cena.w > cena.h * 1.15) {                // tela deitada: canteiros à esquerda, resto à direita
+    const wc = cena.w * 0.54;
+    grade({ x: cena.x, y: cena.y, w: wc, h: cena.h }, 4, 3, canteiros, gap);
+    // linha 1: animais · linha 2: máquinas + robô · linha 3: caminhão bem largo
+    const ex = [extras[0], extras[1], extras[2], extras[4], extras[5], extras[3], { ...extras[6], span: 3 }];
+    grade({ x: cena.x + wc + gap * 2, y: cena.y, w: cena.w - wc - gap * 2, h: cena.h }, 3, 3, ex, gap);
+  } else {                                      // tela em pé (celular): canteiros em cima, resto embaixo
+    const hc = cena.h * 0.52;
+    grade({ x: cena.x, y: cena.y, w: cena.w, h: hc }, 4, 3, canteiros, gap);
+    grade({ x: cena.x, y: cena.y + hc + gap * 1.5, w: cena.w, h: cena.h - hc - gap * 1.5 }, 4, 2, extras, gap);
+  }
+}
+
+// ---------- efeitos (partículas, textos, itens voando) ----------
+function confete(x, y, n) {
+  const cores = ["#FACC15", "#ef4444", "#22c55e", "#3b82f6", "#ec4899", "#fff"];
+  for (let i = 0; i < n; i++) particulas.push({ x, y, vx: rnd(-260, 260), vy: rnd(-420, -80), vida: rnd(0.9, 1.6), cor: cores[i % 6], tam: rnd(4, 8), gira: rnd(0, 6) });
+}
+function poeira(x, y, cor, n) { for (let i = 0; i < n; i++) particulas.push({ x, y, vx: rnd(-80, 80), vy: rnd(-140, -40), vida: rnd(0.3, 0.6), cor, tam: rnd(3, 6), gira: 0 }); }
+function estrelas(x, y, n) { for (let i = 0; i < n; i++) particulas.push({ x, y, vx: rnd(-160, 160), vy: rnd(-260, -60), vida: rnd(0.4, 0.8), cor: "#FDE047", tam: rnd(4, 7), gira: rnd(0, 6), estrela: true }); }
+function moedasVoando(x, y, n) {
+  const alvo = $("c-moedas").getBoundingClientRect();
+  for (let i = 0; i < n; i++) voando.push({ id: "moeda", x0: x + rnd(-20, 20), y0: y + rnd(-10, 10), x1: alvo.left + 20, y1: alvo.top + 16, t: -i * 0.05, dur: 0.7 });
+}
+function texto(txt, x, y, cor, tam = 22) { textos.push({ txt, x, y, cor, tam, vida: 1.1 }); }
+function atualizaEfeitos(dt) {
+  for (const p of particulas) { p.vida -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 700 * dt; p.gira += dt * 6; }
+  particulas = particulas.filter(p => p.vida > 0);
+  for (const v of voando) v.t += dt;
+  voando = voando.filter(v => v.t < v.dur);
+  for (const t of textos) { t.vida -= dt; t.y -= 40 * dt; }
+  textos = textos.filter(t => t.vida > 0);
+}
+
+/* =================== DESENHOS (tudo feito com formas simples) =================== */
+const CONT = () => CONFIG.cores.contorno;
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+function circ(x, y, r, cor, linha = 2.5) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = cor; ctx.fill(); if (linha) { ctx.lineWidth = linha; ctx.strokeStyle = CONT(); ctx.stroke(); } }
+function elip(x, y, rx, ry, cor, linha = 2.5, rot = 0) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot, 0, 7); ctx.fillStyle = cor; ctx.fill(); if (linha) { ctx.lineWidth = linha; ctx.strokeStyle = CONT(); ctx.stroke(); } }
+function folha(x, y, comp, ang, cor) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); elip(0, -comp / 2, comp * 0.28, comp / 2, cor, 2); ctx.restore(); }
+
+// desenha um item (colheita ou produto) centrado em x,y; tam ≈ altura em pixels
+function desenhaItem(id, x, y, tam) {
+  ctx.save(); ctx.translate(x, y); const k = tam / 40; ctx.scale(k, k); ctx.lineJoin = "round";
+  switch (id) {
+    case "cenoura":
+      folha(-3, -10, 14, -0.4, "#22c55e"); folha(3, -10, 14, 0.4, "#22c55e");
+      ctx.beginPath(); ctx.moveTo(-9, -10); ctx.quadraticCurveTo(0, -14, 9, -10); ctx.lineTo(1, 18); ctx.quadraticCurveTo(0, 20, -1, 18); ctx.closePath();
+      ctx.fillStyle = "#f97316"; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = CONT(); ctx.stroke();
+      ctx.strokeStyle = "#c2410c"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-5, -3); ctx.lineTo(-1, -3); ctx.moveTo(1, 5); ctx.lineTo(4, 5); ctx.stroke(); break;
+    case "trigo":
+      ctx.strokeStyle = "#a16207"; ctx.lineWidth = 2.5;
+      for (const a of [-0.25, 0, 0.25]) { ctx.save(); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, 18); ctx.lineTo(0, -4); ctx.stroke();
+        for (let j = 0; j < 4; j++) { elip(-3, -6 - j * 5, 3, 4.5, "#facc15", 1.5, -0.4); elip(3, -6 - j * 5, 3, 4.5, "#facc15", 1.5, 0.4); } ctx.restore(); }
+      break;
+    case "milho":
+      folha(-6, 14, 26, -0.35, "#4ade80"); folha(6, 14, 26, 0.35, "#4ade80");
+      elip(0, -2, 8, 16, "#fde047", 2.5);
+      ctx.fillStyle = "#eab308"; for (let j = -2; j <= 2; j++) for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.arc(i * 4, -2 + j * 5.5, 1.4, 0, 7); ctx.fill(); }
+      folha(-4, 16, 22, -0.15, "#22c55e"); folha(4, 16, 22, 0.15, "#22c55e"); break;
+    case "morango":
+      ctx.beginPath(); ctx.moveTo(-14, -6); ctx.quadraticCurveTo(-15, 10, 0, 18); ctx.quadraticCurveTo(15, 10, 14, -6); ctx.quadraticCurveTo(0, -12, -14, -6);
+      ctx.fillStyle = "#ef4444"; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = CONT(); ctx.stroke();
+      ctx.fillStyle = "#fef08a"; for (const [a, b] of [[-6, 0], [4, -1], [-1, 6], [7, 7], [-6, 9], [1, 13]]) { ctx.beginPath(); ctx.ellipse(a, b, 1.2, 1.8, 0, 0, 7); ctx.fill(); }
+      for (const a of [-0.9, -0.3, 0.3, 0.9]) folha(0, -7, 10, a, "#16a34a"); break;
+    case "abobora":
+      elip(-9, 4, 9, 13, "#f97316"); elip(9, 4, 9, 13, "#f97316"); elip(0, 4, 9, 14, "#fb923c");
+      ctx.fillStyle = "#65a30d"; rr(-2.5, -15, 5, 8, 2); ctx.fill(); ctx.stroke(); folha(3, -11, 10, 1.1, "#22c55e"); break;
+    case "ovo": elip(0, 2, 12, 15, "#fffbeb"); elip(-4, -3, 3, 5, "#ffffff", 0); break;
+    case "leite":
+      ctx.fillStyle = "#f8fafc"; rr(-9, -10, 18, 28, 4); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = CONT(); ctx.stroke();
+      ctx.fillStyle = "#93c5fd"; rr(-6, -18, 12, 9, 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#3b82f6"; rr(-9, 2, 18, 8, 0); ctx.fill(); break;
+    case "mel":
+      ctx.fillStyle = "#f59e0b"; rr(-12, -8, 24, 26, 7); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = CONT(); ctx.stroke();
+      ctx.fillStyle = "#ef4444"; rr(-13, -15, 26, 8, 3); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#fde68a"; rr(-7, -1, 14, 10, 3); ctx.fill(); break;
+    case "pao":
+      elip(0, 4, 18, 12, "#d97706"); elip(0, 0, 16, 10, "#f59e0b", 0);
+      ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 2.5; for (const a of [-8, 0, 8]) { ctx.beginPath(); ctx.moveTo(a - 3, -4); ctx.lineTo(a + 3, 4); ctx.stroke(); } break;
+    case "sorvete":
+      ctx.beginPath(); ctx.moveTo(-10, 0); ctx.lineTo(0, 20); ctx.lineTo(10, 0); ctx.closePath(); ctx.fillStyle = "#d97706"; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = CONT(); ctx.stroke();
+      circ(-5, -4, 8, "#fbcfe8"); circ(5, -4, 8, "#fef3c7"); circ(0, -12, 8, "#f9a8d4"); circ(0, -21, 3.5, "#ef4444"); break;
+    case "moeda":
+      circ(0, 0, 13, "#FACC15"); ctx.fillStyle = "#a16207"; ctx.font = "900 15px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("$", 0, 1); break;
+  }
+  ctx.restore();
+}
+
+// planta no canteiro em 4 estágios: 0 semente, 1 broto, 2 crescendo, 3 pronta
+function desenhaPlanta(id, est, x, y, tam, t) {
+  ctx.save(); ctx.translate(x, y); const k = tam / 100; ctx.scale(k, k);
+  if (est === 0) { for (const a of [-14, 0, 14]) elip(a, 8, 6, 4, "#5b3a1e", 2); }
+  else if (est === 1) {
+    ctx.strokeStyle = "#15803d"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 12); ctx.lineTo(0, -4); ctx.stroke();
+    folha(0, -2, 16, -0.9, "#4ade80"); folha(0, -2, 16, 0.9, "#4ade80");
+  } else if (est === 2) {
+    const verde = id === "trigo" ? "#a3e635" : "#22c55e";
+    if (id === "abobora") { folha(-6, 12, 30, -1.1, verde); folha(6, 12, 30, 1.1, verde); elip(0, 6, 12, 10, "#bef264"); }
+    else { for (const a of [-0.7, -0.25, 0.25, 0.7]) folha(0, 14, id === "milho" ? 46 : 32, a, verde); }
+  } else {
+    const pulo = Math.abs(Math.sin(t * 5)) * -5;
+    ctx.translate(0, pulo);
+    if (id === "cenoura") { for (const a of [-0.5, 0, 0.5]) folha(0, -8, 26, a, "#22c55e"); elip(0, 2, 13, 9, "#f97316"); }
+    else if (id === "trigo") { ctx.translate(0, -10); for (const a of [-22, 0, 22]) desenhaItem("trigo", a, 0, 52); }
+    else if (id === "milho") { for (const a of [-0.3, 0.3]) folha(0, 16, 50, a, "#16a34a"); desenhaItem("milho", 10, -14, 46); }
+    else if (id === "morango") { for (const a of [-1, -0.4, 0.4, 1]) folha(0, 16, 34, a, "#16a34a"); desenhaItem("morango", -14, 2, 26); desenhaItem("morango", 14, 0, 26); desenhaItem("morango", 0, -16, 26); }
+    else if (id === "abobora") { folha(-20, 18, 30, -1.3, "#16a34a"); folha(20, 18, 30, 1.3, "#16a34a"); desenhaItem("abobora", 0, -2, 78); }
+  }
+  ctx.restore();
+}
+
+function desenhaFundo(t) {
+  // céu atrás da barra do topo
+  const g = ctx.createLinearGradient(0, 0, 0, cena.y + 20);
+  g.addColorStop(0, "#5ec2ff"); g.addColorStop(1, CONFIG.cores.ceu);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, LW, cena.y + 20);
+  circ(LW - 60, 40, 26, "#fde047", 0);
+  ctx.fillStyle = "#ffffffcc";
+  for (let i = 0; i < 3; i++) { const cx = ((t * 12 + i * 380) % (LW + 200)) - 100, cy = 24 + i * 14; ctx.beginPath(); ctx.arc(cx, cy, 14, 0, 7); ctx.arc(cx + 16, cy - 6, 18, 0, 7); ctx.arc(cx + 34, cy, 13, 0, 7); ctx.fill(); }
+  // grama com faixas
+  ctx.fillStyle = CONFIG.cores.grama; ctx.fillRect(0, cena.y + 10, LW, LH);
+  ctx.fillStyle = CONFIG.cores.grama2;
+  for (let y = cena.y + 10; y < LH; y += 60) ctx.fillRect(0, y, LW, 30);
+  // florzinhas
+  for (let i = 0; i < 26; i++) { const fx = (i * 137.5) % LW, fy = cena.y + 20 + ((i * 89) % Math.max(1, LH - cena.y)); circ(fx, fy, 3, i % 2 ? "#fff" : "#fde047", 0); }
+}
+
+function desenhaCanteiro(s, t) {
+  const liberado = s.i < canteirosLiberados(), c = estado.canteiros[s.i];
+  const lado = Math.min(s.w, s.h), x = s.x + (s.w - lado) / 2, y = s.y + (s.h - lado) / 2;
+  if (!liberado) {
+    ctx.setLineDash([6, 6]); ctx.strokeStyle = "#ffffff99"; ctx.lineWidth = 2.5; rr(x + 4, y + 4, lado - 8, lado - 8, 14); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#ffffffcc"; ctx.font = `800 ${Math.max(11, lado * 0.13)}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("🔒 Nível " + nivelDoCanteiro(s.i), x + lado / 2, y + lado / 2); return;
+  }
+  const pronto = c.s && c.t >= SEMENTE[c.s].tempo;
+  if (pronto) { ctx.fillStyle = `rgba(253,224,71,${0.35 + Math.sin(t * 6) * 0.2})`; rr(x - 3, y - 3, lado + 6, lado + 6, 18); ctx.fill(); }
+  ctx.fillStyle = CONFIG.cores.terra; rr(x + 3, y + 3, lado - 6, lado - 6, 14); ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = CONT(); ctx.stroke();
+  ctx.strokeStyle = CONFIG.cores.terraEscura; ctx.lineWidth = 3;
+  for (let j = 1; j <= 3; j++) { const yy = y + lado * j / 4; ctx.beginPath(); ctx.moveTo(x + 12, yy); ctx.lineTo(x + lado - 12, yy); ctx.stroke(); }
+  if (c.s) {
+    const S = SEMENTE[c.s], f = c.t / S.tempo, est = f >= 1 ? 3 : f < 0.25 ? 0 : f < 0.6 ? 1 : 2;
+    const cresce = c.s === "abobora" ? 0.6 + f * 0.4 : 1;
+    desenhaPlanta(c.s, est, x + lado / 2, y + lado * 0.55, lado * 0.95 * cresce, t);
+    if (f < 1) {  // barrinha de tempo
+      ctx.fillStyle = "#0008"; rr(x + lado * 0.15, y + lado - 14, lado * 0.7, 7, 4); ctx.fill();
+      ctx.fillStyle = "#4ade80"; rr(x + lado * 0.15, y + lado - 14, lado * 0.7 * f, 7, 4); ctx.fill();
+    }
+  } else {
+    ctx.fillStyle = "#ffffff55"; ctx.font = `900 ${lado * 0.3}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("+", x + lado / 2, y + lado / 2);
+  }
+  if (!DEMO && rodando && cursorVisivel && cursor === s.i) { ctx.strokeStyle = "#FACC15"; ctx.lineWidth = 4; rr(x, y, lado, lado, 16); ctx.stroke(); }
+}
+
+// cartão (cercadinho) onde ficam animais, máquinas, robô e caminhão
+function cartao(s, cor) { ctx.fillStyle = cor; rr(s.x, s.y, s.w, s.h, 16); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = CONT(); ctx.stroke(); }
+function rotulo(s, txt) {
+  const tam = clamp(s.h * 0.11, 11, 16);
+  ctx.font = `800 ${tam}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillStyle = "#1c1917"; ctx.fillText(txt, s.x + s.w / 2, s.y + s.h - tam * 0.9, s.w - 8);
+}
+function etiquetaCompra(s, id, t) {  // "🪙 30" ou "🔒 Nível 4"
+  const c = compravel(id), pode = c.nivel <= estado.nivel, tem = estado.moedas >= c.preco;
+  const txt = pode ? `🪙 ${c.preco}` : `🔒 Nível ${c.nivel}`;
+  let tam = clamp(s.h * 0.12, 11, 17);
+  ctx.font = `900 ${tam}px system-ui`;
+  const cabe = (s.w - 12) / (ctx.measureText(txt).width + 16);   // diminui a letra se o cartão for estreito
+  if (cabe < 1) { tam = Math.max(9, tam * cabe); ctx.font = `900 ${tam}px system-ui`; }
+  const w = ctx.measureText(txt).width + 12;
+  const esc = pode && tem ? 1 + Math.sin(t * 6) * 0.06 : 1;
+  ctx.save(); ctx.translate(s.x + s.w / 2, s.y + s.h * 0.5); ctx.scale(esc, esc);
+  ctx.fillStyle = pode ? (tem ? "#FACC15" : "#fef3c7") : "#e5e7eb"; rr(-w / 2, -tam * 0.85, w, tam * 1.7, 10); ctx.fill();
+  ctx.lineWidth = 2.5; ctx.strokeStyle = CONT(); ctx.stroke();
+  ctx.fillStyle = "#1c1917"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, 0, 1); ctx.restore();
+}
+function bolha(x, y, id, tam, t) {  // balão com produto pronto
+  const p = Math.sin(t * 6) * 3;
+  circ(x, y + p, tam * 0.62, "#fff", 3);
+  desenhaItem(id, x, y + p, tam * 0.85);
+}
+function barrinha(s, f, cor = "#4ade80") {
+  const w = s.w * 0.6, x = s.x + (s.w - w) / 2, y = s.y + 8;
+  ctx.fillStyle = "#0008"; rr(x, y, w, 7, 4); ctx.fill(); ctx.fillStyle = cor; rr(x, y, w * f, 7, 4); ctx.fill();
+}
+
+function desenhaAnimal(s, t) {
+  const A = ANIMAL[s.id], a = estado.animais[s.id];
+  cartao(s, "#d9f99d");
+  // cerquinha
+  ctx.strokeStyle = "#92400e"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(s.x + 6, s.y + s.h * 0.62); ctx.lineTo(s.x + s.w - 6, s.y + s.h * 0.62); ctx.stroke();
+  for (let x = s.x + 12; x < s.x + s.w - 6; x += 18) { ctx.beginPath(); ctx.moveTo(x, s.y + s.h * 0.52); ctx.lineTo(x, s.y + s.h * 0.72); ctx.stroke(); }
+  const tam = Math.min(s.w, s.h) * 0.55, cx = s.x + s.w / 2, cy = s.y + s.h * 0.5;
+  ctx.save(); if (!a) ctx.globalAlpha = 0.35;
+  const bob = a ? Math.sin(t * 4 + s.x) * 2 : 0;
+  ctx.translate(cx, cy + bob); ctx.scale(tam / 100, tam / 100);
+  if (s.id === "galinha") {
+    elip(0, 10, 30, 26, "#fff"); elip(14, -18, 15, 15, "#fff");
+    circ(14, -36, 6, "#ef4444", 2); circ(22, -34, 5, "#ef4444", 2);
+    ctx.beginPath(); ctx.moveTo(28, -18); ctx.lineTo(40, -14); ctx.lineTo(28, -10); ctx.closePath(); ctx.fillStyle = "#f59e0b"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = CONT(); ctx.stroke();
+    circ(18, -21, 2.6, CONT(), 0); elip(-10, 10, 14, 9, "#f1f5f9", 2, 0.3);
+    ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-6, 34); ctx.lineTo(-6, 42); ctx.moveTo(6, 34); ctx.lineTo(6, 42); ctx.stroke();
+  } else if (s.id === "vaca") {
+    elip(-4, 10, 38, 24, "#fff"); elip(-14, 4, 10, 8, "#1f2937", 0); elip(8, 18, 8, 6, "#1f2937", 0);
+    for (const px of [-28, -12, 6, 20]) { ctx.fillStyle = "#fff"; rr(px, 26, 8, 16, 3); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = CONT(); ctx.stroke(); }
+    elip(32, -8, 16, 16, "#fff"); elip(36, 2, 12, 8, "#fbcfe8");
+    circ(32, 0, 1.8, CONT(), 0); circ(40, 0, 1.8, CONT(), 0); circ(28, -12, 2.6, CONT(), 0);
+    ctx.strokeStyle = CONT(); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(24, -22); ctx.lineTo(20, -30); ctx.moveTo(40, -22); ctx.lineTo(44, -30); ctx.stroke();
+  } else {  // abelhas: colmeia + abelhinhas voando
+    ctx.fillStyle = "#fbbf24"; for (let j = 0; j < 4; j++) { rr(-26 + j * 4, -30 + j * 16, 52 - j * 8, 16, 8); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = CONT(); ctx.stroke(); }
+    circ(0, 14, 6, "#78350f", 2);
+    for (let i = 0; i < 2; i++) {
+      const bx = Math.cos(t * 3 + i * 3) * 38, by = -10 + Math.sin(t * 5 + i) * 18;
+      elip(bx, by - 7, 6, 4, "#e0f2fe", 1.5); elip(bx, by, 8, 6, "#facc15", 2);
+      ctx.fillStyle = CONT(); ctx.fillRect(bx - 2, by - 5, 3, 10);
+    }
+  }
+  ctx.restore();
+  if (!a) etiquetaCompra(s, s.id, t);
+  else if (a.pronto) bolha(cx, s.y + s.h * 0.24, A.produto, Math.min(s.w, s.h) * 0.36, t);
+  else barrinha(s, a.t / A.tempo);
+  rotulo(s, A.nome);
+}
+
+function desenhaMaquina(s, t) {
+  const M = MAQUINA[s.id], m = estado.maquinas[s.id];
+  cartao(s, "#fde68a");
+  const tam = Math.min(s.w, s.h) * 0.58, cx = s.x + s.w / 2, cy = s.y + s.h * 0.5;
+  ctx.save(); if (!m) ctx.globalAlpha = 0.35;
+  ctx.translate(cx, cy); ctx.scale(tam / 100, tam / 100);
+  if (s.id === "padaria") {
+    ctx.fillStyle = "#fca5a5"; rr(-38, -14, 76, 50, 6); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = CONT(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-46, -12); ctx.lineTo(0, -44); ctx.lineTo(46, -12); ctx.closePath(); ctx.fillStyle = "#b91c1c"; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#78716c"; rr(18, -48, 12, 22, 2); ctx.fill(); ctx.stroke();
+    const fogo = m?.fazendo ? 0.6 + Math.sin(t * 12) * 0.4 : 0;
+    ctx.fillStyle = `rgba(249,115,22,${0.3 + fogo * 0.7})`; rr(-16, 4, 32, 26, 12); ctx.fill(); ctx.stroke();
+    if (m?.fazendo) for (let i = 0; i < 3; i++) { const f = (t * 0.8 + i / 3) % 1; ctx.globalAlpha = 1 - f; circ(24 + Math.sin(f * 6) * 5, -52 - f * 40, 6 + f * 8, "#e5e7eb", 0); ctx.globalAlpha = 1; }
+  } else {
+    ctx.fillStyle = "#93c5fd"; rr(-36, -4, 72, 40, 8); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = CONT(); ctx.stroke();
+    circ(-22, 38, 8, "#374151"); circ(22, 38, 8, "#374151");
+    ctx.strokeStyle = CONT(); ctx.beginPath(); ctx.moveTo(0, -4); ctx.lineTo(0, -34); ctx.stroke();
+    for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(0, -48); ctx.arc(0, -30, 44, Math.PI + i * Math.PI / 4, Math.PI + (i + 1) * Math.PI / 4); ctx.closePath(); ctx.fillStyle = i % 2 ? "#fff" : "#f472b6"; ctx.fill(); ctx.lineWidth = 2.5; ctx.stroke(); }
+    if (m?.fazendo) { ctx.save(); ctx.translate(0, 14); ctx.rotate(Math.sin(t * 10) * 0.2); desenhaItem("sorvete", 0, 0, 30); ctx.restore(); }
+  }
+  ctx.restore();
+  if (!m) etiquetaCompra(s, s.id, t);
+  else if (m.pronto) bolha(cx, s.y + s.h * 0.24, M.produto, Math.min(s.w, s.h) * 0.36, t);
+  else if (m.fazendo) barrinha(s, m.t / M.tempo, "#f97316");
+  else { // mostra a receita pequenininha
+    const k = Math.min(s.w, s.h) * 0.16, ids = Object.keys(M.receita);
+    ids.forEach((id, i) => desenhaItem(id, s.x + 12 + k / 2 + i * (k + 4), s.y + 6 + k / 2, k));
+  }
+  rotulo(s, M.nome);
+}
+
+function desenhaRoboFigura(x, y, tam, t, dir = 1, andando = false) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(tam / 100 * dir, tam / 100);
+  const b = andando ? Math.sin(t * 14) * 2 : 0;
+  ctx.strokeStyle = CONT(); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, -42 + b); ctx.lineTo(0, -54 + b); ctx.stroke();
+  circ(0, -56 + b, 5, "#ef4444");
+  ctx.fillStyle = "#cbd5e1"; rr(-24, -42 + b, 48, 34, 12); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = CONT(); ctx.stroke();
+  ctx.fillStyle = "#0f172a"; rr(-17, -36 + b, 34, 20, 8); ctx.fill();
+  ctx.fillStyle = "#4ade80"; circ(-7, -26 + b, 4, "#4ade80", 0); circ(9, -26 + b, 4, "#4ade80", 0);
+  ctx.fillStyle = "#60a5fa"; rr(-18, -6, 36, 26, 8); ctx.fill(); ctx.stroke();
+  circ(0, 7, 4, "#FACC15", 2);
+  circ(0, 28, 9, "#374151");
+  ctx.restore();
+}
+function desenhaRoboCasa(s, t) {
+  cartao(s, "#e0e7ff");
+  ctx.fillStyle = "#a5b4fc"; elip(s.x + s.w / 2, s.y + s.h * 0.62, s.w * 0.3, s.h * 0.08, "#a5b4fc");
+  if (!estado.robo) {
+    ctx.save(); ctx.globalAlpha = 0.35; desenhaRoboFigura(s.x + s.w / 2, s.y + s.h * 0.55, Math.min(s.w, s.h) * 0.6, t); ctx.restore();
+    etiquetaCompra(s, "robo", t);
+  }
+  rotulo(s, "Robô");
+}
+function desenhaCaminhao(s, t) {
+  cartao(s, "#bae6fd");
+  // o cartão tem 3 faixas: texto "Toque para VENDER" em cima, caminhão no meio, nome embaixo
+  // (assim os caixotes nunca ficam por cima do texto, nem no celular)
+  const tamT = clamp(s.h * 0.12, 12, 18), tamR = clamp(s.h * 0.11, 11, 16);
+  const y0 = s.y + tamT * 2 + 4, y1 = s.y + s.h - tamR * 1.8;   // espaço livre para o caminhão
+  // o desenho vai de -51 (topo dos caixotes) a +28 (rodas) em unidades de "tam/100"
+  const tam = Math.max(10, Math.min(s.w * 0.55, (y1 - y0) / 0.8));
+  const cy = y0 + tam * 0.51;
+  // estrada embaixo das rodas
+  ctx.fillStyle = "#57534e"; ctx.fillRect(s.x + 3, cy + tam * 0.2, s.w - 6, Math.max(4, Math.min(tam * 0.14, y1 - cy - tam * 0.2)));
+  ctx.save(); rr(s.x, s.y, s.w, s.h, 16); ctx.clip();
+  const f = caminhao.anim > 0 ? 1 - caminhao.anim / CONFIG.caminhaoVolta : 0;
+  const desloca = f === 0 ? 0 : f < 0.5 ? f * 2 * s.w : -(1 - (f - 0.5) * 2) * s.w;
+  const cx = s.x + s.w * 0.45 + desloca;
+  ctx.translate(cx, cy); ctx.scale(tam / 100, tam / 100);
+  const pula = Math.sin(t * 10) * (f > 0 ? 1.5 : 0.4);
+  ctx.translate(0, pula);
+  ctx.fillStyle = "#ef4444"; rr(-50, -30, 66, 44, 6); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = CONT(); ctx.stroke();
+  ctx.fillStyle = "#f87171"; rr(16, -14, 32, 28, 8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#e0f2fe"; rr(26, -10, 16, 12, 3); ctx.fill(); ctx.stroke();
+  // caixotes com o que tem no celeiro
+  const tem = Object.keys(estado.inv).filter(k => estado.inv[k] > 0).slice(0, 3);
+  tem.forEach((id, i) => desenhaItem(id, -36 + i * 20, -40, 22));
+  ctx.fillStyle = "#fff"; ctx.font = "900 13px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("FEIRA", -17, -8);
+  circ(-32, 18, 10, "#1f2937"); circ(30, 18, 10, "#1f2937"); circ(-32, 18, 4, "#9ca3af", 0); circ(30, 18, 4, "#9ca3af", 0);
+  ctx.restore();
+  // valor da carga
+  const n = totalCeleiro();
+  ctx.font = `900 ${tamT}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillStyle = "#1c1917";
+  ctx.fillText(n ? "Toque para VENDER 🪙" : "Celeiro vazio", s.x + s.w / 2, s.y + tamT + 4, s.w - 10);
+  rotulo(s, "Caminhão da feira");
+  if (n && caminhao.anim === 0) { ctx.strokeStyle = `rgba(250,204,21,${0.5 + Math.sin(t * 6) * 0.5})`; ctx.lineWidth = 4; rr(s.x - 2, s.y - 2, s.w + 4, s.h + 4, 18); ctx.stroke(); }
+}
+
+function desenha(t) {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  layout();
+  desenhaFundo(t);
+  if (!estado) return;
+  for (const s of slots) {
+    if (s.tipo === "canteiro") desenhaCanteiro(s, t);
+    else if (s.tipo === "animal") desenhaAnimal(s, t);
+    else if (s.tipo === "maquina") desenhaMaquina(s, t);
+    else if (s.tipo === "robo") desenhaRoboCasa(s, t);
+    else desenhaCaminhao(s, t);
+  }
+  if (estado.robo && robo) desenhaRoboFigura(robo.x, robo.y, Math.min(LW, LH) * 0.11, t, robo.dir, !!robo.alvo);
+  for (const p of particulas) {
+    ctx.save(); ctx.globalAlpha = Math.min(1, p.vida * 2); ctx.translate(p.x, p.y); ctx.rotate(p.gira); ctx.fillStyle = p.cor;
+    if (p.estrela) { ctx.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? p.tam * 0.45 : p.tam; ctx.lineTo(Math.cos(i * Math.PI / 5) * r, Math.sin(i * Math.PI / 5) * r); } ctx.fill(); }
+    else ctx.fillRect(-p.tam / 2, -p.tam / 4, p.tam, p.tam / 2);
+    ctx.restore();
+  }
+  for (const v of voando) {
+    if (v.t < 0) continue;
+    const f = v.t / v.dur, x = v.x0 + (v.x1 - v.x0) * f, y = v.y0 + (v.y1 - v.y0) * f - Math.sin(f * Math.PI) * 80;
+    desenhaItem(v.id, x, y, 30 * (1 - f * 0.4));
+  }
+  for (const tx of textos) {
+    ctx.globalAlpha = Math.min(1, tx.vida * 2); ctx.font = `900 ${tx.tam}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.lineWidth = 4; ctx.strokeStyle = "#0c0c10"; ctx.strokeText(tx.txt, tx.x, tx.y); ctx.fillStyle = tx.cor; ctx.fillText(tx.txt, tx.x, tx.y);
+    ctx.globalAlpha = 1;
+  }
+}
+
+// ---------- barra do topo e de sementes ----------
+let hudCache = {};
+function poeTexto(id, txt) { if (hudCache[id] !== txt) { hudCache[id] = txt; $(id).innerHTML = txt; } }
+function atualizaHud(dt) {
+  if (!estado) return;
+  moedasMostradas += (estado.moedas - moedasMostradas) * Math.min(1, dt * 8);
+  if (Math.abs(estado.moedas - moedasMostradas) < 0.5) moedasMostradas = estado.moedas;
+  poeTexto("c-moedas", "🪙 " + Math.round(moedasMostradas));
+  const a = xpDoNivel(estado.nivel), b = xpDoNivel(estado.nivel + 1);
+  poeTexto("t-nivel", `⭐ Nível ${estado.nivel}`);
+  $("b-xp").style.width = Math.round(100 * (estado.xp - a) / (b - a)) + "%";
+  const m = estado.missao;
+  if (m) {
+    poeTexto("t-missao", (m.feita ? "✅ " : "🎯 ") + m.texto + ` <span style="color:#a3e635">${m.prog}/${m.qtd}</span>`);
+    $("b-missao").style.width = Math.round(100 * m.prog / m.qtd) + "%";
+    $("c-missao").classList.toggle("feita", m.feita);
+  }
+  const itens = Object.keys(estado.inv).filter(k => estado.inv[k] > 0);
+  poeTexto("celeiro", itens.length ? "<span>📦 Celeiro</span>" + itens.map(k => `<span>${item(k).emoji} ${estado.inv[k]}</span>`).join("")
+                                   : "<span>📦 Celeiro vazio: colha e venda no caminhão</span>");
+}
+function montaSementes() {
+  if (!estado) return;
+  const box = $("sementes"); box.innerHTML = "";
+  if (SEMENTE[seleciona].nivel > estado.nivel) seleciona = "cenoura";
+  CONFIG.sementes.forEach((s, i) => {
+    const b = document.createElement("button");
+    const livre = s.nivel <= estado.nivel;
+    b.className = "sem" + (livre ? "" : " bloq") + (s.id === seleciona ? " sel" : "");
+    b.id = "sem-" + s.id;
+    b.innerHTML = `<span class="e">${livre ? s.emoji : "🔒"}</span><span>${livre ? s.curto : "Nível " + s.nivel}</span><span>${livre ? "🪙" + s.preco + " · " + s.tempo + "s" : "&nbsp;"}</span>`;
+    b.onclick = () => escolheSemente(s.id);
+    box.appendChild(b);
+  });
+}
+function escolheSemente(id) {
+  const s = SEMENTE[id];
+  if (s.nivel > estado.nivel) { aviso(`🔒 ${s.nome} chega no nível ${s.nivel}`); return; }
+  seleciona = id; montaSementes(); bip(520, 0.04, "triangle");
+}
+
+// ---------- entrada: toque, mouse e teclado ----------
+function slotEm(x, y) { return slots.find(s => x >= s.x && x <= s.x + s.w && y >= s.y && y <= s.y + s.h); }
+function tocar(x, y, deslizando = false) {
+  if (!rodando) return;
+  const s = slotEm(x, y);
+  if (!s) return;
+  if (s.tipo === "canteiro") { cursor = s.i; return acaoCanteiro(s.i, deslizando); }
+  if (deslizando) return;
+  if (s.tipo === "animal") return acaoAnimal(s.id);
+  if (s.tipo === "maquina") return acaoMaquina(s.id);
+  if (s.tipo === "robo") return estado.robo ? aviso("🤖 O robô colhe tudo que estiver pronto!") : comprar("robo");
+  if (s.tipo === "caminhao") return vender();
+}
+// arrastar o dedo por cima dos canteiros planta/colhe vários de uma vez
+let arrastando = false, ultimoSlot = null, cursorVisivel = false;
+cv.addEventListener("pointerdown", e => { if (DEMO) return; cursorVisivel = false; arrastando = true; ultimoSlot = slotEm(e.clientX, e.clientY); tocar(e.clientX, e.clientY); });
+addEventListener("pointermove", e => {
+  if (!arrastando || DEMO) return;
+  const s = slotEm(e.clientX, e.clientY);
+  if (s && s !== ultimoSlot && s.tipo === "canteiro") { ultimoSlot = s; tocar(e.clientX, e.clientY, true); }
+});
+addEventListener("pointerup", () => { arrastando = false; ultimoSlot = null; });
+addEventListener("keydown", e => {
+  if (!rodando || DEMO) return;
+  const k = e.key.toLowerCase(), n = canteirosLiberados();
+  const sem = CONFIG.sementes[+e.key - 1];
+  if (sem) return escolheSemente(sem.id);
+  if (k === "v") return vender();
+  if (k === "c") { for (const id in estado.animais) acaoAnimal(id, true); for (const id in estado.maquinas) acaoMaquina(id, true); return; }
+  const mov = { arrowleft: -1, a: -1, arrowright: 1, d: 1, arrowup: -4, w: -4, arrowdown: 4, s: 4 }[k];
+  if (mov) { cursorVisivel = true; cursor = clamp(cursor + mov, 0, n - 1); e.preventDefault(); }
+  if (k === " " || k === "enter") { cursorVisivel = true; acaoCanteiro(cursor); e.preventDefault(); }
+});
+$("b-som").onclick = () => { somLigado = !somLigado; $("b-som").textContent = somLigado ? "🔊" : "🔇"; };
+$("b-menu").onclick = () => telaInicio();
+
+// ---------- modo demo: um dedo virtual joga usando os mesmos toques ----------
+const dedo = { x: 0, y: 0, alvo: null, espera: 0 };
+function decideDemo() {
+  const n = canteirosLiberados(), m = estado.missao;
+  // 1) comprar o que já dá (sobra um troco para sementes)
+  for (const id of ["galinha", "padaria", "robo", "vaca", "abelha", "sorveteria"]) {
+    const c = compravel(id);
+    if (!jaTem(id) && c.nivel <= estado.nivel && estado.moedas >= c.preco + 3) return { slot: slots.find(s => s.id === id) };
+  }
+  // 2) pegar o que estiver pronto
+  const prontos = alvosProntos().filter(s => !(robo && robo.alvo === s));
+  if (prontos.length) return { slot: prontos[0] };
+  // 3) vender quando o celeiro encher (ou se a missão pede)
+  const vendeMissao = m && !m.feita && (m.tipo === "vender" || m.tipo === "ganhar") && totalCeleiro() > 0;
+  if (caminhao.anim === 0 && (totalCeleiro() >= 6 || vendeMissao || estado.moedas < 3 && totalCeleiro() > 0)) return { slot: slots.find(s => s.tipo === "caminhao") };
+  // 4) plantar num canteiro vazio, escolhendo a semente
+  const vazio = estado.canteiros.findIndex((c, i) => i < n && !c.s);
+  if (vazio >= 0) {
+    let quer = m && !m.feita && (m.tipo === "colher" || m.tipo === "plantar") ? m.item : null;
+    if (m && !m.feita && m.tipo === "coletar" && m.item === "ovo") quer = "trigo";
+    if (!quer || !SEMENTE[quer] || SEMENTE[quer].preco > estado.moedas) {
+      const opc = CONFIG.sementes.filter(s => s.nivel <= estado.nivel && s.preco <= estado.moedas);
+      if (estado.maquinas.padaria && (estado.inv.trigo || 0) < 2) quer = "trigo";
+      else if (estado.maquinas.sorveteria && (estado.inv.morango || 0) < 2 && SEMENTE.morango.preco <= estado.moedas) quer = "morango";
+      else quer = opc.length ? opc[rndInt(Math.max(0, opc.length - 2), opc.length - 1)].id : null;
+    }
+    if (quer && SEMENTE[quer].preco <= estado.moedas) {
+      if (seleciona !== quer) { const r = $("sem-" + quer).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, semente: quer }; }
+      return { slot: slots.find(s => s.tipo === "canteiro" && s.i === vazio) };
+    }
+  }
+  if (totalCeleiro() > 0 && caminhao.anim === 0) return { slot: slots.find(s => s.tipo === "caminhao") };
+  return null;
+}
+function passoDemo(dt) {
+  tempoDemo += dt;
+  if (estado.nivel >= CONFIG.demoReiniciaNoNivel || tempoDemo > 300) {
+    banner("🏆 Fazenda completa!", "Agora é a sua vez: toque em Jogar"); tempoDemo = 0;
+    rodando = false; setTimeout(novaPartida, 4000); return;
+  }
+  if (dedo.espera > 0) { dedo.espera -= dt; return; }
+  if (!dedo.alvo) {
+    const d = decideDemo();
+    if (!d) { dedo.espera = 0.3; return; }
+    if (d.slot) d.x = d.slot.x + d.slot.w / 2, d.y = d.slot.y + d.slot.h * 0.55;
+    dedo.alvo = d;
+  }
+  const a = dedo.alvo, dx = a.x - dedo.x, dy = a.y - dedo.y, dist = Math.hypot(dx, dy), vel = 1100 * dt;
+  if (dist > vel) { dedo.x += dx / dist * vel; dedo.y += dy / dist * vel; }
+  else {
+    dedo.x = a.x; dedo.y = a.y;
+    if (a.semente) escolheSemente(a.semente); else tocar(a.x, a.y);
+    $("dedo").classList.add("toca"); setTimeout(() => $("dedo").classList.remove("toca"), 120);
+    dedo.alvo = null; dedo.espera = 0.28;
+  }
+  const el = $("dedo"); el.style.left = dedo.x + "px"; el.style.top = dedo.y + "px";
+}
+
+// ---------- laço principal ----------
+let ultimo = performance.now();
+function laco(agora) {
+  const dt = Math.min(0.05, (agora - ultimo) / 1000); ultimo = agora;
+  passo(dt); desenha(agora / 1000); atualizaHud(dt);
+  requestAnimationFrame(laco);
+}
+
+// ---------- telas ----------
+function tela(html) { $("tela-conteudo").innerHTML = html; $("tela").classList.remove("hidden"); }
+function novaPartida(continuar = false) {
+  estado = (continuar && carregaSave()) || estadoNovo();
+  if (!continuar && !DEMO) try { localStorage.removeItem(CHAVE_SAVE); } catch (e) {}
+  if (!estado.missao) novaMissao();
+  moedasMostradas = estado.moedas; robo = null; tempoDemo = 0; particulas = []; voando = []; textos = []; caminhao.anim = 0;
+  seleciona = "cenoura"; montaSementes(); layout();
+  if (DEMO) { $("dedo").classList.remove("hidden"); dedo.x = LW / 2; dedo.y = LH / 2; dedo.alvo = null; }
+  rodando = true;
+  $("tela").classList.add("hidden");
+}
+function telaInicio() {
+  if (rodando && !DEMO) try { localStorage.setItem(CHAVE_SAVE, JSON.stringify(estado)); } catch (e) {}
+  rodando = false;
+  const save = carregaSave();
+  let recorde = 0; try { recorde = +localStorage.getItem(CHAVE_RECORDE) || 0; } catch (e) {}
+  tela(`<h1>🌻 ${CONFIG.titulo}</h1>
+    <p>Toque no <b>canteiro</b> para plantar a semente escolhida embaixo. Quando crescer, toque de novo para <b>colher</b>.
+    Venda no <b>caminhão</b>, compre animais, a padaria e um robô que colhe sozinho!</p>
+    <p style="font-size:14px"><b>Dica:</b> arraste o dedo por vários canteiros de uma vez.<br>
+    PC: <b>1–5</b> escolhem a semente · <b>setas + espaço</b> plantam/colhem · <b>V</b> vende · <b>C</b> pega produtos</p>
+    <div class="linha">${save ? `<button class="btn" onclick="novaPartida(true)">▶ Jogar (continuar no nível ${save.nivel})</button>
+      <button class="btn sec" onclick="novaPartida(false)">↻ Começar do zero</button>` : `<button class="btn" onclick="novaPartida(false)">▶ Jogar</button>`}
+    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versão</button></div>
+    <p style="font-size:12px;color:#888;margin-top:14px">${recorde ? `Seu recorde: nível ${recorde} · ` : ""}Fábrica de Jogos INEMA · v${VERSAO}</p>`);
+}
+function telaCriar() {
+  if (rodando && !DEMO) try { localStorage.setItem(CHAVE_SAVE, JSON.stringify(estado)); } catch (e) {}
+  rodando = false;
+  tela(`<h1>🛠️ Crie a sua versão</h1>
+    <p><b>1.</b> Baixe este jogo (é um arquivo só).<br>
+    <b>2.</b> Abra o arquivo num editor de texto e mude o <b>CONFIG</b> no topo: sementes, preços, tempo de crescer, animais, missões.<br>
+    <b>3.</b> Quer mais? Cole o arquivo numa IA (ChatGPT, Gemini, Claude) e peça, por exemplo:</p>
+    <pre>Neste jogo da fazenda, adicione uma ovelha que dá lã
+a cada 6 segundos e uma máquina de tecelagem:
+lã + algodão = cachecol. Coloque o algodão como
+semente nova no nível 5. Explique o que você mudou.</pre>
+    <div class="linha"><button class="btn" onclick="baixar()">⬇ Baixar o jogo</button>
+    <button class="btn sec" onclick="telaInicio()">Voltar</button></div>
+    <p style="font-size:13px">Aprenda a criar jogos com IA, de graça, no <b>INEMA.CLUB</b>.</p>`);
+}
+function baixar() {
+  const blob = new Blob([FONTE_HTML], { type: "text/html" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "meu-vida-na-fazenda.html"; a.click();
+}
+
+// para os testes automáticos poderem espiar o jogo
+window.__fazenda = () => ({ moedas: estado?.moedas, xp: estado?.xp, nivel: estado?.nivel, missoesFeitas: estado?.missoesFeitas,
+  colheitas: estado?.colheitas, plantados: estado?.canteiros.filter(c => c.s).length, missao: estado?.missao?.texto, rodando });
+window.__slots = () => slots.map(s => ({ tipo: s.tipo, id: s.id, i: s.i, x: s.x, y: s.y, w: s.w, h: s.h }));
+
+if (DEMO) novaPartida(false); else { estado = estadoNovo(); moedasMostradas = estado.moedas; novaMissao(); montaSementes(); telaInicio(); }
+requestAnimationFrame(laco);
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+06-avatar-foto-demo/trabalho/
+**/baixado.html
+06-avatar-foto-demo/quiz/trabalho/
+06-avatar-foto-demo/quiz/gerar.log
+03-desafios/gabarito.cjs
