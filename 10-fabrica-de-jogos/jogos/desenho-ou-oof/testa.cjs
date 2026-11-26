@@ -182,7 +182,7 @@ const esperaTela = (p, tela, ms = 8000) => p.waitForFunction(t => window.estadoD
   await espera(800);
   await m.screenshot({ path: path.join(SHOTS, "final-celular.png") });
 
-  // 5) faixa INEMA.CLUB + painel com QR
+  // 5) faixa ARCKHÉ AI + painel com QR
   const faixa = await m.evaluate(() => { const r = document.getElementById("puxador").getBoundingClientRect();
     const el = document.elementFromPoint(innerWidth / 2, innerHeight - 20);
     const j = document.getElementById("jogo").getBoundingClientRect();

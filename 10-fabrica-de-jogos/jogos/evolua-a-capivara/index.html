@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Evolua a Capivara — Fábrica de Jogos INEMA</title>
+<title>Evolua a Capivara — Fábrica de Jogos ARCKHÉ</title>
 <style>
   :root { --amarelo:#FACC15; --preto:#0c0c10; --texto:#f5f5f5 }
   html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
@@ -71,7 +71,7 @@
   @media (min-width:760px) { #tela .caixa.duas { grid-template-columns:1fr 230px } }
   @media (min-width:1000px) and (min-height:700px) { #tela .caixa.duas { grid-template-columns:1fr 270px } #tela .qr svg { width:240px; height:240px } }
 
-  /* ---------- faixa INEMA.CLUB (tela inicial e tela de fim) ---------- */
+  /* ---------- faixa ARCKHÉ AI (tela inicial e tela de fim) ---------- */
   #faixa { flex:0 0 auto; width:100%; box-sizing:border-box; background:var(--amarelo); color:#1a1206; text-align:center;
            padding:12px 14px; border-bottom:4px solid var(--preto); font-family:Sora,"Segoe UI",Arial,sans-serif;
            font-weight:800; font-size:clamp(19px,5.2vw,34px); line-height:1.2; letter-spacing:-.01em }
@@ -124,7 +124,7 @@
   .hidden { display:none !important }
   pre { text-align:left; background:#0b0b0f; padding:10px; border-radius:10px; overflow:auto; max-height:34vh; font-size:12px; white-space:pre-wrap }
 
-  /* ---------- painel INEMA.CLUB embaixo do jogo (deslize a tela para cima) ---------- */
+  /* ---------- painel ARCKHÉ AI embaixo do jogo (deslize a tela para cima) ---------- */
   #rolagem { position:relative; z-index:4; pointer-events:none }
   #espaco { height:calc(100vh - 46px); height:calc(100dvh - 46px) }
   #painel { pointer-events:auto; background:var(--preto); touch-action:pan-y; text-align:center; padding-bottom:28px }
@@ -163,23 +163,23 @@
 </div>
 <button id="b-renascer" class="btn hidden">🌱 Renascer</button>
 <div id="aviso"></div>
-<div id="rodape">Fábrica de Jogos INEMA · v0.3.0</div>
+<div id="rodape">Fábrica de Jogos ARCKHÉ · v0.3.0</div>
 <div id="rolagem">
   <div id="espaco"></div>
   <div id="painel">
-    <button id="puxador">⬆ INEMA.CLUB · Jogue no seu celular</button>
-    <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>INEMA.CLUB</b></div>
+    <button id="puxador">⬆ ARCKHÉ AI · Jogue no seu celular</button>
+    <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>ARCKHÉ AI</b></div>
     <div class="qr-g"><div id="qr-painel"></div><p>📱 Jogue no seu celular</p></div>
     <div class="acoes-p">
       <button class="btn" id="p-baixar">⬇ Baixar o jogo</button>
       <button class="btn" id="p-voltar">⬆ Voltar ao jogo</button>
     </div>
     <p class="txt-p">Baixe o jogo, abra num editor de texto e mude o <b>CONFIG</b>. Depois peça para uma IA criar skins, capivaras e missões novas.
-      Mais jogos na <a href="../../">Fábrica de Jogos INEMA</a> · cursos grátis em <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a></p>
+      Mais jogos na <a href="../../">Fábrica de Jogos ARCKHÉ</a> · cursos grátis em <a href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a></p>
   </div>
 </div>
 <div id="tela" class="hidden">
-  <div id="faixa" class="hidden"><span class="nw">Aprenda a criar jogos com IA</span> — <span class="nw">de graça — <b>INEMA.CLUB</b></span></div>
+  <div id="faixa" class="hidden"><span class="nw">Aprenda a criar jogos com IA</span> — <span class="nw">de graça — <b>ARCKHÉ AI</b></span></div>
   <div class="caixa" id="tela-conteudo"></div>
 </div>
 <!-- QR code com o endereço do jogo (vem do arquivo qr-jogo.svg; fica aqui dentro para funcionar sem internet) -->
@@ -187,7 +187,7 @@
 
 <script>
 /* =====================================================================
-   EVOLUA A CAPIVARA — Fábrica de Jogos INEMA (versêo 0.2.0)
+   EVOLUA A CAPIVARA — Fábrica de Jogos ARCKHÉ (versêo 0.2.0)
    ---------------------------------------------------------------------
    QUER CRIAR A SUA VERSêO? Comece mudando os valores do CONFIG abaixo.
    Salve o arquivo e abra de novo no navegador para ver o efeito.
@@ -276,7 +276,7 @@ const CONFIG = {
     { id: "classica", nome: "Clássica",            tipo: "nenhum",   preco: 0,   moeda: "moedas",   raridade: "comum" },
     { id: "palha",    nome: "Chapéu de palha",     tipo: "palha",    preco: 150, moeda: "moedas",   raridade: "comum" },
     { id: "escuros",  nome: "Óculos escuros",      tipo: "escuros",  preco: 300, moeda: "moedas",   raridade: "comum" },
-    { id: "bone",     nome: "Boné INEMA",          tipo: "bone",     preco: 600, moeda: "moedas",   raridade: "rara" },
+    { id: "bone",     nome: "Boné ARCKHÉ",          tipo: "bone",     preco: 600, moeda: "moedas",   raridade: "rara" },
     { id: "arcoiris", nome: "Capivara arco-íris",  tipo: "arcoiris", preco: 3,   moeda: "sementes", raridade: "rara" },
     { id: "dourada",  nome: "Astronauta dourada",  tipo: "dourada",  preco: 6,   moeda: "sementes", raridade: "épica" },
     { id: "pixel",    nome: "Capivara pixel",      tipo: "pixel",    preco: 10,  moeda: "sementes", raridade: "lendária" },
@@ -907,14 +907,14 @@ function desenhaSkin(g, skin, ac, t, contorno) {
     for (let i = -16; i <= 16; i += 8) { g.beginPath(); g.moveTo(i, -88); g.lineTo(i + 3, -72); g.stroke(); }
     g.restore();
   }
-  if (skin === "bone") {                            // boné amarelo da INEMA com aba preta
+  if (skin === "bone") {                            // boné amarelo da ARCKHÉ com aba preta
     g.save(); g.translate(0, sobe);
     g.fillStyle = "#FACC15"; g.beginPath(); g.moveTo(-30, -60); g.bezierCurveTo(-30, -96, 30, -96, 30, -60); g.closePath(); pinta(g);
     g.fillStyle = "#0c0c10"; g.beginPath(); g.moveTo(-32, -61); g.quadraticCurveTo(0, -50, 32, -61);   // aba preta na frente
     g.quadraticCurveTo(0, -66, -32, -61); g.closePath(); pinta(g);
     g.fillStyle = "#0c0c10"; circ(g, 0, -88, 3.5); g.fill();
     g.font = "900 11px Sora, system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
-    g.fillText("INEMA", 0, -70);
+    g.fillText("ARCKHÉ", 0, -70);
     g.restore();
   }
   if (skin === "escuros" && ac !== "robo") {        // óculos escuros com brilho
@@ -1162,7 +1162,7 @@ function laco(agora) {
 
 // ---------- telas ----------
 // tela(html, {faixa, larga}): abre uma janela por cima do jogo.
-//   faixa = mostra a faixa amarela do INEMA.CLUB no topo; larga = janela mais larga no PC
+//   faixa = mostra a faixa amarela do ARCKHÉ AI no topo; larga = janela mais larga no PC
 let principal = null;       // tela "mêe" (início ou fim) para onde o botêo Voltar leva
 function tela(html, o = {}) {
   $("tela-conteudo").innerHTML = html;
@@ -1207,7 +1207,7 @@ function telaInicio() {
     ${linhaRenascer()}
     ${rec > 0 ? `<p style="font-size:14px">⭐ Sua melhor evoluçêo: <b>${CONFIG.estagios[rec].nome}</b></p>` : ""}
     ${E ? `<button class="link" onclick="jogarDoZero()">Começar do zero</button>` : ""}
-    <p style="font-size:12px;color:#888;margin:6px 0 0">Fábrica de Jogos INEMA · v${VERSAO}</p></div>
+    <p style="font-size:12px;color:#888;margin:6px 0 0">Fábrica de Jogos ARCKHÉ · v${VERSAO}</p></div>
     ${blocoQR()}`, { faixa: true, duas: true });
 }
 function jogar() { if (!E) novoJogo(); principal = null; rodando = true; fechaTela(); iniciaAudio(); }
@@ -1393,7 +1393,7 @@ function telaCriar() {
     <pre>${CONFIG.promptExemplo}</pre>
     <div class="linha"><button class="btn" onclick="baixar()">⬇ Baixar o jogo</button>
     <button class="btn sec" onclick="voltar()">Voltar</button></div>
-    <p style="font-size:13px">Aprenda a criar jogos com IA, de graça, no <b>INEMA.CLUB</b>.</p>`);
+    <p style="font-size:13px">Aprenda a criar jogos com IA, de graça, no <b>ARCKHÉ AI</b>.</p>`);
 }
 function baixar() {
   const blob = new Blob([FONTE_HTML], { type: "text/html" });
@@ -1402,7 +1402,7 @@ function baixar() {
 
 // ---------- começo ----------
 META = carregaMeta();
-$("rodape").textContent = "Fábrica de Jogos INEMA · v" + VERSAO;
+$("rodape").textContent = "Fábrica de Jogos ARCKHÉ · v" + VERSAO;
 if (DEMO) { novoJogo(); rodando = true; }
 else { E = carrega(); if (E) { cenIdx = cenarioDe(E.nivel); if (!E.missao) iniciaMissao(); } telaInicio(); }
 requestAnimationFrame(laco);

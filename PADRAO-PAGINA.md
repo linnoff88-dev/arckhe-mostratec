@@ -7,7 +7,7 @@ Os jogos têm padrêo próprio (`10-fabrica-de-jogos/PADRAO-JOGO.md`).
 - Adolescentes do ensino médio na feira, abrindo pelo QR no celular. Depois continuam em casa ou na escola.
 - "Você", voz ativa, verbo concreto ("Ligue o fio vermelho no 3V3"). Sem hype, sem "!!", sem infantilizar.
 - Promessa verificável antes do conceito. Analogia do mundo real quando ajudar.
-- Nada é montado pelo INEMA: a página ensina, a pessoa monta, testa e melhora.
+- Nada é montado pelo ARCKHÉ: a página ensina, a pessoa monta, testa e melhora.
 
 ## Técnica
 - HTML puro, um `index.html` por página, sem build. Funciona no GitHub Pages e em `file://`.
@@ -20,11 +20,11 @@ Os jogos têm padrêo próprio (`10-fabrica-de-jogos/PADRAO-JOGO.md`).
 - Celular primeiro (390 px sem rolagem lateral); também bonito em 1366 px.
 - `<title>` curto, `<meta name="description">`, `lang="pt-BR"`.
 - Robô em imagem gerada segue V12 (humanoide industrial/realista, nunca mascote). Nestas páginas, prefira diagrama SVG em vez de imagem gerada.
-- Datas do INEMA na feira: 27 a 29 de outubro de 2026, FENAC, Novo Hamburgo/RS (a Mostratec vai até 30, o INEMA nêo).
-- Rodapé: "INEMA na MOSTRATEC 2026 · cursos abertos e gratuitos no INEMA.CLUB" com link https://inema.club/?src=mostratec e link para a página-mêe da seçêo.
+- Datas do ARCKHÉ na feira: 27 a 29 de outubro de 2026, FENAC, Novo Hamburgo/RS (a Mostratec vai até 30, o ARCKHÉ nêo).
+- Rodapé: "ARCKHÉ na MOSTRATEC 2026 · cursos abertos e gratuitos no ARCKHÉ AI" com link https://ARCKHÉ AI/?src=mostratec e link para a página-mêe da seçêo.
 
 ## Estrutura de uma página de orientaçêo
-1. Topo (marca INEMA + navegaçêo da seçêo).
+1. Topo (marca ARCKHÉ + navegaçêo da seçêo).
 2. Hero: chip, título, lead de 2–3 frases ("o que você vai construir e para quem serve"), botões.
 3. "Como funciona": diagrama SVG + 3–5 frases.
 4. "Peças": tabela com peça, para que serve, preço aproximado (out/2026, "a conferir").
@@ -33,7 +33,7 @@ Os jogos têm padrêo próprio (`10-fabrica-de-jogos/PADRAO-JOGO.md`).
 7. "Código": bloco curto e comentado em português, pronto para copiar (Arduino IDE / MicroPython / Python).
 8. "Teste e melhore": checklist do que conferir, os erros mais comuns e como registrar o que nêo deu certo (versêo 1 → versêo 2). Sugestêo: anotar num caderno de testes com data, o que mudou, resultado.
 9. Segurança (`alerta`) quando houver tomada, água, bateria, motor ou câmera.
-10. Para ir além: IA no projeto + ligaçêo com cursos do INEMA.CLUB (ex.: https://inematds.github.io/robot/ , https://inematds.github.io/HG1/ , https://inematds.github.io/vla/ , https://inematds.github.io/ia-do-zero-curso/ , https://inematds.github.io/oswork-quick/).
+10. Para ir além: IA no projeto + ligaçêo com cursos do ARCKHÉ AI (ex.: https://linnoff88-dev.github.io/arckhe-/ , https://linnoff88-dev.github.io/arckhe-/ , https://linnoff88-dev.github.io/arckhe-/ , https://linnoff88-dev.github.io/arckhe-/ , https://linnoff88-dev.github.io/arckhe-/).
 11. Rodapé.
 
 ## Teste antes de entregar

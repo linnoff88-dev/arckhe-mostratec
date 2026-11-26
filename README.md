@@ -6,7 +6,7 @@
 </div>
 
 
-ExperiêÂªncia INEMA.club na MOSTRATEC 2026 (27 a 29/10, Novo Hamburgo). Cada ideia fica numa pasta prêÂ³pria.
+ExperiêÂªncia ARCKHÉ AI na MOSTRATEC 2026 (27 a 29/10, Novo Hamburgo). Cada ideia fica numa pasta prêÂ³pria.
 
 | Pasta | Ideia | Estado |
 |---|---|---|

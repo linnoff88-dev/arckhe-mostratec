@@ -1,14 +1,14 @@
-# MOSTRATEC 2026 — Experiências criativas com IA | INEMA.club
+# MOSTRATEC 2026 — Experiências criativas com IA | ARCKHÉ AI
 
 ## Objetivo
-Criar uma experiência memorável para jovens, professores e visitantes da MOSTRATEC: um cartêo com QR Code leva a um presente digital que a pessoa pode personalizar, imprimir, montar e levar para casa. A experiência apresenta o INEMA.club como lugar para aprender e criar com IA.
+Criar uma experiência memorável para jovens, professores e visitantes da MOSTRATEC: um cartêo com QR Code leva a um presente digital que a pessoa pode personalizar, imprimir, montar e levar para casa. A experiência apresenta o ARCKHÉ AI como lugar para aprender e criar com IA.
 
 ## Conceito da campanha
 **“Seu futuro começa nas suas mêos.”**
 
 Chamada alternativa: **“Escaneie. Crie seu personagem. Monte seu robô.”**
 
-A experiência combina três camadas: (1) QR Code e criaçêo digital; (2) objeto físico recortável/dobrável; (3) continuidade educativa no INEMA.club.
+A experiência combina três camadas: (1) QR Code e criaçêo digital; (2) objeto físico recortável/dobrável; (3) continuidade educativa no ARCKHÉ AI.
 
 ## Ideias de brindes e experiências
 
@@ -29,7 +29,7 @@ A experiência combina três camadas: (1) QR Code e criaçêo digital; (2) objet
 - Boa conexêo com mecânica, criatividade e aprendizagem STEAM.
 
 ### 4. Suporte de celular recortável
-- Peça dobrável com identidade INEMA.club.
+- Peça dobrável com identidade ARCKHÉ AI.
 - Brinde útil que permanece na mesa depois da feira.
 
 ### 5. Flipbook do futuro
@@ -57,7 +57,7 @@ A experiência combina três camadas: (1) QR Code e criaçêo digital; (2) objet
 ### 10. Seu agente de IA em papel
 - O personagem ganha uma missêo: pesquisar, inventar, ensinar, programar ou construir.
 - Pode ser impresso como card ou boneco montável.
-- O QR Code leva à trilha do INEMA.club para aprender a criar agentes digitais de verdade.
+- O QR Code leva à trilha do ARCKHÉ AI para aprender a criar agentes digitais de verdade.
 
 ## Melhor experiência para a feira
 **“CRIE SEU PERSONAGEM DO FUTURO E LEVE PARA CASA”**
@@ -68,13 +68,13 @@ A experiência combina três camadas: (1) QR Code e criaçêo digital; (2) objet
 4. Seleciona a profissêo/tema e o estilo do personagem.
 5. Recebe a prévia digital e um PDF A4 com boneco recortável.
 6. Acessa um tutorial curto de montagem.
-7. É convidado a aprender gratuitamente no INEMA.club.
+7. É convidado a aprender gratuitamente no ARCKHÉ AI.
 
 ### Variaçêo com movimento
 Depois de montar o personagem, ele pode ganhar pernas de robô caminhante de rampa ou um mecanismo simples de papel. Priorizar peças de papel sem molas metálicas e evitar peças pequenas para o público infantil. Validar robustez e segurança em testes presenciais.
 
 ## Fluxo do QR Code
-**Cartêo físico → Landing page → Escolha do perfil/experiência → Criaçêo → Download do PDF → Tutorial → INEMA.club**
+**Cartêo físico → Landing page → Escolha do perfil/experiência → Criaçêo → Download do PDF → Tutorial → ARCKHÉ AI**
 
 Na landing page, oferecer três trilhas:
 - **Sou estudante:** personagem, desafios e primeiros projetos com IA.
@@ -132,7 +132,7 @@ Na landing page, oferecer três trilhas:
 
 Escaneie o QR Code. Escolha sua missêo. Crie um personagem único e baixe um boneco de papel para montar.
 
-**GRÁTIS — UMA EXPERIÊNCIA INEMA.CLUB**
+**GRÁTIS — UMA EXPERIÊNCIA ARCKHÉ AI**
 
 No verso: **“A IA nêo é só para assistir. É para criar.”**
 
@@ -140,7 +140,7 @@ No verso: **“A IA nêo é só para assistir. É para criar.”**
 - Escaneamentos do QR Code.
 - Pessoas que concluem a criaçêo.
 - Downloads do molde e acessos ao tutorial.
-- Visitas posteriores ao INEMA.club.
+- Visitas posteriores ao ARCKHÉ AI.
 - Feedback de estudantes e professores sobre montagem, diversêo e utilidade.
 
 ## Próximos passos

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Faça sua Comida — Fábrica de Jogos INEMA</title>
+<title>Faça sua Comida — Fábrica de Jogos ARCKHÉ</title>
 <style>
   :root { --amarelo:#FACC15; --preto:#0c0c10; --texto:#f5f5f5; --painel:#16161ee6; --borda:#272730 }
-  /* a página rola (para mostrar o painel INEMA.CLUB embaixo), mas o jogo fica fixo atrás */
+  /* a página rola (para mostrar o painel ARCKHÉ AI embaixo), mas o jogo fica fixo atrás */
   html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
   html,body { margin:0; background:var(--preto); color:var(--texto);
               touch-action:pan-y; user-select:none; -webkit-user-select:none; font-family:system-ui,-apple-system,"Segoe UI",sans-serif }
@@ -67,7 +67,7 @@
   .hidden { display:none !important }
   pre { text-align:left; background:#0b0b0f; padding:10px; border-radius:10px; overflow:auto; max-height:40vh; font-size:12px; white-space:pre-wrap }
 
-  /* ---------- painel INEMA.CLUB embaixo do jogo (deslize a tela para cima) ---------- */
+  /* ---------- painel ARCKHÉ AI embaixo do jogo (deslize a tela para cima) ---------- */
   #rolagem { position:relative; z-index:4; pointer-events:none }
   #espaco { height:calc(100vh - 46px); height:calc(100dvh - 46px) }
   #painel { pointer-events:auto; background:var(--preto); touch-action:pan-y; text-align:center; padding-bottom:28px }
@@ -102,19 +102,19 @@
 </div>
 <div id="aviso"></div>
 <div id="festa"><div class="g" id="festa-g"></div><div class="p" id="festa-p"></div></div>
-<div id="rodape">Fábrica de Jogos INEMA · v0.2.0</div>
+<div id="rodape">Fábrica de Jogos ARCKHÉ · v0.2.0</div>
 <div id="rolagem">
   <div id="espaco"></div>
   <div id="painel">
-    <button id="puxador">⬆ INEMA.CLUB · Jogue no seu celular</button>
-    <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>INEMA.CLUB</b></div>
+    <button id="puxador">⬆ ARCKHÉ AI · Jogue no seu celular</button>
+    <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>ARCKHÉ AI</b></div>
     <div class="qr-g"><div id="qr-painel"></div><p>📱 Jogue no seu celular</p></div>
     <div class="acoes-p">
       <button class="btn" id="p-baixar">⬇ Baixar o jogo</button>
       <button class="btn" id="p-voltar">⬆ Voltar ao jogo</button>
     </div>
     <p class="txt-p">Baixe o jogo, abra num editor de texto e mude o <b>CONFIG</b>. Depois peça para uma IA criar ingredientes, cardápios e missões novas.
-      Mais jogos na <a href="../../">Fábrica de Jogos INEMA</a> · cursos grátis em <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a></p>
+      Mais jogos na <a href="../../">Fábrica de Jogos ARCKHÉ</a> · cursos grátis em <a href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a></p>
   </div>
 </div>
 <div id="tela"><div class="caixa" id="tela-conteudo"></div></div>
@@ -123,7 +123,7 @@
 
 <script>
 /* =====================================================================
-   FAÇA SUA COMIDA — Fábrica de Jogos INEMA (versêo 0.2.0)
+   FAÇA SUA COMIDA — Fábrica de Jogos ARCKHÉ (versêo 0.2.0)
    ---------------------------------------------------------------------
    QUER CRIAR A SUA VERSêO? Comece mudando os valores do CONFIG abaixo.
    Salve o arquivo e abra de novo no navegador para ver o efeito.
@@ -624,7 +624,7 @@ function atualizaHUD() {
 const escalaCliente = s => clamp(Math.min(s.w / 150, (L.balcaoY - L.cena.y) / 230), 0.5, 1.5);
 function calculaLayout() {
   const w = innerWidth, h = innerHeight;
-  const topo = $("hud").getBoundingClientRect().bottom + 2, rod = 64, util = h - topo - rod;  // rod: faixa INEMA.CLUB (46 px) + rodapé
+  const topo = $("hud").getBoundingClientRect().bottom + 2, rod = 64, util = h - topo - rod;  // rod: faixa ARCKHÉ AI (46 px) + rodapé
   const lay = {};
   if (w > h * 1.15) {           // deitado: cena + bandeja à esquerda, ingredientes à direita
     const cw = Math.round(w * 0.6);
@@ -1117,7 +1117,7 @@ function telaInicio() {
     <div class="linha"><button class="btn" onclick="novaPartida()">▶ Jogar</button>
     <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versêo</button></div>
     ${nv > 1 ? `<p style="font-size:12px;margin-top:10px"><a href="#" style="color:#a1a1aa" onclick="recomeca();return false">recomeçar do nível 1</a></p>` : ""}
-    <p style="font-size:12px;color:#888;margin-top:10px">Fábrica de Jogos INEMA · v${VERSAO}</p>`);
+    <p style="font-size:12px;color:#888;margin-top:10px">Fábrica de Jogos ARCKHÉ · v${VERSAO}</p>`);
 }
 function recomeca() { salvo.nivel = 1; salvo.xp = 0; salva(); telaInicio(); }
 function telaLoja() {
@@ -1162,7 +1162,7 @@ Crie também a missêo "Faça 3 tapiocas".
 Explique o que você mudou.</pre>
     <div class="linha"><button class="btn" onclick="baixar()">⬇ Baixar o jogo</button>
     <button class="btn sec" onclick="telaInicio()">Voltar</button></div>
-    <p style="font-size:13px">Aprenda a criar jogos com IA, de graça, no <b>INEMA.CLUB</b>.</p>`);
+    <p style="font-size:13px">Aprenda a criar jogos com IA, de graça, no <b>ARCKHÉ AI</b>.</p>`);
 }
 function baixar() {
   const blob = new Blob([FONTE_HTML], { type: "text/html" });

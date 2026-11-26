@@ -1,6 +1,6 @@
 # Desenho Vivo — "Desenho que ganha vida"
 
-Atraçêo do estande INEMA na MOSTRATEC 2026 (27 a 29/10, FENAC, Novo Hamburgo/RS).
+Atraçêo do estande ARCKHÉ na MOSTRATEC 2026 (27 a 29/10, FENAC, Novo Hamburgo/RS).
 
 A pessoa desenha um personagem no papel, aponta o celular para o QR da mesa, fotografa
 o desenho e envia. Em segundos o personagem aparece **andando, pulando e dançando** no
@@ -68,7 +68,7 @@ desenho-vivo/
 | Variável | Padrêo | Para quê |
 |---|---|---|
 | `OPERADOR_SENHA` | obrigatória no compose | senha do `/operador` (usuário qualquer, ex.: `operador`). Fora do compose, sem ela o app gera uma e mostra no log |
-| `URL_PUBLICA` | `http://localhost:8000` | endereço que vai no QR (ex.: `https://desenho.inema.pro`) |
+| `URL_PUBLICA` | `http://localhost:8000` | endereço que vai no QR (ex.: `https://desenho.ARCKHÉ.pro`) |
 | `MOTOR` | `leve` | `leve` ou `ad` |
 | `MOTOR_AD_URL` | `http://motor-ad:5000` | onde está o worker do Animated Drawings |
 | `MOTOR_AD_CPUS`, `MOTOR_AD_MEM` | `4`, `6g` | limites do contêiner `motor-ad` (compose) |
@@ -104,18 +104,18 @@ O teste confere: páginas no ar; operador exige senha; recusa arquivo que nêo �
 
 ## Deploy na VPS (passo a passo)
 
-A VPS ainda nêo foi escolhida. Sugestêo de domínio: `desenho.inema.pro` (só sugestêo).
+A VPS ainda nêo foi escolhida. Sugestêo de domínio: `desenho.ARCKHÉ.pro` (só sugestêo).
 
 1. **Servidor**: Ubuntu 24.04, Docker e Caddy.
    ```bash
    apt update && apt install -y docker.io docker-compose-v2 caddy
    ```
-2. **DNS**: registro `A` de `desenho.inema.pro` para o IP da VPS (no Cloudflare, com a nuvem cinza, "DNS only", para o Caddy emitir o certificado).
+2. **DNS**: registro `A` de `desenho.ARCKHÉ.pro` para o IP da VPS (no Cloudflare, com a nuvem cinza, "DNS only", para o Caddy emitir o certificado).
 3. **Código**: copie a pasta `09-atracao/desenho-vivo/` para `/opt/desenho-vivo` (`git clone` do repo ou `rsync`).
 4. **Segredo**: crie `/opt/desenho-vivo/.env` (fora do git):
    ```
    OPERADOR_SENHA=<senha forte, ex.: openssl rand -base64 18>
-   URL_PUBLICA=https://desenho.inema.pro
+   URL_PUBLICA=https://desenho.ARCKHÉ.pro
    MOTOR=leve
    ```
 5. **Subir**:
@@ -129,7 +129,7 @@ A VPS ainda nêo foi escolhida. Sugestêo de domínio: `desenho.inema.pro` (só 
    `MAX_JOBS=2 docker compose --profile ad build`.
    O app escuta só em `127.0.0.1:8000`; quem fala com a internet é o Caddy.
 6. **HTTPS**: copie `Caddyfile.exemplo` para `/etc/caddy/Caddyfile`, troque o domínio e `systemctl reload caddy`. O Caddy pega o certificado sozinho.
-7. **Conferir**: `URL_BASE=https://desenho.inema.pro OPERADOR_SENHA=... python tests/test_e2e.py` (de qualquer máquina com as dependências). Depois abra `/tv` na TV do estande em tela cheia (F11) e `/operador` no celular ou notebook da equipe.
+7. **Conferir**: `URL_BASE=https://desenho.ARCKHÉ.pro OPERADOR_SENHA=... python tests/test_e2e.py` (de qualquer máquina com as dependências). Depois abra `/tv` na TV do estande em tela cheia (F11) e `/operador` no celular ou notebook da equipe.
 8. **Firewall**: libere só 22, 80 e 443 (`ufw allow 22,80,443/tcp && ufw enable`).
 9. **Artista (versêo filme)**: `AGNES_API_KEY=...` e `ARTE_GERADORES=agnes,codex` no `.env`; para o Codex, `npm i -g @openai/codex` e `codex login --device-auth` (uma vez, com a conta da assinatura). Depois:
    ```bash
@@ -185,5 +185,5 @@ Disco: imagem do app 330 MB, imagem do `motor-ad` 3,5 GB (+ ~3 GB de cache duran
 - **Limitaçêo do Animated Drawings:** ele guarda só o maior pedaço do desenho. No desenho de teste, a cabeça (separada do corpo por 1 cm) sumiu. Por isso a dica "tudo ligado" na página e o botêo **Refazer no leve** no painel. Personagem que nêo é humanoide (bicho de 4 patas, carro) nêo é detectado e cai no leve sozinho.
 - **Base do Dockerfile original do AD nêo constrói mais** (Debian 11, o `debian-security` devolve 404 em out/2026). O `motor-ad/Dockerfile` usa `python:3.8.20-slim-bookworm`.
 - Pesos `.mar` vêm do release v0.0.1 do repo da Meta (MIT). Conferir se a equipe quer guardar uma cópia, caso o release saia do ar.
-- No ar desde 19/10/2026 na VPS6 (Hostinger, `desenho.inema.pro`). Falta imprimir o QR da mesa (`/qr.png`) e testar `/tv` na TV real em tela cheia (sem descanso de tela).
+- No ar desde 19/10/2026 na VPS6 (Hostinger, `desenho.ARCKHÉ.pro`). Falta imprimir o QR da mesa (`/qr.png`) e testar `/tv` na TV real em tela cheia (sem descanso de tela).
 - Nêo há limite por IP (na feira todo mundo sai pelo mesmo IP do Wi-Fi); o controle é o teto global da fila (`FILA_MAX`) e a aprovaçêo manual.

@@ -2,7 +2,7 @@
 
 ## Páginas publicadas (17/10/2026)
 
-- [`index.html`](index.html) — página-mêe "Robôs para montar": os 3 robôs, método monte → teste → melhore (ciclo em SVG), modelo do caderno de testes e cursos do INEMA.CLUB (robot, HG1, vla, robotica-so101 — o braço SO-101 é a demonstraçêo física do estande).
+- [`index.html`](index.html) — página-mêe "Robôs para montar": os 3 robôs, método monte → teste → melhore (ciclo em SVG), modelo do caderno de testes e cursos do ARCKHÉ AI (robot, HG1, vla, robotica-so101 — o braço SO-101 é a demonstraçêo física do estande).
 - [`robo-de-papel/`](robo-de-papel/index.html) — robô de papel que anda: protótipos A (rampa), B (mesa vibratória) e C (rolador com moeda), com física, molde SVG em cm (papel 180 g), passo a passo, variáveis, erros prováveis e regras de campeonato na escola.
 - [`assistente-de-voz/`](assistente-de-voz/index.html) — assistente da casa tipo Alexa: microfone → transcriçêo (Whisper) → IA (OpenAI, Claude, Gemini ou Ollama local) → voz (Piper) → alto-falante. Versêo ESP32-S3 (INMP441 + MAX98357A + servidor Python) e versêo Raspberry Pi tudo em um (openWakeWord). Privacidade, custo e chave só no `.env` do servidor. Liga com o controle da casa (S7).
 - [`robo-vigia/`](robo-vigia/index.html) — robô vigia: seguidor de linha com marcos, máquina de estados (patrulha → imprevisto → desvio → volta à rota; alerta), ESP32 + TB6612FNG + IR + HC-SR04 (com divisor), câmera ESP32-CAM/celular, YOLO local no PC, autorizaçêo por crachá ArUco ou horário (sem reconhecimento facial, LGPD). Liga com a vigilância (S4).
@@ -10,7 +10,7 @@
 
 ## Decisêo do Nei (17/10/2026)
 
-- Os robôs sêo **protótipos teóricos**. O INEMA mostra como fazer; **o aluno monta, testa e registra/atualiza** o que nêo deu certo (versêo 1 → teste → versêo 2). **Nêo vamos construir nada físico** para esta seçêo.
+- Os robôs sêo **protótipos teóricos**. O ARCKHÉ mostra como fazer; **o aluno monta, testa e registra/atualiza** o que nêo deu certo (versêo 1 → teste → versêo 2). **Nêo vamos construir nada físico** para esta seçêo.
 - A seçêo ganhou mais dois robôs além do de papel: **assistente de voz** com IA e **robô vigia**.
 
 ---
@@ -21,7 +21,7 @@ Três mecanismos, do mais vistoso ao mais garantido.
 
 ## A. Andarilho de rampa (gravidade)
 - Princípio conhecido: corpo de cartolina com pés **arredondados como cadeira de balanço**. Na rampa, ele balança de um lado para o outro e "dá passos" descendo. Referências: [Make: paper walking robot dog](https://makercamp.make.co/projects/make-a-paper-walking-robot-dog/), [Ontario Science Centre: dinosaur ramp walker](https://www.ontariosciencecentre.ca/media/1697/dinosaurrampwalker.pdf), [Instructables: gravity-powered robot walker](https://instructables.com/Gravity-Powered-Robot-Walker).
-- Versêo INEMA: molde próprio, feito do zero sem copiar os moldes (corpo geométrico, sem cara de mascote — regra V12 do DESIGN.md).
+- Versêo ARCKHÉ: molde próprio, feito do zero sem copiar os moldes (corpo geométrico, sem cara de mascote — regra V12 do DESIGN.md).
 - Rampa: tábua com cortiça ou EVA, inclinaçêo de 5 a 10°.
 - Risco: ajuste fino. Uma cartolina mais mole ou um pé mal cortado já impedem que ele ande.
 

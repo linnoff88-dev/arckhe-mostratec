@@ -1,4 +1,4 @@
-/* Desafios para quem é bom (INEMA na MOSTRATEC 2026).
+/* Desafios para quem é bom (ARCKHÉ na MOSTRATEC 2026).
    Confere a resposta no próprio navegador, sem servidor:
    - a resposta digitada é normalizada (minúsculas, sem acento, vírgula vira ponto);
    - o SHA-256 dela é comparado com o hash guardado na página;

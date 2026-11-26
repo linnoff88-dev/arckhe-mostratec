@@ -93,7 +93,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
   ok(c1.y < c0.y - 30 || c1.x !== c0.x, `celular: arraste move (${c0.y.toFixed(0)} → ${c1.y.toFixed(0)})`);
   await m.screenshot({ path: path.join(SHOTS, "jogo-celular.png") });
 
-  // 5) faixa INEMA.CLUB + painel com QR (regra 17/10)
+  // 5) faixa ARCKHÉ AI + painel com QR (regra 17/10)
   const faixa = await m.evaluate(() => { const r = document.getElementById("puxador").getBoundingClientRect();
     const el = document.elementFromPoint(innerWidth / 2, innerHeight - 20);
     return { top: r.top, bottom: r.bottom, h: r.height, vh: innerHeight, emCima: el && el.id };

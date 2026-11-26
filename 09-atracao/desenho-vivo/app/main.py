@@ -1,4 +1,4 @@
-"""Desenho Vivo — servidor da atraçêo "Desenho que ganha vida" (INEMA na MOSTRATEC 2026).
+"""Desenho Vivo — servidor da atraçêo "Desenho que ganha vida" (ARCKHÉ na MOSTRATEC 2026).
 
 Fluxo: celular envia a foto do desenho -> servidor higieniza e anima (motor leve ou
 Animated Drawings) -> operador aprova -> aparece na TV e no celular da pessoa.

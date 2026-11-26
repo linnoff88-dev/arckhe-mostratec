@@ -1,4 +1,4 @@
-# Desenho Vivo — "Desenho que ganha vida" (INEMA na MOSTRATEC 2026)
+# Desenho Vivo — "Desenho que ganha vida" (ARCKHÉ na MOSTRATEC 2026)
 #
 # Só o motor leve (padrêo, roda em qualquer VPS pequena):
 #   OPERADOR_SENHA=... docker compose up -d --build

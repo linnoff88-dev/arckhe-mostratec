@@ -19,7 +19,7 @@ const estado = page => page.evaluate(() => ({
   capys: E.vagas.filter(Boolean).length, celebra: !!celebra,
 }));
 const foto = (page, nome) => page.screenshot({ path: path.join(SAIDA, nome) });
-// faixa INEMA.CLUB inteira dentro da tela (sem rolar) e QR com pelo menos 180 px
+// faixa ARCKHÉ AI inteira dentro da tela (sem rolar) e QR com pelo menos 180 px
 const confereFaixaQR = async (page, onde) => {
   const r = await page.evaluate(() => {
     const f = document.getElementById("faixa").getBoundingClientRect();
@@ -29,8 +29,8 @@ const confereFaixaQR = async (page, onde) => {
              txt: document.getElementById("faixa").textContent, qr: qr && { w: qr.width, h: qr.height }, H: innerHeight,
              qrTxt: document.querySelector("#tela .qr") ? document.querySelector("#tela .qr").textContent : "" };
   });
-  ok(r.f.vis && r.f.top >= 0 && r.f.bottom <= r.H && r.f.h > 40, `${onde}: faixa INEMA.CLUB visível sem rolar (${Math.round(r.f.top)}–${Math.round(r.f.bottom)} de ${r.H})`);
-  ok(r.txt.includes("Aprenda a criar jogos com IA") && r.txt.includes("de graça") && r.txt.includes("INEMA.CLUB"), `${onde}: texto da faixa`);
+  ok(r.f.vis && r.f.top >= 0 && r.f.bottom <= r.H && r.f.h > 40, `${onde}: faixa ARCKHÉ AI visível sem rolar (${Math.round(r.f.top)}–${Math.round(r.f.bottom)} de ${r.H})`);
+  ok(r.txt.includes("Aprenda a criar jogos com IA") && r.txt.includes("de graça") && r.txt.includes("ARCKHÉ AI"), `${onde}: texto da faixa`);
   ok(r.qr && r.qr.w >= 180 && r.qr.h >= 180, `${onde}: QR com ${r.qr ? Math.round(r.qr.w) : 0} px`);
   ok(r.qrTxt.includes("Jogue no seu celular"), `${onde}: "Jogue no seu celular"`);
 };

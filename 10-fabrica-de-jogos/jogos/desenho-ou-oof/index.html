@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Desenho ou Oof! — Fábrica de Jogos INEMA</title>
+<title>Desenho ou Oof! — Fábrica de Jogos ARCKHÉ</title>
 <style>
   :root { --amarelo:#FACC15; --preto:#0c0c10; --tinta:#15121f; --papel:#fffaf0; --fundo:#241b47;
           --verde:#22c55e; --vermelho:#ef4444; --texto:#f5f5f5 }
-  /* a página rola (para mostrar o painel INEMA.CLUB embaixo), mas o jogo fica fixo atrás */
+  /* a página rola (para mostrar o painel ARCKHÉ AI embaixo), mas o jogo fica fixo atrás */
   html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
   html,body { margin:0; background:var(--preto); color:var(--texto); touch-action:pan-y;
               user-select:none; -webkit-user-select:none; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif }
@@ -183,7 +183,7 @@
   #confete { position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:3 }
   .hidden { display:none !important }
 
-  /* ---------- painel INEMA.CLUB embaixo do jogo (deslize a tela para cima) ---------- */
+  /* ---------- painel ARCKHÉ AI embaixo do jogo (deslize a tela para cima) ---------- */
   #rolagem { position:relative; z-index:4; pointer-events:none }
   #espaco { height:calc(100vh - 46px); height:calc(100dvh - 46px) }
   #painel { pointer-events:auto; background:var(--preto); touch-action:pan-y; text-align:center; padding-bottom:28px }
@@ -244,15 +244,15 @@
 <div id="rolagem">
   <div id="espaco"></div>
   <div id="painel">
-    <button id="puxador">⬆ INEMA.CLUB · Jogue no seu celular</button>
-    <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>INEMA.CLUB</b></div>
+    <button id="puxador">⬆ ARCKHÉ AI · Jogue no seu celular</button>
+    <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>ARCKHÉ AI</b></div>
     <div class="qr-g"><div id="qr-painel"></div><p>📱 Jogue no seu celular</p></div>
     <div class="acoes-p">
       <button class="btn" id="p-baixar">⬇ Baixar o jogo</button>
       <button class="btn" id="p-voltar">⬆ Voltar ao jogo</button>
     </div>
     <p class="txt-p">Baixe o jogo, abra num editor de texto e mude o <b>CONFIG</b>. Depois peça para uma IA criar temas, pincéis, robôs e modos novos.
-      Mais jogos na <a href="../../">Fábrica de Jogos INEMA</a> · cursos grátis em <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a></p>
+      Mais jogos na <a href="../../">Fábrica de Jogos ARCKHÉ</a> · cursos grátis em <a href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a></p>
   </div>
 </div>
 <!-- QR code com o endereço do jogo (vem do arquivo qr-jogo.svg; fica aqui dentro para funcionar sem internet) -->
@@ -260,7 +260,7 @@
 
 <script>
 /* =====================================================================
-   DESENHO OU OOF! — Fábrica de Jogos INEMA (versêo 0.1.0)
+   DESENHO OU OOF! — Fábrica de Jogos ARCKHÉ (versêo 0.1.0)
    ---------------------------------------------------------------------
    Cada rodada tem um TEMA e um tempo para desenhar. Depois todo mundo
    vota no MELHOR (⭐) e no PIOR (💥 Oof!). O pior cai fora. Quem ficar
@@ -1345,7 +1345,7 @@ function telaInicio() {
       <div class="linha" style="margin-top:0"><button class="btn sec" id="i-meus">🖼️ Meus desenhos</button>
       <button class="btn sec" id="i-criar">🛠️ Criar a minha versêo</button></div>
     </div>
-    <p class="rodape-cx">Fábrica de Jogos INEMA · v${VERSAO}</p>`;
+    <p class="rodape-cx">Fábrica de Jogos ARCKHÉ · v${VERSAO}</p>`;
   $("i-jogar").onclick = () => novaPartida("robos");
   $("i-amigos").onclick = telaAmigos;
   $("i-meus").onclick = telaMeus;
@@ -1406,7 +1406,7 @@ function telaCriar() {
     <pre>Neste jogo "Desenho ou Oof!", crie um modo novo "Desenho às cegas": o quadro fica coberto enquanto a pessoa desenha e só aparece na votaçêo.
 Adicione também 10 temas sobre ciência e um pincel "neon" que brilha, liberado no nível 8. Explique o que você mudou.</pre>
     <div class="linha"><button class="btn" id="c-baixar">⬇ Baixar o jogo</button><button class="btn sec" id="c-voltar">Voltar</button></div>
-    <p style="font-size:14px">Aprenda a criar jogos com IA, de graça, no <b>INEMA.CLUB</b>.</p>`;
+    <p style="font-size:14px">Aprenda a criar jogos com IA, de graça, no <b>ARCKHÉ AI</b>.</p>`;
   $("c-baixar").onclick = baixar; $("c-voltar").onclick = telaInicio;
   mostra("criar");
 }

@@ -1,10 +1,10 @@
-# Viabilidade — MOSTRATEC 2026 × INEMA.club
+# Viabilidade — MOSTRATEC 2026 × ARCKHÉ AI
 
 Análise de 16/10/2026 sobre o documento [docs/ideias-original.md](docs/ideias-original.md).
 
 ## Resumo
 
-**Dá para fazer, mas só o MVP sem foto e com moldes prontos.** O que limita é o calendário: o INEMA fica na MOSTRATEC 2026 de **27 a 29/10** (a feira vai até 30; confirmado pelo Nei em 19/10). Faltam **11 dias**, e o material impresso precisa estar pronto até 26/10. Isso dá tempo para a página e o PDF. Nêo dá tempo para testar com segurança um molde mecânico nem para a revisêo jurídica do fluxo com foto.
+**Dá para fazer, mas só o MVP sem foto e com moldes prontos.** O que limita é o calendário: o ARCKHÉ fica na MOSTRATEC 2026 de **27 a 29/10** (a feira vai até 30; confirmado pelo Nei em 19/10). Faltam **11 dias**, e o material impresso precisa estar pronto até 26/10. Isso dá tempo para a página e o PDF. Nêo dá tempo para testar com segurança um molde mecânico nem para a revisêo jurídica do fluxo com foto.
 
 > Primeira açêo: confirmar com a Fundaçêo Liberato a data e se pode distribuir material no estande ou na circulaçêo.
 
@@ -14,7 +14,7 @@ Análise de 16/10/2026 sobre o documento [docs/ideias-original.md](docs/ideias-o
 |---|-------|------------------------------|--------|
 | 4 | Suporte de celular recortável | **Alta** | Uma peça plana. Testa em 1 dia. Útil e barato |
 | 9 | Carta "Que criador você é?" | **Alta** | Só HTML + regras. Sem IA em tempo real, sem dado pessoal |
-| 10 | Agente de IA em papel (card + missêo) | **Alta** | Ponte natural para a trilha de agentes do INEMA.club |
+| 10 | Agente de IA em papel (card + missêo) | **Alta** | Ponte natural para a trilha de agentes do ARCKHÉ AI |
 | 2 | Origami robótico | **Alta** | O molde já existe em domínio público. O trabalho é a arte |
 | 7/8 | Paper toy personalizado **sem foto** (por escolhas) | **Média-alta** | Viável se a arte vier de **combinações pré-geradas** (cabelo × roupa × acessório × missêo) sobre 1 molde base testado |
 | 5 | Flipbook | Média | Exige corte preciso e encadernaçêo. Rende mais como brinde impresso pronto do que como PDF |
@@ -42,7 +42,7 @@ Análise de 16/10/2026 sobre o documento [docs/ideias-original.md](docs/ideias-o
 |-----|---------|
 | 1 | Confirmar data/regras do evento. Escolher 1 molde base (paper toy cúbico + suporte de celular) |
 | 2–3 | Imprimir e testar o molde base em P&B e colorido. Medir o tempo de montagem |
-| 2–4 | Gerar e revisar o banco de artes (flux2-klein, design INEMA) |
+| 2–4 | Gerar e revisar o banco de artes (flux2-klein, design ARCKHÉ) |
 | 4–6 | Página mobile: escolha de trilha (estudante/professor/cientista) → quiz de 3 perguntas → combinaçêo → prévia → PDF |
 | 6–7 | Tutorial curto (vídeo 9:16 + passo a passo ilustrado) e o kit do professor em PDF |
 | 7 | Arte do cartêo A6 com QR e envio para a gráfica |
@@ -54,7 +54,7 @@ Análise de 16/10/2026 sobre o documento [docs/ideias-original.md](docs/ideias-o
 - Data confirmada e o que a organizaçêo permite (estande próprio? só distribuiçêo?).
 - Quantidade de cartões e moldes impressos (orçamento da gráfica).
 - Qual personagem/molde base vira o carro-chefe.
-- Domínio da página (`inematds.github.io/mostratec/` ou um subdomínio do inema.club).
+- Domínio da página (`linnoff88-dev.github.io/arckhe-/` ou um subdomínio do ARCKHÉ AI).
 - Confirmar que a opçêo com foto fica fora de 2026.
 
 ## Decisões do Nei (16/10/2026)

@@ -1,4 +1,4 @@
-// Teste do padrão da Fábrica de Jogos INEMA para o "Faça sua Comida".
+// Teste do padrão da Fábrica de Jogos ARCKHÉ para o "Faça sua Comida".
 // Uso: node testa.cjs   (screenshots vão para ./shots/)
 const { execSync } = require("child_process");
 const { chromium } = require(execSync("npm root -g").toString().trim() + "/playwright");
@@ -175,7 +175,7 @@ async function atende(page, erra = false) {
     ok((await estado(page)).atendidos === 1, "celular: toque atende o cliente");
     const sobra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     ok(sobra <= 0, "celular sem rolagem lateral");
-    // faixa INEMA.CLUB visível embaixo, sem cobrir os ingredientes nem o ENTREGAR
+    // faixa ARCKHÉ AI visível embaixo, sem cobrir os ingredientes nem o ENTREGAR
     const fx = await page.evaluate(() => { const r = document.getElementById("puxador").getBoundingClientRect(); return { top: r.top, bottom: r.bottom, h: r.height }; });
     ok(fx.h === 46 && Math.abs(fx.bottom - 844) <= 1, "celular: faixa amarela visível embaixo " + JSON.stringify(fx));
     const lay3 = await page.evaluate(() => jogo.layout());

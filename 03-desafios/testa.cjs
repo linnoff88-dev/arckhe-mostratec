@@ -26,7 +26,7 @@ const VARIANTES = {
   'frase-provavel': { certa: ['20,0', '24%'], errada: ['20', '20'] },
   'sensor-solo': { certa: ['50', '- 10', '0'], errada: ['50', '-11', '0'] },
   'graus-de-liberdade': { certa: ['5', '3', '1'], errada: ['6', '3', '0'] },
-  'cinematica': { certa: ['18.0', '11'], errada: ['18', '-1'] },
+  'cARCKHÉtica': { certa: ['18.0', '11'], errada: ['18', '-1'] },
   'pega-e-solta': { certa: ['C, A, E, B, F, D, E, A, F'], errada: ['ACEBFDEAF'] },
   'dados-de-treino': { certa: ['4.800', '240 000'], errada: ['4000', '200000'] },
   'no-estande': { certa: ['2', '4', '5'], errada: ['2', '5', '4'] },

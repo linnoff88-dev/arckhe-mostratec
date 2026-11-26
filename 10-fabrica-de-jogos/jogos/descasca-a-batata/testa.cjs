@@ -93,7 +93,7 @@ fs.mkdirSync(SHOTS, { recursive: true });
   await cel.waitForTimeout(300);
   await cel.screenshot({ path: path.join(SHOTS, 'jogando-celular-390.png') });
 
-  // 5) faixa INEMA.CLUB + painel com QR (celular 390×844)
+  // 5) faixa ARCKHÉ AI + painel com QR (celular 390×844)
   const fx = await cel.evaluate(() => {
     const r = document.getElementById('puxador').getBoundingClientRect();
     const l = document.getElementById('loja').getBoundingClientRect();

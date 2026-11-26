@@ -1,7 +1,7 @@
 # CLAUDE.md — mostratec
 
-- Projeto: experiência INEMA.club na MOSTRATEC 2026 (QR → personagem → molde de papel em PDF). Planejamento em `VIABILIDADE.md`.
-- Repo `inematds/mostratec`, autor dos commits `inematds <inematds@gmail.com>`.
+- Projeto: experiência ARCKHÉ AI na MOSTRATEC 2026 (QR → personagem → molde de papel em PDF). Planejamento em `VIABILIDADE.md`.
+- Repo `linnoff88-dev/mostratec`, autor dos commits `linnoff88-dev <linnoff88-dev@gmail.com>`.
 - Público: adolescentes do ensino médio (expositores e visitantes da MOSTRATEC). Tom e missões para essa idade, nada infantil.
 - Fluxo **sem foto** é o padrêo. Nada de coletar dado pessoal, e o PDF é gerado no navegador.
 

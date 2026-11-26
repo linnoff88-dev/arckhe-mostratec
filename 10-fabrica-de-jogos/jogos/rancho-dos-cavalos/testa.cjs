@@ -172,7 +172,7 @@ const PC = { viewport: { width: 1280, height: 800 } };
   }
   ok((await est(m)).cavalos >= 1, "celular: laçou com o botão Girar e soltar");
 
-  // 5) faixa INEMA.CLUB + painel com QR (regra 17/10)
+  // 5) faixa ARCKHÉ AI + painel com QR (regra 17/10)
   await m.evaluate(() => irPara("estabulo")); await espera(400);
   const faixa = await m.evaluate(() => { const r = document.getElementById("puxador").getBoundingClientRect();
     const el = document.elementFromPoint(innerWidth / 2, innerHeight - 20);

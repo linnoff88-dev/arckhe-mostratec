@@ -1,4 +1,4 @@
-# 10 — Fábrica de Jogos INEMA (conceito, 17/10/2026)
+# 10 — Fábrica de Jogos ARCKHÉ (conceito, 17/10/2026)
 
 **Objetivo do Nei:** fazer o adolescente **querer criar o próprio jogo** para jogar com os amigos. A feira é só a porta de entrada. O sistema fica online depois e continua puxando a pessoa.
 
@@ -23,7 +23,7 @@ FEIRA  ovo de plástico com QR
   ↓
 5. BAIXAR    o jogo vira UM arquivo .html → abre em qualquer lugar, manda no WhatsApp, publica grátis
   ↓
-6. SUBIR DE NÍVEL   trilha INEMA.club: do HTML ao Roblox Studio ("faça o seu roube um ovo no Roblox com IA")
+6. SUBIR DE NÍVEL   trilha ARCKHÉ AI: do HTML ao Roblox Studio ("faça o seu roube um ovo no Roblox com IA")
 ```
 
 Cada etapa é uma **conquista**, igual a um jogo: 🥚 Chocou → 🎮 Jogou → 🛠️ Mudou → 🤖 Criou com IA → 📦 Publicou → 🏆 Roblox.
@@ -39,11 +39,11 @@ Cada etapa é uma **conquista**, igual a um jogo: 🥚 Chocou → 🎮 Jogou →
 
 | Peça | Como | Custo |
 |---|---|---|
-| Site, jogo e editor | Páginas estáticas no GitHub Pages (`inematds/mostratec`, repo **público**) | Zero |
+| Site, jogo e editor | Páginas estáticas no GitHub Pages (`linnoff88-dev/mostratec`, repo **público**) | Zero |
 | Pets | Banco de 40 a 60 pets pré-gerados (flux2-klein local) com raridade | Zero |
 | Ovo chocado | O QR do ovo leva um código (`?ovo=LND-7F3A`). Sem ovo, a pessoa choca um aleatório | Zero |
 | Salvar progresso | No próprio navegador (localStorage) + um **código do pet** para recuperar. Sem conta | Zero |
-| IA para criar | A IA gratuita **da própria pessoa** (ChatGPT, Gemini, Claude). O site só entrega os prompts | Zero para o INEMA |
+| IA para criar | A IA gratuita **da própria pessoa** (ChatGPT, Gemini, Claude). O site só entrega os prompts | Zero para o ARCKHÉ |
 | Multiplayer | Só no estande (rede local). Online é contra robôs. Online multiplayer fica para depois (VPS) | — |
 
 **Privacidade:** sem cadastro, sem nome, sem foto, sem e-mail. Nada de dado pessoal de menor sai do celular.
@@ -53,7 +53,7 @@ Cada etapa é uma **conquista**, igual a um jogo: 🥚 Chocou → 🎮 Jogou →
 1. **Editor sem código:** escolher pet, cenário (floresta, espaço, cidade, laboratório), velocidade, quantidade de ovos, regra de roubo.
 2. **10 prompts prontos para IA**, do fácil ao difícil: mudar cores → novo pet → power-up → chefêo → modo 2 jogadores.
 3. **Download** do jogo em um `.html` com o código legível e comentado em português.
-4. **Guia Roblox**: o mesmo jogo explicado em Luau, passo a passo no Roblox Studio com o assistente de IA. Fica na trilha do INEMA.club. Nêo dá para testar Roblox Studio no Linux daqui, entêo o guia precisa ser validado num Windows ou Mac.
+4. **Guia Roblox**: o mesmo jogo explicado em Luau, passo a passo no Roblox Studio com o assistente de IA. Fica na trilha do ARCKHÉ AI. Nêo dá para testar Roblox Studio no Linux daqui, entêo o guia precisa ser validado num Windows ou Mac.
 
 ## Cronograma até 26/10
 
@@ -65,11 +65,11 @@ Cada etapa é uma **conquista**, igual a um jogo: 🥚 Chocou → 🎮 Jogou →
 | 22–23 | 10 prompts de IA testados + página de conquistas |
 | 23–24 | Landing do QR, arte dos ovos, cartêo; teste com 3 a 5 adolescentes |
 | 25–26 | Ajustes, congelar, imprimir QRs, montar os ovos |
-| depois | Guia Roblox + trilha INEMA.club; multiplayer online |
+| depois | Guia Roblox + trilha ARCKHÉ AI; multiplayer online |
 
 ## Decisões do Nei
 
 - Tornar o repo público (necessário para o GitHub Pages).
-- Nome: "Fábrica de Jogos INEMA"? "Choca & Cria"? Outro?
+- Nome: "Fábrica de Jogos ARCKHÉ"? "Choca & Cria"? Outro?
 - Quantos ovos físicos (cápsulas de plástico + QR impresso).
-- Domínio: `inematds.github.io/mostratec/` ou um subdomínio do inema.club.
+- Domínio: `linnoff88-dev.github.io/arckhe-/` ou um subdomínio do ARCKHÉ AI.

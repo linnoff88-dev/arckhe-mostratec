@@ -7,7 +7,7 @@
   "descricao": "App Next.js + Prisma estilo Poki: arcade, educacional e trilhas profissionais. Os 119 jogos dele estêo nesta página, logo abaixo.",
   "datas": "criado 28/12/2025 · último commit 10/03/2026",
   "situacao": "fora",
-  "nota": "O app nêo está no ar: eai.inema.club hoje abre o INEMA Aventura. Os jogos estêo aqui embaixo.",
+  "nota": "O app nêo está no ar: eai.ARCKHÉ AI hoje abre o ARCKHÉ Aventura. Os jogos estêo aqui embaixo.",
   "link": "#jogos",
   "rotulo": "Ver os 119 jogos",
   "capa": "capas/capivara-evolution.jpg"
@@ -21,7 +21,7 @@
   "datas": "criado 20/06/2026",
   "situacao": "no ar",
   "nota": "Só a página-guia; o app que ela apresenta nêo está no ar.",
-  "link": "https://inematds.github.io/eai-guia/",
+  "link": "https://linnoff88-dev.github.io/arckhe-/",
   "rotulo": "Abrir o guia",
   "capa": "capas/proj-eai-guia.jpg"
  },
@@ -34,7 +34,7 @@
   "datas": "criado e parado em 28/12/2025",
   "situacao": "nunca publicado",
   "nota": "Projeto Godot, nunca foi publicado. É o mais abandonado.",
-  "link": "https://github.com/inematds/IAcao",
+  "link": "https://github.com/linnoff88-dev/IAcao",
   "rotulo": "Ver no GitHub",
   "capa": ""
  },
@@ -47,22 +47,22 @@
   "datas": "jan/2026 (4 commits)",
   "situacao": "no ar",
   "nota": "Só a página-guia está no ar; o app em si nêo.",
-  "link": "https://inematds.github.io/hola/",
+  "link": "https://linnoff88-dev.github.io/arckhe-/",
   "rotulo": "Abrir o guia",
   "capa": "capas/proj-hola.jpg"
  },
  {
   "id": "P5",
-  "nome": "inemaacademia",
-  "repo": "inemaacademia",
+  "nome": "ARCKHÉacademia",
+  "repo": "ARCKHÉacademia",
   "grupo": "Educaçêo infantil e escolar",
   "descricao": "Plataforma BNCC do 6º ao 9º ano com gamificaçêo, painel do professor e tutor IA.",
   "datas": "criado 05/03/2026 · revisado 19/10/2026 (v0.3.0)",
   "situacao": "no ar",
   "nota": "Só a página-guia está no ar; o app em si está fora (Vercel 402). Roda completo localmente. Para publicar, falta mais conteúdo do que estrutura.",
-  "link": "https://inematds.github.io/inemaacademia/",
+  "link": "https://linnoff88-dev.github.io/arckhe-/",
   "rotulo": "Abrir o guia",
-  "capa": "capas/proj-inemaacademia.jpg"
+  "capa": "capas/proj-ARCKHÉacademia.jpg"
  },
  {
   "id": "P6",
@@ -72,8 +72,8 @@
   "descricao": "Crianças criam e leem histórias interativas com personagens animados e cenários.",
   "datas": "criado 04/03/2026 · revisado 19/10/2026 (v1.3.0)",
   "situacao": "no ar",
-  "nota": "App no ar no GitHub Pages desde 19/10 (v1.3.0): as criações ficam salvas no navegador de cada aparelho, com exportar/importar cópia. Guia em inematds.github.io/animabooksf/guia/.",
-  "link": "https://inematds.github.io/animabooksf/",
+  "nota": "App no ar no GitHub Pages desde 19/10 (v1.3.0): as criações ficam salvas no navegador de cada aparelho, com exportar/importar cópia. Guia em linnoff88-dev.github.io/arckhe-/guia/.",
+  "link": "https://linnoff88-dev.github.io/arckhe-/",
   "rotulo": "Abrir o app",
   "capa": "capas/proj-animabooksf.jpg"
  },
@@ -86,7 +86,7 @@
   "datas": "criado e parado em 01/03/2026 (1 commit)",
   "situacao": "fora",
   "nota": "Fora do ar: o Vercel responde 402.",
-  "link": "https://github.com/inematds/profeale",
+  "link": "https://github.com/linnoff88-dev/profeale",
   "rotulo": "Ver no GitHub",
   "capa": ""
  },
@@ -99,7 +99,7 @@
   "datas": "criado e último commit em 02/12/2025",
   "situacao": "no ar",
   "nota": "O app funciona no GitHub Pages.",
-  "link": "https://inematds.github.io/Playbook/",
+  "link": "https://linnoff88-dev.github.io/arckhe-/",
   "rotulo": "Abrir o app",
   "capa": "capas/proj-playbook.jpg"
  },
@@ -112,7 +112,7 @@
   "datas": "criado 02/12/2025 · último commit 19/12/2025",
   "situacao": "no ar",
   "nota": "O app funciona no GitHub Pages. P8 e P9 sêo o mesmo app em dois idiomas.",
-  "link": "https://inematds.github.io/Playbook-IA/",
+  "link": "https://linnoff88-dev.github.io/arckhe-/",
   "rotulo": "Abrir o app",
   "capa": "capas/proj-playbook-ia.jpg"
  }

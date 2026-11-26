@@ -57,10 +57,10 @@ Uma maquete com S1, S2, S4, S5 e S6 funcionando, e o **painel ao vivo no telêo*
 ## O que dá para entregar até 27/10
 
 - Até lá cabe **1 maquete** com S2 (irrigaçêo), S4 (câmera com alerta) e S5 (energia) + o painel, se as peças chegarem em 2 ou 3 dias. Comprar já.
-- O resto entra como **guia + trilha INEMA.club** ("monte e venda o seu"), com lista de compras, esquema de ligaçêo, código e ficha de negócio.
+- O resto entra como **guia + trilha ARCKHÉ AI** ("monte e venda o seu"), com lista de compras, esquema de ligaçêo, código e ficha de negócio.
 
 ## Decisões do Nei
 
 - Montamos a maquete física para o estande? (Compra de peças hoje/amanhê.)
 - Quais 3 soluções entram na maquete?
-- Painel: Home Assistant (pronto, robusto) ou painel próprio INEMA (mais didático, mais trabalho)?
+- Painel: Home Assistant (pronto, robusto) ou painel próprio ARCKHÉ (mais didático, mais trabalho)?

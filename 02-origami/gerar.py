@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera o molde A4 do "Oráculo do Futuro" (quem-quem / come-come INEMA).
+"""Gera o molde A4 do "Oráculo do Futuro" (quem-quem / come-come ARCKHÉ).
 
 Saída: oraculo-do-futuro.html e oraculo-do-futuro.pdf (via Chromium headless).
 Uso:  ../.venv/bin/python gerar.py [--url https://...]
@@ -8,7 +8,7 @@ Geometria (quadrado normalizado 0..1, impresso com o lado da arte PARA BAIXO no 
 - quadradinho de canto [0,.25]²       -> face de fora (bolsos): mascote
 - resto do triângulo de canto          -> faces de dentro: números 1–8
 - triângulos do quadrado interno       -> embaixo das abas: missões
-- meias-faixas do losango              -> verso da aba: "inema.club"
+- meias-faixas do losango              -> verso da aba: "ARCKHÉ AI"
 """
 import argparse, math, subprocess, pathlib, html
 import qrcode, qrcode.image.svg
@@ -160,7 +160,7 @@ def montar(url):
         els.append(texto_bloco(mx + 8.6*ux, my + 8.6*uy, a, ["MISSêO " + str(i + 1)], 2.4, peso=800, cor="#854d0e", fam="Sora"))
         els.append(texto_bloco(mx - 1.8*ux, my - 1.8*uy, a, quebra(MISSOES[i], 16), 2.55, peso=500))
         ax, ay = mm(fp(BASE_ABA))
-        els.append(texto_bloco(ax, ay, a, ["inema.club"], 2.4, peso=700, cor="#9a9a9a", fam="Sora"))
+        els.append(texto_bloco(ax, ay, a, ["ARCKHÉ AI"], 2.4, peso=700, cor="#9a9a9a", fam="Sora"))
     # linha de corte
     els.append(f'<rect x="{OX}" y="{OY}" width="{S}" height="{S}" fill="none" stroke="{PRETO}" stroke-width="0.5"/>')
     qr = gerar_qr(url)
@@ -179,7 +179,7 @@ JOGO = ("Escolha um mascote e soletre o nome dele abrindo e fechando o oráculo.
 def html_pagina(svg, qr, url):
     passos = "".join(f"<li>{html.escape(p)}</li>" for p in PASSOS)
     return f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<title>Oráculo do Futuro — INEMA.CLUB</title>
+<title>Oráculo do Futuro — ARCKHÉ AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
 @page {{ size: A4; margin: 0 }}
@@ -205,12 +205,12 @@ ol {{ margin:1.5mm 0 1.5mm 4.5mm; padding:0 }} li {{ margin:0.4mm 0 }}
   <div class="jogo"><b>Como jogar:</b> {html.escape(JOGO)}</div>
   <div class="aviso">Imprima em 100% (sem "ajustar à página"). Linha contínua = cortar · tracejada = dobrar.</div>
  </div>
- <div class="lado">{qr}<div class="marca">INEMA.CLUB</div>Trilhas grátis de IA para o seu projeto.</div>
+ <div class="lado">{qr}<div class="marca">ARCKHÉ AI</div>Trilhas grátis de IA para o seu projeto.</div>
 </div></div></body></html>"""
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--url", default="https://inema.club/?src=mostratec")
+    ap.add_argument("--url", default="https://ARCKHÉ AI/?src=mostratec")
     a = ap.parse_args()
     svg, qr = montar(a.url)
     out_html = AQUI / "oraculo-do-futuro.html"

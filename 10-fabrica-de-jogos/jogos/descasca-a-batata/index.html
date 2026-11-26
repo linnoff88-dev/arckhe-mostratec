@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Descasca a Batata — Fábrica de Jogos INEMA</title>
+<title>Descasca a Batata — Fábrica de Jogos ARCKHÉ</title>
 <style>
   :root { --amarelo:#FACC15; --preto:#0c0c10; --texto:#f5f5f5 }
-  /* a página rola (para mostrar o painel INEMA.CLUB embaixo), mas o canvas fica fixo e trava o gesto de arrastar */
+  /* a página rola (para mostrar o painel ARCKHÉ AI embaixo), mas o canvas fica fixo e trava o gesto de arrastar */
   html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
   html,body { margin:0; background:var(--preto); color:var(--texto);
               touch-action:pan-y; user-select:none; -webkit-user-select:none; font-family:system-ui,-apple-system,"Segoe UI",sans-serif }
@@ -48,7 +48,7 @@
            border:3px solid var(--amarelo); font-weight:900; pointer-events:none; opacity:0; transition:opacity .3s; text-align:center;
            font-size:clamp(18px,3.6vw,30px); z-index:4; max-width:90vw }
   #rodape { position:fixed; left:0; right:0; bottom:47px; text-align:center; font-size:10px; color:#666; pointer-events:none }
-  /* ---------- painel INEMA.CLUB embaixo do jogo (deslize a tela para cima) ---------- */
+  /* ---------- painel ARCKHÉ AI embaixo do jogo (deslize a tela para cima) ---------- */
   #rolagem { position:relative; z-index:4; pointer-events:none }
   #espaco { height:calc(100vh - 46px); height:calc(100dvh - 46px) }
   #painel { pointer-events:auto; background:var(--preto); touch-action:pan-y; text-align:center; padding-bottom:28px }
@@ -85,19 +85,19 @@
   <button class="btn" id="b-vel"></button>
   <button class="btn" id="b-valor"></button>
 </div>
-<div id="rodape">Fábrica de Jogos INEMA · v0.2.0</div>
+<div id="rodape">Fábrica de Jogos ARCKHÉ · v0.2.0</div>
 <div id="rolagem">
   <div id="espaco"></div>
   <div id="painel">
-    <button id="puxador">⬆ INEMA.CLUB · Jogue no seu celular</button>
-    <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>INEMA.CLUB</b></div>
+    <button id="puxador">⬆ ARCKHÉ AI · Jogue no seu celular</button>
+    <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>ARCKHÉ AI</b></div>
     <div class="qr-g"><div id="qr-painel"></div><p>📱 Jogue no seu celular</p></div>
     <div class="acoes-p">
       <button class="btn" id="p-baixar">⬇ Baixar o jogo</button>
       <button class="btn" id="p-voltar">⬆ Voltar ao jogo</button>
     </div>
     <p class="txt-p">Baixe o jogo, abra num editor de texto e mude o <b>CONFIG</b>. Depois peça para uma IA criar legumes, ferramentas e pedidos de clientes novos.
-      Mais jogos na <a href="../../">Fábrica de Jogos INEMA</a> · cursos grátis em <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a></p>
+      Mais jogos na <a href="../../">Fábrica de Jogos ARCKHÉ</a> · cursos grátis em <a href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a></p>
   </div>
 </div>
 <!-- QR code com o endereço do jogo (vem do arquivo qr-jogo.svg; fica aqui dentro para funcionar sem internet) -->
@@ -106,7 +106,7 @@
 
 <script>
 /* =====================================================================
-   DESCASCA A BATATA — Fábrica de Jogos INEMA (versêo 0.2.0)
+   DESCASCA A BATATA — Fábrica de Jogos ARCKHÉ (versêo 0.2.0)
    ---------------------------------------------------------------------
    QUER CRIAR A SUA VERSêO? Comece mudando os valores do CONFIG abaixo.
    Salve o arquivo e abra de novo no navegador para ver o efeito.
@@ -215,7 +215,7 @@ function redimensiona() {
   LW = innerWidth; LH = innerHeight;
   cv.width = LW * dpr; cv.height = LH * dpr;
   const deitado = LW > LH;
-  const topo = deitado ? Math.min(150, LH * 0.17) : 140, baixo = 146;   // embaixo: loja + faixa INEMA.CLUB (46 px)
+  const topo = deitado ? Math.min(150, LH * 0.17) : 140, baixo = 146;   // embaixo: loja + faixa ARCKHÉ AI (46 px)
   const pr = Math.max(42, Math.min(80, Math.min(LW, LH) * 0.12));
   const altura = LH - topo - baixo - (deitado ? 0 : pr * 0.9);   // no celular em pé, a panela fica embaixo
   const S = Math.min(LW * 0.78, altura * 0.78, 520);
@@ -837,7 +837,7 @@ function telaInicio() {
     <div class="linha"><button class="btn" onclick="novaPartida()">▶ ${tem ? "Continuar" : "Jogar"}</button>
     <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versêo</button></div>
     ${tem ? `<p><button class="btn sec" style="font-size:12px;padding:6px 10px" onclick="zerar()">↺ Começar do zero</button></p>` : ""}
-    <p style="font-size:12px;color:#888;margin-top:14px">Fábrica de Jogos INEMA · v${VERSAO}</p>`);
+    <p style="font-size:12px;color:#888;margin-top:14px">Fábrica de Jogos ARCKHÉ · v${VERSAO}</p>`);
 }
 function zerar() { P = progressoNovo(); salva(); telaInicio(); }
 function telaCriar() {
@@ -852,7 +852,7 @@ você descasca, e uma missêo "Descasque 2 cebolas
 sem chorar demais". Explique o que você mudou.</pre>
     <div class="linha"><button class="btn" onclick="baixar()">⬇ Baixar o jogo</button>
     <button class="btn sec" onclick="telaInicio()">Voltar</button></div>
-    <p style="font-size:13px">Aprenda a criar jogos com IA, de graça, no <b>INEMA.CLUB</b>.</p>`);
+    <p style="font-size:13px">Aprenda a criar jogos com IA, de graça, no <b>ARCKHÉ AI</b>.</p>`);
 }
 function baixar() {
   const blob = new Blob([FONTE_HTML], { type: "text/html" });

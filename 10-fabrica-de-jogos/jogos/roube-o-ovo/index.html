@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Roube o Ovo — Fábrica de Jogos INEMA</title>
+<title>Roube o Ovo — Fábrica de Jogos ARCKHÉ</title>
 <style>
   :root { --amarelo:#FACC15; --preto:#0c0c10; --texto:#f5f5f5; --painel:#16161ee6; --borda:#272730 }
-  /* a página rola (para mostrar o painel INEMA.CLUB embaixo), mas o jogo fica fixo atrás */
+  /* a página rola (para mostrar o painel ARCKHÉ AI embaixo), mas o jogo fica fixo atrás */
   html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
   html,body { margin:0; background:var(--preto); color:var(--texto);
               touch-action:pan-y; user-select:none; -webkit-user-select:none; font-family:system-ui,-apple-system,"Segoe UI",sans-serif }
@@ -57,7 +57,7 @@
   .hidden { display:none !important }
   pre { text-align:left; background:#0b0b0f; padding:10px; border-radius:10px; overflow:auto; max-height:40vh; font-size:12px; white-space:pre-wrap }
 
-  /* ---------- painel INEMA.CLUB embaixo do jogo (deslize a tela para cima) ---------- */
+  /* ---------- painel ARCKHÉ AI embaixo do jogo (deslize a tela para cima) ---------- */
   #rolagem { position:relative; z-index:4; pointer-events:none }
   #espaco { height:calc(100vh - 46px); height:calc(100dvh - 46px) }
   #painel { pointer-events:auto; background:var(--preto); touch-action:pan-y; text-align:center; padding-bottom:28px }
@@ -101,15 +101,15 @@
 <div id="rolagem">
   <div id="espaco"></div>
   <div id="painel">
-    <button id="puxador">⬆ INEMA.CLUB · Jogue no seu celular</button>
-    <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>INEMA.CLUB</b></div>
+    <button id="puxador">⬆ ARCKHÉ AI · Jogue no seu celular</button>
+    <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>ARCKHÉ AI</b></div>
     <div class="qr-g"><div id="qr-painel"></div><p>📱 Jogue no seu celular</p></div>
     <div class="acoes-p">
       <button class="btn" id="p-baixar">⬇ Baixar o jogo</button>
       <button class="btn" id="p-voltar">⬆ Voltar ao jogo</button>
     </div>
     <p class="txt-p">Baixe o jogo, abra num editor de texto e mude o <b>CONFIG</b>. Depois peça para uma IA criar robôs, pets, missões e cenários novos.
-      Mais jogos na <a href="../../">Fábrica de Jogos INEMA</a> · cursos grátis em <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a></p>
+      Mais jogos na <a href="../../">Fábrica de Jogos ARCKHÉ</a> · cursos grátis em <a href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a></p>
   </div>
 </div>
 <div id="tela"><div class="caixa" id="tela-conteudo"></div></div>
@@ -118,7 +118,7 @@
 
 <script>
 /* =====================================================================
-   ROUBE O OVO — Fábrica de Jogos INEMA (versêo 0.3.0)
+   ROUBE O OVO — Fábrica de Jogos ARCKHÉ (versêo 0.3.0)
    ---------------------------------------------------------------------
    QUER CRIAR A SUA VERSêO? Comece mudando os valores do CONFIG abaixo.
    Salve o arquivo e abra de novo no navegador para ver o efeito.
@@ -216,7 +216,7 @@ const params = new URLSearchParams(location.search);
 const DEMO = params.has("demo");          // ?demo=1 → o jogo joga sozinho (vitrine do estande)
 const CODIGO_OVO = (params.get("ovo") || "").toUpperCase();
 const CHAVE_PROGRESSO = "roube-ovo-progresso";
-const FAIXA = 46;                         // altura da faixa amarela INEMA.CLUB fixa embaixo da tela (px)
+const FAIXA = 46;                         // altura da faixa amarela ARCKHÉ AI fixa embaixo da tela (px)
 
 // painel embaixo do jogo: o puxador amarelo sobe o painel; "Voltar ao jogo" desce
 $("qr-painel").innerHTML = $("tpl-qr").innerHTML;   // o desenho do QR code (fica no <template>)
@@ -847,7 +847,7 @@ function telaInicio() {
     <span class="nv">⭐ Nível ${nivel} · ${cenarioAtual().nome} · ${progresso.xp - de}/${ate - de} XP</span>
     <div class="linha"><button class="btn" onclick="novaPartida()">▶ Jogar</button>
     <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versêo</button></div>
-    <p style="font-size:12px;color:#888;margin-top:14px">Fábrica de Jogos INEMA · v${VERSAO} · inspirado em jogos de "roubar ovo"</p>`);
+    <p style="font-size:12px;color:#888;margin-top:14px">Fábrica de Jogos ARCKHÉ · v${VERSAO} · inspirado em jogos de "roubar ovo"</p>`);
 }
 function fimDePartida() {
   rodando = false; $("botoes").classList.add("hidden"); $("missao").classList.add("hidden");
@@ -879,7 +879,7 @@ cenário "vulcêo" (chêo vermelho e lava).
 Explique o que você mudou.</pre>
     <div class="linha"><button class="btn" onclick="baixar()">⬇ Baixar o jogo</button>
     <button class="btn sec" onclick="telaInicio()">Voltar</button></div>
-    <p style="font-size:13px">Aprenda a criar jogos com IA, de graça, no <b>INEMA.CLUB</b>.</p>`);
+    <p style="font-size:13px">Aprenda a criar jogos com IA, de graça, no <b>ARCKHÉ AI</b>.</p>`);
 }
 function baixar() {
   const blob = new Blob([FONTE_HTML], { type: "text/html" });

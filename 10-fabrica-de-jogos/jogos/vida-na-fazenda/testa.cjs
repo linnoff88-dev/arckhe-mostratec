@@ -97,7 +97,7 @@ async function pagina(browser, vw, vh, extra = {}) {
     ok(erros.length === 0, 'criar sem erros ' + erros.slice(0, 3).join(' | '));
     await ctx.close();
   }
-  // 4) faixa INEMA.CLUB + painel com QR (celular)
+  // 4) faixa ARCKHÉ AI + painel com QR (celular)
   {
     const { ctx, page, erros } = await pagina(browser, 390, 844, { toque: true });
     await page.goto(URL);

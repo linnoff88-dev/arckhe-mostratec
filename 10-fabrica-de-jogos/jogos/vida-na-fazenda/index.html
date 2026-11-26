@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Vida na Fazenda — Fábrica de Jogos INEMA</title>
+<title>Vida na Fazenda — Fábrica de Jogos ARCKHÉ</title>
 <style>
   :root { --amarelo:#FACC15; --preto:#0c0c10; --texto:#f5f5f5; --verde:#22c55e }
-  /* a página rola (para o painel INEMA.CLUB embaixo), mas o jogo fica fixo atrás */
+  /* a página rola (para o painel ARCKHÉ AI embaixo), mas o jogo fica fixo atrás */
   html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
   html,body { margin:0; background:#7ccf5a; color:var(--texto);
               touch-action:pan-y; user-select:none; -webkit-user-select:none; font-family:system-ui,-apple-system,"Segoe UI",sans-serif }
@@ -63,7 +63,7 @@
   .hidden { display:none !important }
   pre { text-align:left; background:#0b0b0f; padding:10px; border-radius:10px; overflow:auto; max-height:32vh; font-size:12px; white-space:pre-wrap }
 
-  /* ---------- painel INEMA.CLUB embaixo do jogo (deslize a tela para cima) ---------- */
+  /* ---------- painel ARCKHÉ AI embaixo do jogo (deslize a tela para cima) ---------- */
   #rolagem { position:relative; z-index:4; pointer-events:none }
   #espaco { height:calc(100vh - 46px); height:calc(100dvh - 46px) }
   #painel { pointer-events:auto; background:var(--preto); touch-action:pan-y; text-align:center; padding-bottom:28px }
@@ -94,13 +94,13 @@
 <div id="aviso"></div>
 <div id="banner"></div>
 <div id="dedo" class="hidden">👆</div>
-<div id="rodape">Fábrica de Jogos INEMA · v0.2.0</div>
-<!-- faixa amarela fixa embaixo; ao tocar nela (ou deslizar a tela para cima) aparece o painel INEMA.CLUB -->
+<div id="rodape">Fábrica de Jogos ARCKHÉ · v0.2.0</div>
+<!-- faixa amarela fixa embaixo; ao tocar nela (ou deslizar a tela para cima) aparece o painel ARCKHÉ AI -->
 <div id="rolagem">
   <div id="espaco"></div>
   <div id="painel">
-    <button id="puxador">⬆ INEMA.CLUB · Jogue no seu celular</button>
-    <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>INEMA.CLUB</b></div>
+    <button id="puxador">⬆ ARCKHÉ AI · Jogue no seu celular</button>
+    <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>ARCKHÉ AI</b></div>
     <div class="qr-g"><div id="qr-painel"></div><p>📱 Jogue no seu celular</p></div>
     <div class="acoes-p">
       <button class="btn" id="p-baixar">⬇ Baixar o jogo</button>
@@ -108,7 +108,7 @@
     </div>
     <p class="txt-p">Baixe o jogo, abra num editor de texto e mude o <b>CONFIG</b>: sementes, preços, animais e máquinas.
       Depois peça para uma IA criar plantações, bichos e receitas novas para a sua fazenda.
-      Mais jogos na <a href="../../">Fábrica de Jogos INEMA</a> · cursos grátis em <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a></p>
+      Mais jogos na <a href="../../">Fábrica de Jogos ARCKHÉ</a> · cursos grátis em <a href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a></p>
   </div>
 </div>
 <div id="tela"><div class="caixa" id="tela-conteudo"></div></div>
@@ -117,7 +117,7 @@
 
 <script>
 /* =====================================================================
-   VIDA NA FAZENDA — Fábrica de Jogos INEMA (versêo 0.2.0)
+   VIDA NA FAZENDA — Fábrica de Jogos ARCKHÉ (versêo 0.2.0)
    ---------------------------------------------------------------------
    QUER CRIAR A SUA VERSêO? Comece mudando os valores do CONFIG abaixo.
    Salve o arquivo e abra de novo no navegador para ver o efeito.
@@ -1091,7 +1091,7 @@ function telaInicio() {
     <div class="linha">${save ? `<button class="btn" onclick="novaPartida(true)">▶ Jogar (continuar no nível ${save.nivel})</button>
       <button class="btn sec" onclick="novaPartida(false)">↻ Começar do zero</button>` : `<button class="btn" onclick="novaPartida(false)">▶ Jogar</button>`}
     <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versêo</button></div>
-    <p style="font-size:12px;color:#888;margin-top:14px">${recorde ? `Seu recorde: nível ${recorde} · ` : ""}Fábrica de Jogos INEMA · v${VERSAO}</p>`);
+    <p style="font-size:12px;color:#888;margin-top:14px">${recorde ? `Seu recorde: nível ${recorde} · ` : ""}Fábrica de Jogos ARCKHÉ · v${VERSAO}</p>`);
 }
 function telaCriar() {
   if (rodando && !DEMO) try { localStorage.setItem(CHAVE_SAVE, JSON.stringify(estado)); } catch (e) {}
@@ -1106,7 +1106,7 @@ lê + algodêo = cachecol. Coloque o algodêo como
 semente nova no nível 5. Explique o que você mudou.</pre>
     <div class="linha"><button class="btn" onclick="baixar()">⬇ Baixar o jogo</button>
     <button class="btn sec" onclick="telaInicio()">Voltar</button></div>
-    <p style="font-size:13px">Aprenda a criar jogos com IA, de graça, no <b>INEMA.CLUB</b>.</p>`);
+    <p style="font-size:13px">Aprenda a criar jogos com IA, de graça, no <b>ARCKHÉ AI</b>.</p>`);
 }
 function baixar() {
   const blob = new Blob([FONTE_HTML], { type: "text/html" });

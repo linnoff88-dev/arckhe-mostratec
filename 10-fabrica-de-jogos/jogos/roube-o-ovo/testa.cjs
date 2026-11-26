@@ -1,4 +1,4 @@
-// Teste do padrão da Fábrica de Jogos INEMA para o "Roube o Ovo".
+// Teste do padrão da Fábrica de Jogos ARCKHÉ para o "Roube o Ovo".
 // Uso: node testa.cjs   (screenshots vão para ./shots/)
 const { execSync } = require("child_process");
 const { chromium } = require(execSync("npm root -g").toString().trim() + "/playwright");
@@ -122,7 +122,7 @@ function vigia(page, erros) {
     const sobra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     ok(sobra <= 0, "celular sem rolagem lateral");
 
-    // 5b. Faixa INEMA.CLUB + painel com QR (regra do Nei 17/10)
+    // 5b. Faixa ARCKHÉ AI + painel com QR (regra do Nei 17/10)
     const cdp = await ctx.newCDPSession(page);
     const arrasta = async (x, y0, y1) => {           // dedo de verdade (eventos de toque) arrastando no canvas
       await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y: y0 }] });

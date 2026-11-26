@@ -1,5 +1,5 @@
-# /etc/caddy/Caddyfile — troque o domínio (sugestão: desenho.inema.pro)
-desenho.inema.pro {
+# /etc/caddy/Caddyfile — troque o domínio (sugestão: desenho.ARCKHÉ.pro)
+desenho.ARCKHÉ.pro {
 	encode gzip
 	request_body {
 		max_size 12MB
