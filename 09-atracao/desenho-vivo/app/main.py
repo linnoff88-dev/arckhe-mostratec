@@ -1,10 +1,10 @@
-"""Desenho Vivo — servidor da atração "Desenho que ganha vida" (INEMA na MOSTRATEC 2026).
+"""Desenho Vivo — servidor da atraçêo "Desenho que ganha vida" (INEMA na MOSTRATEC 2026).
 
 Fluxo: celular envia a foto do desenho -> servidor higieniza e anima (motor leve ou
 Animated Drawings) -> operador aprova -> aparece na TV e no celular da pessoa.
 Nada de dado pessoal: só um apelido opcional. Tudo é apagado em até 24 h.
 
-Variáveis de ambiente: ver README.md (seção "Configuração").
+Variáveis de ambiente: ver README.md (seçêo "Configuraçêo").
 """
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ ARTE_TIMEOUT = float(os.environ.get("ARTE_TIMEOUT", "300"))  # artista sumiu no 
 SENHA = os.environ.get("OPERADOR_SENHA", "")
 if not SENHA:
     SENHA = secrets.token_urlsafe(12)
-    log.warning("OPERADOR_SENHA não definida. Senha gerada para esta execução: %s", SENHA)
+    log.warning("OPERADOR_SENHA nêo definida. Senha gerada para esta execuçêo: %s", SENHA)
 
 DADOS.mkdir(parents=True, exist_ok=True)
 RE_ID = re.compile(r"^[A-Za-z0-9_-]{8,40}$")
@@ -137,7 +137,7 @@ def processar_ad(foto: Path, destino: Path) -> dict:
             tempos = json.loads(z.read("tempos.json"))
         gifs = [n for n in nomes if n in ARQS_PUBLICOS]
         if not gifs:
-            raise RuntimeError(f"motor ad não gerou GIF: {tempos}")
+            raise RuntimeError(f"motor ad nêo gerou GIF: {tempos}")
         for n in gifs:
             (destino / n).write_bytes(z.read(n))
     return tempos
@@ -302,13 +302,13 @@ async def enviar(request: Request, foto: UploadFile = File(...), apelido: str = 
     try:
         img = await asyncio.to_thread(higienizar, dados)
     except FotoInvalida as e:
-        raise HTTPException(415, f"Não consegui abrir essa imagem ({e}). Envie uma foto JPG ou PNG.") from e
+        raise HTTPException(415, f"Nêo consegui abrir essa imagem ({e}). Envie uma foto JPG ou PNG.") from e
     i = secrets.token_urlsafe(12)
     d = DADOS / i
     d.mkdir()
     (d / "foto.jpg").write_bytes(jpeg_limpo(img))
     meta = {"id": i, "criado": time.time(), "estado": "processando", "apelido": limpar_apelido(apelido)}
-    if ARTE:  # a arte (serviço artista) começa junto com a animação
+    if ARTE:  # a arte (serviço artista) começa junto com a animaçêo
         meta["arte"] = {"estado": "pendente"}
     gravar_meta(i, meta)
     await fila.put(i)
@@ -335,7 +335,7 @@ def publico(m: dict) -> dict:
 def status(i: str):
     m = ler_meta(i)
     if m is None:
-        raise HTTPException(404, "Não encontrado (pode já ter sido apagado).")
+        raise HTTPException(404, "Nêo encontrado (pode já ter sido apagado).")
     out = publico(m)
     if m["estado"] in ("processando", "aguardando"):
         fila_op = [x["id"] for x in todos() if x["estado"] in ("processando", "aguardando")]
@@ -390,7 +390,7 @@ async def curtir(i: str, request: Request):
     async with trava_meta:
         m = ler_meta(i)
         if m is None or m["estado"] != "aprovado":
-            raise HTTPException(404, "Desenho não encontrado.")
+            raise HTTPException(404, "Desenho nêo encontrado.")
         cur = m.setdefault("curtidores", [])
         curtiu = marca not in cur
         if curtiu:
@@ -439,7 +439,7 @@ async def op_acao(i: str, acao: str):
         raise HTTPException(404)
     if acao == "aprovar":
         if m["estado"] not in ("aguardando", "retirado", "recusado"):
-            raise HTTPException(409, f"Não dá para aprovar no estado {m['estado']}.")
+            raise HTTPException(409, f"Nêo dá para aprovar no estado {m['estado']}.")
         m = await mudar(i, estado="aprovado", aprovado_em=time.time())
     elif acao == "recusar":
         m = await mudar(i, estado="recusado")
@@ -453,8 +453,8 @@ async def op_acao(i: str, acao: str):
         try:
             await asyncio.to_thread(processar_leve, d / "foto.jpg", d)
         except FotoInvalida as e:
-            await mudar(i, estado="erro", erro=f"motor leve não achou o desenho ({e})", movimentos=[])
-            raise HTTPException(422, f"O motor leve também não achou o desenho ({e}).") from e
+            await mudar(i, estado="erro", erro=f"motor leve nêo achou o desenho ({e})", movimentos=[])
+            raise HTTPException(422, f"O motor leve também nêo achou o desenho ({e}).") from e
         m = await mudar(i, estado="aguardando", motor="leve", tempo_s=round(time.time() - t0, 2),
                         aviso="refeito no motor leve pelo operador",
                         movimentos=[mv for mv in MOVS if (d / f"{mv}.gif").exists()])
@@ -463,7 +463,7 @@ async def op_acao(i: str, acao: str):
         m = await mudar(i, arte={"estado": "retirada"})
     elif acao == "refazer-arte":
         if m["estado"] in ("processando", "erro"):
-            raise HTTPException(409, f"Não dá para gerar arte no estado {m['estado']}.")
+            raise HTTPException(409, f"Nêo dá para gerar arte no estado {m['estado']}.")
         (pasta(i) / "arte.jpg").unlink(missing_ok=True)
         m = await mudar(i, arte={"estado": "pendente"})
     elif acao == "apagar":
@@ -501,12 +501,12 @@ async def artista_arte(i: str, arte: UploadFile = File(...), gerador: str = Form
     if m is None:
         raise HTTPException(404)
     if (m.get("arte") or {}).get("estado") != "gerando":
-        raise HTTPException(409, "esta arte não está mais esperando (retirada ou refeita)")
+        raise HTTPException(409, "esta arte nêo está mais esperando (retirada ou refeita)")
     dados = await arte.read(int(MAX_MB * 1024 * 1024 * 3) + 1)
     try:
         img = Image.open(io.BytesIO(dados)).convert("RGB")
     except Exception as e:  # noqa: BLE001
-        raise HTTPException(415, "arte não é imagem") from e
+        raise HTTPException(415, "arte nêo é imagem") from e
     img.thumbnail((1024, 1024))
     buf = io.BytesIO()
     img.save(buf, "JPEG", quality=88)

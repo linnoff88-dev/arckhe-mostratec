@@ -86,7 +86,7 @@ body.tv .tela{display:none!important}
       <div>
         <span class="chip">MOSTRATEC 2026 · 7 perguntas</span>
         <h1>Qual é o <em>seu futuro</em>?</h1>
-        <p class="lead">Responda 7 perguntas rápidas, só tocando nas respostas. No fim aparece <b>a imagem do seu futuro</b>, o que você já tem de bom para chegar lá e uma missão para começar ainda esta semana.</p>
+        <p class="lead">Responda 7 perguntas rápidas, só tocando nas respostas. No fim aparece <b>a imagem do seu futuro</b>, o que você já tem de bom para chegar lá e uma missêo para começar ainda esta semana.</p>
         <div class="acoes"><button class="btn pri" id="comecar" type="button">Começar</button><button class="btn" type="button" id="ver-todos">Ver os 8 futuros</button></div>
         <p class="privado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Nada é enviado: sem nome, sem foto, sem e-mail. Tudo acontece aqui no seu celular.</p>
       </div>
@@ -115,7 +115,7 @@ body.tv .tela{display:none!important}
         <h1 id="r-titulo"></h1>
         <p class="lead" id="r-texto"></p>
         <div class="poderes" id="r-poderes"></div>
-        <h3>Sua missão de 7 dias</h3>
+        <h3>Sua missêo de 7 dias</h3>
         <ul class="missao" id="r-missao"></ul>
         <div class="acoes">
           <a class="btn pri" id="r-curso" target="_blank" rel="noopener">Comece pelo curso grátis</a>
@@ -150,37 +150,37 @@ body.tv .tela{display:none!important}
    ============================================================ */
 const VERSAO = "0.2.0";
 const FUTUROS = {
-  espaco:   { nome: "Exploração Espacial", texto: "Você quer ir aonde ninguém foi. Foguetes, satélites e bases em outros planetas precisam de gente curiosa e corajosa, que gosta de física e de um bom problema.",
+  espaco:   { nome: "Exploraçêo Espacial", texto: "Você quer ir aonde ninguém foi. Foguetes, satélites e bases em outros planetas precisam de gente curiosa e corajosa, que gosta de física e de um bom problema.",
               poderes: [["Curiosidade","pergunta o porquê de tudo"],["Coragem","topa o desconhecido"],["Cálculo","gosta de números que voam"]],
               missao: ["Assista a um lançamento de foguete ao vivo e anote 3 dúvidas.","Peça a uma IA para explicar órbita como se você tivesse 10 anos.","Faça um foguete de garrafa PET e meça a altura."],
               curso: ["IA do Zero","https://inematds.github.io/ia-do-zero-curso/"] },
-  robos:    { nome: "Engenharia de Robôs", texto: "Você quer construir máquinas que andam, pegam e ajudam pessoas. Os robôs novos aprendem com demonstração e simulação, e vão precisar de quem os projete.",
-              poderes: [["Mão na massa","monta e desmonta"],["Lógica","pensa em passos"],["Paciência","testa até funcionar"]],
-              missao: ["Veja o braço robô SO-101 no estande e descubra como ele aprende.","Monte um robô de papel e teste 3 ângulos de perna.","Abra a simulação gratuita do braço e faça ele pegar um cubo."],
+  robos:    { nome: "Engenharia de Robôs", texto: "Você quer construir máquinas que andam, pegam e ajudam pessoas. Os robôs novos aprendem com demonstraçêo e simulaçêo, e vêo precisar de quem os projete.",
+              poderes: [["Mêo na massa","monta e desmonta"],["Lógica","pensa em passos"],["Paciência","testa até funcionar"]],
+              missao: ["Veja o braço robô SO-101 no estande e descubra como ele aprende.","Monte um robô de papel e teste 3 ângulos de perna.","Abra a simulaçêo gratuita do braço e faça ele pegar um cubo."],
               curso: ["Robótica do Zero ao Expert","https://inematds.github.io/robot/"] },
-  mundos:   { nome: "Criação de Mundos", texto: "Você imagina lugares que ainda não existem. Jogos, filmes e mundos virtuais são feitos por quem junta arte, história e código, e a IA virou a sua ferramenta.",
-              poderes: [["Imaginação","vê o que não existe"],["História","sabe prender a atenção"],["Estilo","tem olho para o bonito"]],
-              missao: ["Jogue um jogo da Fábrica de Jogos e mude uma regra no CONFIG.","Desenhe o mapa de um mundo seu em uma folha.","Peça a uma IA 5 ideias de missão para esse mundo e escolha a melhor."],
+  mundos:   { nome: "Criaçêo de Mundos", texto: "Você imagina lugares que ainda nêo existem. Jogos, filmes e mundos virtuais sêo feitos por quem junta arte, história e código, e a IA virou a sua ferramenta.",
+              poderes: [["Imaginaçêo","vê o que nêo existe"],["História","sabe prender a atençêo"],["Estilo","tem olho para o bonito"]],
+              missao: ["Jogue um jogo da Fábrica de Jogos e mude uma regra no CONFIG.","Desenhe o mapa de um mundo seu em uma folha.","Peça a uma IA 5 ideias de missêo para esse mundo e escolha a melhor."],
               curso: ["Fábrica de Jogos INEMA","../../10-fabrica-de-jogos/"] },
-  vida:     { nome: "Ciência da Vida", texto: "Você quer entender como a vida funciona e usar isso para curar e proteger. Biotecnologia e medicina com IA vão mudar a saúde nos próximos anos.",
-              poderes: [["Observação","repara nos detalhes"],["Cuidado","pensa nas pessoas"],["Método","faz do jeito certo"]],
-              missao: ["Escolha uma doença e peça a uma IA um resumo com fontes; confira 2 delas.","Faça a extração de DNA do morango em casa.","Escreva 3 perguntas para um cientista da MOSTRATEC."],
+  vida:     { nome: "Ciência da Vida", texto: "Você quer entender como a vida funciona e usar isso para curar e proteger. Biotecnologia e medicina com IA vêo mudar a saúde nos próximos anos.",
+              poderes: [["Observaçêo","repara nos detalhes"],["Cuidado","pensa nas pessoas"],["Método","faz do jeito certo"]],
+              missao: ["Escolha uma doença e peça a uma IA um resumo com fontes; confira 2 delas.","Faça a extraçêo de DNA do morango em casa.","Escreva 3 perguntas para um cientista da MOSTRATEC."],
               curso: ["ATIA — Oportunidades com IA","https://inematds.github.io/ATIA/"] },
-  planeta:  { nome: "Guardiões do Planeta", texto: "Você se importa com o clima, a água e a energia. As soluções para o planeta vão vir de sensores, dados e ideias de gente da sua idade.",
-              poderes: [["Propósito","quer deixar algo melhor"],["Dados","mede antes de opinar"],["Visão","pensa no longo prazo"]],
-              missao: ["Meça o consumo de água da sua casa por 3 dias.","Veja o guia da irrigação inteligente e liste as peças.","Peça a uma IA 3 ideias de economia de energia para a sua escola."],
+  planeta:  { nome: "Guardiões do Planeta", texto: "Você se importa com o clima, a água e a energia. As soluções para o planeta vêo vir de sensores, dados e ideias de gente da sua idade.",
+              poderes: [["Propósito","quer deixar algo melhor"],["Dados","mede antes de opinar"],["Visêo","pensa no longo prazo"]],
+              missao: ["Meça o consumo de água da sua casa por 3 dias.","Veja o guia da irrigaçêo inteligente e liste as peças.","Peça a uma IA 3 ideias de economia de energia para a sua escola."],
               curso: ["Soluções que vendem","../../11-solucoes-praticas/"] },
   cidades:  { nome: "Cidades do Futuro", texto: "Você olha para a rua e pensa em como ela poderia ser. Casas inteligentes, transporte e prédios verdes precisam de quem projete com tecnologia e com gente no centro.",
-              poderes: [["Desenho","pensa em espaço"],["Organização","vê o sistema todo"],["Empatia","pensa em quem vai usar"]],
+              poderes: [["Desenho","pensa em espaço"],["Organizaçêo","vê o sistema todo"],["Empatia","pensa em quem vai usar"]],
               missao: ["Fotografe um problema do seu bairro e escreva como resolver.","Desenhe a planta de uma casa inteligente com 3 sensores.","Peça a uma IA para criticar o seu projeto e melhore uma coisa."],
               curso: ["OSWork Quick","https://inematds.github.io/oswork-quick/"] },
-  agentes:  { nome: "Arquitetura de IA", texto: "Você quer ensinar as máquinas a trabalhar. Agentes de IA que pesquisam, escrevem e resolvem tarefas sozinhos vão precisar de quem os construa e os comande.",
+  agentes:  { nome: "Arquitetura de IA", texto: "Você quer ensinar as máquinas a trabalhar. Agentes de IA que pesquisam, escrevem e resolvem tarefas sozinhos vêo precisar de quem os construa e os comande.",
               poderes: [["Clareza","explica bem o que quer"],["Sistema","liga uma coisa na outra"],["Rapidez","aprende ferramenta nova"]],
               missao: ["Faça o curso IA do Zero e monte seu kit de 5 pedidos.","Peça a uma IA para planejar a sua semana e confira o plano.","Conheça o JARVIS: o seu próprio sistema de IA."],
               curso: ["Jarvis — seu sistema de IA","https://inematds.github.io/jarvis/"] },
-  inventor: { nome: "Invenção", texto: "Você vê um problema e já quer construir a solução. Inventores juntam eletrônica, código e teimosia, e hoje uma placa barata e uma IA bastam para começar.",
-              poderes: [["Iniciativa","começa antes de saber tudo"],["Criatividade","junta peças diferentes"],["Teimosia","não desiste no primeiro erro"]],
-              missao: ["Escolha um guia das Soluções que vendem e compre uma peça.","Desenhe a sua invenção em 3 vistas.","Mostre a ideia para 3 pessoas e anote o que elas pagariam."],
+  inventor: { nome: "Invençêo", texto: "Você vê um problema e já quer construir a soluçêo. Inventores juntam eletrônica, código e teimosia, e hoje uma placa barata e uma IA bastam para começar.",
+              poderes: [["Iniciativa","começa antes de saber tudo"],["Criatividade","junta peças diferentes"],["Teimosia","nêo desiste no primeiro erro"]],
+              missao: ["Escolha um guia das Soluções que vendem e compre uma peça.","Desenhe a sua invençêo em 3 vistas.","Mostre a ideia para 3 pessoas e anote o que elas pagariam."],
               curso: ["Robôs para montar","../../01-robo-que-anda/"] },
 };
 const PERGUNTAS = [
@@ -199,7 +199,7 @@ const PERGUNTAS = [
   { p: "Na escola, o que mais prende você?", r: [
     ["Física e matemática", {espaco:2, robos:1}, "op/esc-fisica.webp"],
     ["Biologia e química", {vida:2, planeta:1}, "op/esc-biologia.webp"],
-    ["Arte, história e redação", {mundos:2, cidades:1}, "op/esc-arte.webp"],
+    ["Arte, história e redaçêo", {mundos:2, cidades:1}, "op/esc-arte.webp"],
     ["Computador e tecnologia", {agentes:2, inventor:1}, "op/esc-computador.webp"],
     ["Atividade física", {planeta:2, robos:1}, "op/esc-fisica-esporte.webp"],
     ["Recreio", {cidades:2, mundos:1}, "op/esc-recreio.webp"],

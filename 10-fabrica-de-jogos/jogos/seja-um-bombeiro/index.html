@@ -10,7 +10,7 @@
   html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
   html,body { margin:0; background:var(--preto); color:var(--texto);
               touch-action:pan-y; user-select:none; -webkit-user-select:none; font-family:system-ui,-apple-system,"Segoe UI",sans-serif }
-  /* só o canvas trava o gesto: arrastar nele move o bombeiro, não rola a página */
+  /* só o canvas trava o gesto: arrastar nele move o bombeiro, nêo rola a página */
   #c { display:block; position:fixed; inset:0; width:100vw; height:100vh; touch-action:none }
   /* ---- placar no topo ---- */
   #hud { position:fixed; top:8px; left:8px; right:8px; display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none; z-index:2 }
@@ -81,7 +81,7 @@
 <canvas id="c"></canvas>
 <div id="hud" class="hidden">
   <div class="linha"><span class="pilula" id="h-pontos">⭐ 0</span><span class="pilula" id="h-moedas">🪙 0</span><span class="pilula" id="h-tempo">5:00</span></div>
-  <div id="missao"><small>MISSÃO</small><span id="m-texto">…</span><span id="m-prog"></span></div>
+  <div id="missao"><small>MISSêO</small><span id="m-texto">…</span><span id="m-prog"></span></div>
   <div id="xp"><span id="xp-nivel">Nível 1</span><div class="barra"><i id="xp-barra"></i></div></div>
 </div>
 <div id="tanque" class="hidden"><span id="agua-txt">💧 100 L</span><div class="barra"><i id="agua-barra"></i></div></div>
@@ -113,9 +113,9 @@
 
 <script>
 /* =====================================================================
-   SEJA UM BOMBEIRO — Fábrica de Jogos INEMA (versão 0.2.0)
+   SEJA UM BOMBEIRO — Fábrica de Jogos INEMA (versêo 0.2.0)
    ---------------------------------------------------------------------
-   QUER CRIAR A SUA VERSÃO? Comece mudando os valores do CONFIG abaixo.
+   QUER CRIAR A SUA VERSêO? Comece mudando os valores do CONFIG abaixo.
    Salve o arquivo e abra de novo no navegador para ver o efeito.
    Depois, peça para uma IA: "neste jogo, adicione um cachorro bombeiro que..."
    ===================================================================== */
@@ -125,14 +125,14 @@ const CONFIG = {
 
   // ---- o bombeiro ----
   velocidadeAPe: 230,          // pixels por segundo andando
-  velocidadeCaminhao: 320,     // pixels por segundo de caminhão
+  velocidadeCaminhao: 320,     // pixels por segundo de caminhêo
   velocidadeHelicoptero: 410,  // pixels por segundo de helicóptero
   tanqueInicial: 100,          // litros de água no começo
   gastoAgua: 12,               // litros por segundo enquanto o jato sai
   recargaAgua: 90,             // litros por segundo no hidrante ou no quartel
   alcanceJato: 175,            // até que distância a água chega
   forcaMangueira: 0.30,        // quanto fogo apaga por segundo (1 = um fogo inteiro)
-  jatoAutomatico: true,        // true: a água sai sozinha perto do fogo. false: só segurando o botão
+  jatoAutomatico: true,        // true: a água sai sozinha perto do fogo. false: só segurando o botêo
 
   // ---- o fogo (ele NUNCA destrói nada: só diminui o bônus de pontos) ----
   fogo: {
@@ -157,7 +157,7 @@ const CONFIG = {
   // ---- o que você ganha ao subir de nível ----
   premios: [
     { nivel: 2, tipo: "tanque",    valor: 50,   texto: "Tanque maior: +50 litros" },
-    { nivel: 3, tipo: "veiculo",   valor: "caminhao",    texto: "Você ganhou o CAMINHÃO!" },
+    { nivel: 3, tipo: "veiculo",   valor: "caminhao",    texto: "Você ganhou o CAMINHêO!" },
     { nivel: 4, tipo: "bairro",    valor: 1,    texto: "Bairro novo: Centro" },
     { nivel: 5, tipo: "mangueira", valor: 0.15, texto: "Mangueira mais forte" },
     { nivel: 6, tipo: "veiculo",   valor: "helicoptero", texto: "HELICÓPTERO liberado!" },
@@ -165,7 +165,7 @@ const CONFIG = {
     { nivel: 8, tipo: "alcance",   valor: 60,   texto: "Jato que vai mais longe" },
   ],
 
-  // ---- loja: o botão "Melhorar" compra estes itens, um depois do outro ----
+  // ---- loja: o botêo "Melhorar" compra estes itens, um depois do outro ----
   loja: [
     { tipo: "mangueira",  valor: 0.08, nome: "Mangueira +",   custo: 30 },
     { tipo: "tanque",     valor: 40,   nome: "Tanque +40 L",  custo: 40 },
@@ -197,13 +197,13 @@ const CONFIG = {
       cores: ["#b45309", "#a16207", "#dc2626", "#65a30d"] },
   ],
 
-  som: true,                   // bipes de comemoração (true ou false)
+  som: true,                   // bipes de comemoraçêo (true ou false)
 };
 /* ===================== daqui para baixo é o motor ===================== */
 
 const VERSAO = "0.2.0";
 const W = 1600, H = 1000;                 // tamanho do mundo (o bairro)
-const FONTE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML; // cópia do jogo para o botão "Baixar"
+const FONTE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML; // cópia do jogo para o botêo "Baixar"
 const cv = document.getElementById("c"), ctx = cv.getContext("2d");
 const $ = id => document.getElementById(id);
 const QR_SVG = $("tpl-qr").innerHTML;     // o desenho do QR code (fica no <template> lá em cima)
@@ -397,7 +397,7 @@ function proximaMissao() {
   $("missao").classList.remove("feita");
   garanteMissao();
 }
-function garanteMissao() { // garante que dá para cumprir a missão agora
+function garanteMissao() { // garante que dá para cumprir a missêo agora
   const m = E.missao;
   if ((m.tipo === "gato" || m.tipo === "pessoa") && !resgates.some(r => r.tipo === m.tipo) && !jog.carregando.some(r => r.tipo === m.tipo)) criaResgate(m.tipo);
   if (m.tipo === "grande" && !fogos.some(f => f.grande)) criaFogo(true);
@@ -410,7 +410,7 @@ function evento(tipo) {
   if (m.feito >= m.quantidade) {
     m.completa = true; E.missoesFeitas++;
     E.moedas += m.moedas; ganhaXP(m.xp);
-    aviso(`✅ Missão cumprida! +${m.moedas} 🪙`);
+    aviso(`✅ Missêo cumprida! +${m.moedas} 🪙`);
     const el = $("missao"); el.classList.add("feita"); el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
     confete(jog.x, jog.y, 35); festa();
     E.trocaMissao = 1.2;
@@ -533,7 +533,7 @@ function passo(dt) {
     if (jog.agua >= jog.tanque) evento("encher");
   }
 
-  // jato d'água: automático perto do fogo, ou segurando o botão
+  // jato d'água: automático perto do fogo, ou segurando o botêo
   let alvo = null, dmin = jog.alcance;
   for (const f of fogos) { const d = dist(jog, f); if (d < dmin) { dmin = d; alvo = f; } }
   const quer = segurandoAgua || (CONFIG.jatoAutomatico && alvo);
@@ -819,7 +819,7 @@ function desenhaCaminhao(t) {
   ctx.fillStyle = Math.sin(t * 12) > 0 ? "#3b82f6" : "#ef4444"; ctx.fillRect(25, -18, 6, 10);
   ctx.fillStyle = Math.sin(t * 12) > 0 ? "#ef4444" : "#3b82f6"; ctx.fillRect(25, 8, 6, 10);
   ctx.restore();
-  // canhão d'água no teto aponta para a mira
+  // canhêo d'água no teto aponta para a mira
   ctx.strokeStyle = TINTA; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(jog.x, jog.y);
   ctx.lineTo(jog.x + Math.cos(jog.mira) * 26, jog.y + Math.sin(jog.mira) * 26); ctx.stroke();
 }
@@ -941,10 +941,10 @@ function telaInicio() {
   const p = carregaProgresso();
   tela(`<h1>🚒 ${CONFIG.titulo}</h1>
     <p>Ande pelo bairro, chegue perto do fogo e a água sai sozinha. Encha o tanque no <b>hidrante</b> e leve gatinhos e pessoas até a <b>ambulância</b>.</p>
-    <p><b>Mover:</b> arraste o dedo ou setas/WASD · <b>Água:</b> botão 💧 ou espaço · <b>Melhorar:</b> M</p>
+    <p><b>Mover:</b> arraste o dedo ou setas/WASD · <b>Água:</b> botêo 💧 ou espaço · <b>Melhorar:</b> M</p>
     ${p.recorde ? `<p>⭐ Seu recorde: <b>${p.recorde}</b> pontos · nível máximo <b>${p.nivelMax}</b></p>` : ""}
     <div class="linha"><button class="btn" onclick="novoJogo()">▶ Jogar</button>
-    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versão</button></div>`);
+    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versêo</button></div>`);
 }
 function fimDeTurno() {
   E.rodando = false; segurandoAgua = false;
@@ -964,12 +964,12 @@ function fimDeTurno() {
     </table>
     <p>${novo ? "🏆 Novo recorde seu!" : `Seu recorde: ⭐ ${p.recorde}`}</p>
     <div class="linha"><button class="btn" onclick="novoJogo()">↻ Jogar de novo</button>
-    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versão</button></div>`);
+    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versêo</button></div>`);
 }
 function telaCriar() {
   if (E) E.rodando = false;
   ["hud", "tanque", "botoes"].forEach(id => $(id).classList.add("hidden"));
-  tela(`<h1>🛠️ Crie a sua versão</h1>
+  tela(`<h1>🛠️ Crie a sua versêo</h1>
     <p><b>1.</b> Baixe este jogo (é um arquivo só).<br>
     <b>2.</b> Abra o arquivo num editor de texto e mude o <b>CONFIG</b> no topo: velocidade, tamanho do tanque, missões, cores dos bairros.<br>
     <b>3.</b> Quer mais? Cole o arquivo numa IA (ChatGPT, Gemini, Claude) e peça, por exemplo:</p>

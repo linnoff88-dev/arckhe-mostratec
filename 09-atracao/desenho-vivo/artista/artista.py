@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Serviço artista do Desenho Vivo: transforma o desenho da pessoa numa arte "versão filme".
+"""Serviço artista do Desenho Vivo: transforma o desenho da pessoa numa arte "versêo filme".
 
 Roda na própria VPS, fora do contêiner (o Codex precisa do login da assinatura no host).
 Pede trabalho ao app (/api/artista/proximo), baixa a foto do desenho, gera a arte com
-os geradores da lista ARTE_GERADORES (padrão: agnes, depois codex) e devolve ao app.
+os geradores da lista ARTE_GERADORES (padrêo: agnes, depois codex) e devolve ao app.
 Se todos falharem, avisa o app: a pessoa fica só com os GIFs, como antes.
 
-Só biblioteca padrão. Configuração por variáveis de ambiente (o systemd lê o .env do app):
-  DV_URL            endereço do app (padrão http://127.0.0.1:8000)
+Só biblioteca padrêo. Configuraçêo por variáveis de ambiente (o systemd lê o .env do app):
+  DV_URL            endereço do app (padrêo http://127.0.0.1:8000)
   OPERADOR_SENHA    senha do operador (a mesma do app)
   AGNES_API_KEY     chave da Agnes AI (agnes-image-2.1-flash, US$ 0)
   ARTE_GERADORES    ordem dos geradores, ex. "agnes,codex" ou "codex"
-  CODEX_BIN         caminho do codex (padrão: "codex" no PATH)
-  ARTE_PAUSA        segundos entre pedidos quando a fila está vazia (padrão 3)
+  CODEX_BIN         caminho do codex (padrêo: "codex" no PATH)
+  ARTE_PAUSA        segundos entre pedidos quando a fila está vazia (padrêo 3)
 
 Uso: python3 artista.py            (laço infinito, para o systemd)
-     python3 artista.py --teste F  (gera a arte de um arquivo local e sai; não fala com o app)
+     python3 artista.py --teste F  (gera a arte de um arquivo local e sai; nêo fala com o app)
 """
 from __future__ import annotations
 
@@ -47,12 +47,12 @@ PROMPT_EN = (
     "stands in a bright friendly city of the future, neutral light, vivid colors. Exactly one character, "
     "full body in frame. No text, no letters, no logos."
 )
-PROMPT_CODEX = """Use sua ferramenta de geração de imagem (image_gen) para criar UMA imagem quadrada 1:1 e salve o PNG
-como arte.png neste diretório. Não crie nem edite nenhum outro arquivo.
+PROMPT_CODEX = """Use sua ferramenta de geraçêo de imagem (image_gen) para criar UMA imagem quadrada 1:1 e salve o PNG
+como arte.png neste diretório. Nêo crie nem edite nenhum outro arquivo.
 
-A foto anexada é um desenho feito à mão por um estudante numa feira de ciências. Transforme ESTE personagem
-numa ilustração caprichada de animação 3D estilo filme (Pixar), mantendo fielmente o que a pessoa desenhou:
-mesmo formato de cabeça e corpo, mesmas cores, mesmo número de braços e pernas, mesma expressão.
+A foto anexada é um desenho feito à mêo por um estudante numa feira de ciências. Transforme ESTE personagem
+numa ilustraçêo caprichada de animaçêo 3D estilo filme (Pixar), mantendo fielmente o que a pessoa desenhou:
+mesmo formato de cabeça e corpo, mesmas cores, mesmo número de braços e pernas, mesma expressêo.
 Cena: o personagem em pé numa cidade do futuro clara e amigável, luz neutra, cores vivas.
 Um único personagem, inteiro no quadro. SEM texto, SEM letras, SEM números, SEM logotipos.
 Responda só "ok" quando terminar."""
@@ -94,7 +94,7 @@ def app_post(caminho: str, campos: dict, arquivo: tuple[str, bytes, str] | None 
 def agnes(foto: bytes, tent: int = 5) -> bytes:
     chave = os.environ.get("AGNES_API_KEY", "")
     if not chave:
-        raise RuntimeError("AGNES_API_KEY não definida")
+        raise RuntimeError("AGNES_API_KEY nêo definida")
     corpo = {"model": "agnes-image-2.1-flash", "prompt": PROMPT_EN, "size": "1024x1024",
              "extra_body": {"response_format": "url",
                             "image": ["data:image/jpeg;base64," + base64.b64encode(foto).decode()]}}
@@ -108,7 +108,7 @@ def agnes(foto: bytes, tent: int = 5) -> bytes:
             return urllib.request.urlopen(url, timeout=120).read()  # a URL da Agnes é temporária: baixar na hora
         except urllib.error.HTTPError as e:
             ultimo = f"HTTP {e.code} {e.read()[:120].decode(errors='ignore')}"
-            if e.code == 400:  # filtro de conteúdo: repetir não adianta
+            if e.code == 400:  # filtro de conteúdo: repetir nêo adianta
                 break
         except Exception as e:  # noqa: BLE001
             ultimo = str(e)[:150]
@@ -119,7 +119,7 @@ def agnes(foto: bytes, tent: int = 5) -> bytes:
 
 def codex(foto: bytes) -> bytes:
     if not shutil.which(CODEX_BIN):
-        raise RuntimeError("codex não instalado")
+        raise RuntimeError("codex nêo instalado")
     with tempfile.TemporaryDirectory(prefix="dv-arte-") as d:
         fp = os.path.join(d, "desenho.jpg")
         open(fp, "wb").write(foto)
@@ -133,7 +133,7 @@ def codex(foto: bytes) -> bytes:
         if not os.path.exists(png):
             saida = (r.stderr or r.stdout or "").strip().splitlines()
             erro = next((l for l in reversed(saida) if "ERROR" in l), saida[-1] if saida else "sem saída")
-            raise RuntimeError(f"codex não gerou arte.png: {erro[:160]}")
+            raise RuntimeError(f"codex nêo gerou arte.png: {erro[:160]}")
         return open(png, "rb").read()
 
 
@@ -189,7 +189,7 @@ def main():
         print(f"ok: {saida} ({g}, {dur:.0f} s)")
         return
     if not SENHA:
-        sys.exit("OPERADOR_SENHA não definida")
+        sys.exit("OPERADOR_SENHA nêo definida")
     log(f"artista no ar: app {DV_URL}, geradores {GERADORES}")
     while True:
         try:

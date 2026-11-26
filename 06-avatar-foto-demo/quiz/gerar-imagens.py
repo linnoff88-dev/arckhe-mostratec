@@ -33,14 +33,14 @@ FUTUROS = {
 }
 
 def prompt(cena):
-    return f'''Use sua ferramenta de geração de imagem (image_gen) para criar UMA imagem VERTICAL em retrato (proporção 2:3)
-e salve o PNG como arte.png neste diretório. Não crie nem edite nenhum outro arquivo.
+    return f'''Use sua ferramenta de geraçêo de imagem (image_gen) para criar UMA imagem VERTICAL em retrato (proporçêo 2:3)
+e salve o PNG como arte.png neste diretório. Nêo crie nem edite nenhum outro arquivo.
 Cena: {cena}.
 A pessoa jovem (adolescente) aparece de costas ou em três quartos de costas, sem rosto visível, pequena no quadro
 diante da grandiosidade da cena: quem olha deve se imaginar no lugar dela. Roupa e corpo neutros.
-Estilo: ilustração digital cinematográfica de altíssima qualidade, tipo pôster de filme / concept art, luz dramática,
+Estilo: ilustraçêo digital cinematográfica de altíssima qualidade, tipo pôster de filme / concept art, luz dramática,
 profundidade, cores vivas com toque de amarelo dourado (#FACC15) como destaque, luz neutra (sem filtro amarelado geral).
-Impactante, inspiradora, épica. NÃO cartoon infantil, NÃO mascote.
+Impactante, inspiradora, épica. NêO cartoon infantil, NêO mascote.
 Se houver robô: humanoide industrial liso e realista, nunca fofo, sem rosto de tela, sem olhinhos.
 SEM texto, SEM letras, SEM números, SEM logotipos, SEM marca d'água.
 Responda só "ok" quando terminar.'''

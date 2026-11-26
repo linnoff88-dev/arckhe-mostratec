@@ -3,7 +3,7 @@
 O renderizador do AD desenha 1 quadro de vídeo por quadro do BVH. Os BVH de exemplo
 vêm a 100–120 quadros/s e duram até 26 s, o que deixa o render em CPU lento (até
 1000 quadros por GIF). Aqui cada BVH é "dizimado" (fica 1 a cada N quadros, com o
-Frame Time multiplicado por N) e cortado num trecho curto. Não altera o código do AD:
+Frame Time multiplicado por N) e cortado num trecho curto. Nêo altera o código do AD:
 grava BVH + YAML novos em /opt/movimentos.
 
 Uso (no build): python preparar_movimentos.py /opt/AnimatedDrawings /opt/movimentos
@@ -28,7 +28,7 @@ def dizimar(origem: Path, destino: Path, passo: int, ini: int, fim: int, up: str
     frame_time = float(linhas[i + 2].split(":")[1])
     quadros = linhas[i + 3:]
     quadros = [q for q in quadros if q.strip()][ini:fim:passo]
-    # movimento "no lugar": congela a translação horizontal da raiz (canais X/Y/Z position,
+    # movimento "no lugar": congela a translaçêo horizontal da raiz (canais X/Y/Z position,
     # menos o eixo "up"). Sem isso o pulo e a dança saem do quadro; quem faz o boneco
     # atravessar a tela é a página da TV.
     eixo_up = "xyz".index(up.strip()[-1].lower())

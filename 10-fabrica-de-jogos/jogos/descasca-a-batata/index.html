@@ -19,7 +19,7 @@
   #xp { height:9px; background:#333; border-radius:6px; overflow:hidden; margin-top:3px; border:1px solid #000 }
   #xp i { display:block; height:100%; width:0; background:linear-gradient(90deg,#22c55e,#FACC15); transition:width .3s }
   #b-som { pointer-events:auto; cursor:pointer; background:#000a; border:2px solid #0c0c10; border-radius:12px; font-size:inherit; padding:4px 8px; color:#fff }
-  /* cartão da missão (cliente/pedido) */
+  /* cartêo da missêo (cliente/pedido) */
   #missao { position:fixed; top:clamp(52px,8vh,64px); left:50%; transform:translateX(-50%); width:min(560px,calc(100% - 20px));
             background:#fffbea; color:#1a1206; border:3px solid #0c0c10; border-radius:14px; padding:6px 10px; box-sizing:border-box;
             display:flex; align-items:center; gap:10px; font-weight:700; font-size:clamp(13px,2.1vw,17px); box-shadow:0 4px 0 #000; pointer-events:none }
@@ -106,9 +106,9 @@
 
 <script>
 /* =====================================================================
-   DESCASCA A BATATA — Fábrica de Jogos INEMA (versão 0.2.0)
+   DESCASCA A BATATA — Fábrica de Jogos INEMA (versêo 0.2.0)
    ---------------------------------------------------------------------
-   QUER CRIAR A SUA VERSÃO? Comece mudando os valores do CONFIG abaixo.
+   QUER CRIAR A SUA VERSêO? Comece mudando os valores do CONFIG abaixo.
    Salve o arquivo e abra de novo no navegador para ver o efeito.
    Depois, peça para uma IA: "neste jogo, adicione um legume novo que..."
    ===================================================================== */
@@ -118,7 +118,7 @@ const CONFIG = {
 
   // Quanto da casca precisa sair para o legume contar como descascado (0.95 = 95%)
   porcentagemPronto: 0.95,
-  // Tamanho do raspador (fração do legume). Maior = descasca mais rápido.
+  // Tamanho do raspador (fraçêo do legume). Maior = descasca mais rápido.
   raioBase: 0.11,
   // A cada quantos % descascados cai +1 moeda durante a raspagem
   moedaACadaPorcento: 10,
@@ -131,7 +131,7 @@ const CONFIG = {
 
   // Legumes: aparecem quando você chega no "nivel" indicado.
   // forma: "batata", "cenoura", "batataDoce" ou "abacaxi"
-  // raro: chance (0 a 1) de aparecer; se não tiver, aparece normal
+  // raro: chance (0 a 1) de aparecer; se nêo tiver, aparece normal
   legumes: [
     { id: "batata",     nome: "Batata",         emoji: "🥔", forma: "batata",     casca: "#a8743f", pinta: "#7a5128", polpa: "#fde68a", nivel: 1, valor: 8,  xp: 10 },
     { id: "cenoura",    nome: "Cenoura",        emoji: "🥕", forma: "cenoura",    casca: "#c2410c", pinta: "#7c2d12", polpa: "#fb923c", nivel: 2, valor: 12, xp: 12 },
@@ -225,7 +225,7 @@ function redimensiona() {
 }
 addEventListener("resize", redimensiona); redimensiona();
 
-// ---------- som (WebAudio, liga/desliga com o botão 🔊 ou tecla M) ----------
+// ---------- som (WebAudio, liga/desliga com o botêo 🔊 ou tecla M) ----------
 let audio = null, somLigado = true, ultimoRaspa = 0, ruido = null;
 function iniciaAudio() {
   if (audio || DEMO) return;
@@ -276,7 +276,7 @@ const precoUp = k => Math.round(CONFIG.upgrades[k].preco * Math.pow(CONFIG.upgra
 const legumesLiberados = () => CONFIG.legumes.filter(l => l.nivel <= P.nivel);
 
 // ---------- o legume (casca em canvas separado + grade para medir %) ----------
-const R = 384, N = 64;           // resolução da casca e da grade de medida
+const R = 384, N = 64;           // resoluçêo da casca e da grade de medida
 let leg = null;                  // legume atual
 function formaPath(forma, sem) { // desenha o contorno da forma numa caixa R×R
   const p = new Path2D(), c = R / 2, h = R / 2 * 0.94;
@@ -304,7 +304,7 @@ function formaPath(forma, sem) { // desenha o contorno da forma numa caixa R×R
   return p;
 }
 function novoLegume() {
-  // sorteia: dourada é rara; se a missão pede um legume, ele aparece mais vezes
+  // sorteia: dourada é rara; se a missêo pede um legume, ele aparece mais vezes
   const lib = legumesLiberados();
   let tipo = null;
   const pede = missao && missao.tipo === "legume" ? lib.find(l => l.id === missao.legume) : null;
@@ -313,7 +313,7 @@ function novoLegume() {
   else if (pede && Math.random() < 0.6) tipo = pede;
   else { const comuns = lib.filter(l => !l.raro); tipo = comuns.length > 1 && Math.random() < 0.55 ? comuns.at(-1) : escolhe(comuns); }
   const sem = rnd(0, 6.28), path = formaPath(tipo.forma, sem);
-  // máscara: quais células da grade são do legume
+  // máscara: quais células da grade sêo do legume
   const tmp = document.createElement("canvas").getContext("2d");
   const mask = new Uint8Array(N * N); let total = 0;
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
@@ -373,7 +373,7 @@ function raspa(u, v, r) {
       const k = j * N + i;
       if (leg.mask[k] === 1 && Math.hypot(i + 0.5 - gx, j + 0.5 - gy) <= gr) { leg.mask[k] = 2; novas++; }
     }
-  // apaga a casca no desenho (um pouco maior que a grade, para não sobrar fiapo)
+  // apaga a casca no desenho (um pouco maior que a grade, para nêo sobrar fiapo)
   const g = leg.casca.getContext("2d");
   g.globalCompositeOperation = "destination-out";
   g.beginPath(); g.arc((u + 1) / 2 * R, (v + 1) / 2 * R, r / 2 * R * 1.12, 0, 7); g.fill();
@@ -390,7 +390,7 @@ function raspa(u, v, r) {
   }
   return novas;
 }
-// raspa ao longo de um traço (para o dedo rápido não deixar buraco)
+// raspa ao longo de um traço (para o dedo rápido nêo deixar buraco)
 function raspaTraco(x0, y0, x1, y1) {
   const r = raioAtual(), d = Math.hypot(x1 - x0, y1 - y0), passos = Math.max(1, Math.ceil(d / (r * 0.35)));
   for (let s = 1; s <= passos; s++) raspa(x0 + (x1 - x0) * s / passos, y0 + (y1 - y0) * s / passos, r);
@@ -455,7 +455,7 @@ function terminaLegume() {
 let missao = null, idxMissao = 0;
 function novaMissao() {
   const lib = legumesLiberados().map(l => l.id);
-  // pula missões de legumes que ainda não apareceram
+  // pula missões de legumes que ainda nêo apareceram
   for (let k = 0; k < CONFIG.missoes.length; k++) {
     const m = CONFIG.missoes[idxMissao % CONFIG.missoes.length]; idxMissao++;
     if (m.tipo === "legume" && !lib.includes(m.legume)) continue;
@@ -629,7 +629,7 @@ function passo(dt) {
     passoDemo(dt);
     if (relogio - inicioDemo > 300) novaPartida();   // a cada 5 min a vitrine recomeça do zero
   }
-  // missão com tempo
+  // missêo com tempo
   if (missao && missao.tempo > 0) {
     missao.resta -= dt;
     if (missao.resta <= 0) { aviso(`${missao.cli.rosto} ${missao.cli.nome} cansou de esperar…<br><span style="font-size:.7em">Sem problema, chegou outro cliente!</span>`, 2); missao = null; novaMissao(); }
@@ -652,7 +652,7 @@ function atualizaHud() {
 }
 
 // ---------- desenho ----------
-function desenhaFolhas(forma, x, y, s, t) {   // folhas da cenoura e coroa do abacaxi (não descascam)
+function desenhaFolhas(forma, x, y, s, t) {   // folhas da cenoura e coroa do abacaxi (nêo descascam)
   ctx.save(); ctx.translate(x, y); ctx.scale(s / R, s / R);
   ctx.strokeStyle = "#0c0c10"; ctx.lineWidth = 6;
   const balanca = Math.sin(t * 3) * 0.06;
@@ -835,20 +835,20 @@ function telaInicio() {
     <p style="font-size:14px"><b>Teclado:</b> setas/WASD raspam · <b>1–4</b> compram na loja · <b>M</b> liga/desliga o som</p>
     ${tem ? `<p>Você já descascou <b>${P.total}</b> legumes · nível <b>${P.nivel}</b> · maior combo <b>x${P.recordeCombo}</b></p>` : ""}
     <div class="linha"><button class="btn" onclick="novaPartida()">▶ ${tem ? "Continuar" : "Jogar"}</button>
-    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versão</button></div>
+    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versêo</button></div>
     ${tem ? `<p><button class="btn sec" style="font-size:12px;padding:6px 10px" onclick="zerar()">↺ Começar do zero</button></p>` : ""}
     <p style="font-size:12px;color:#888;margin-top:14px">Fábrica de Jogos INEMA · v${VERSAO}</p>`);
 }
 function zerar() { P = progressoNovo(); salva(); telaInicio(); }
 function telaCriar() {
   rodando = false;
-  tela(`<h1>🛠️ Crie a sua versão</h1>
+  tela(`<h1>🛠️ Crie a sua versêo</h1>
     <p><b>1.</b> Baixe este jogo (é um arquivo só).<br>
     <b>2.</b> Abra o arquivo num editor de texto e mude o <b>CONFIG</b> no topo: legumes, cores, preços, missões, clientes.<br>
     <b>3.</b> Quer mais? Cole o arquivo numa IA (ChatGPT, Gemini, Claude) e peça, por exemplo:</p>
     <pre>Neste jogo de descascar, adicione uma cebola que
 faz a tela "chorar" (gotas azuis caindo) enquanto
-você descasca, e uma missão "Descasque 2 cebolas
+você descasca, e uma missêo "Descasque 2 cebolas
 sem chorar demais". Explique o que você mudou.</pre>
     <div class="linha"><button class="btn" onclick="baixar()">⬇ Baixar o jogo</button>
     <button class="btn sec" onclick="telaInicio()">Voltar</button></div>
@@ -859,7 +859,7 @@ function baixar() {
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "meu-descasca-a-batata.html"; a.click();
 }
 
-// estado para testes automáticos (não mexe em nada)
+// estado para testes automáticos (nêo mexe em nada)
 window.estadoJogo = () => ({ moedas: P.moedas, total: P.total, nivel: P.nivel, missoesFeitas, ferramenta: P.ferramenta,
                              pct: leg ? leg.limpas / leg.total : 0, rodando });
 

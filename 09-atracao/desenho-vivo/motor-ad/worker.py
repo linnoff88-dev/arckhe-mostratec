@@ -4,9 +4,9 @@ POST /animate  (multipart: imagem=<png/jpg>, movimentos=andar,pular,dancar)
   -> application/zip com <movimento>.gif + texture.png, ou JSON {"erro": ...}
 GET  /health   -> {"ok": true} quando o torchserve responde
 
-Não altera o código do Animated Drawings: usa examples/image_to_annotations.py e
+Nêo altera o código do Animated Drawings: usa examples/image_to_annotations.py e
 animated_drawings.render.start, cada render num subprocesso (o contexto OSMesa é
-global e não convém reaproveitar entre renders).
+global e nêo convém reaproveitar entre renders).
 """
 import io
 import json

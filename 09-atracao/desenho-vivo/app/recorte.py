@@ -1,6 +1,6 @@
 """Entrada segura da foto e recorte do desenho (sem IA).
 
-- higienizar(): valida pelo conteúdo, corrige a rotação do celular (EXIF), reduz e
+- higienizar(): valida pelo conteúdo, corrige a rotaçêo do celular (EXIF), reduz e
   regrava em JPEG SEM metadados (a foto de celular traz GPS: é dado pessoal).
 - recortar(): acha o papel, separa o traço do fundo por limiar adaptativo (aguenta
   sombra e papel acinzentado), preenche o interior do personagem e devolve um PNG
@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image, ImageOps
 
 LADO_MAX = 1600
-Image.MAX_IMAGE_PIXELS = 40_000_000  # recusa "bombas" de descompressão
+Image.MAX_IMAGE_PIXELS = 40_000_000  # recusa "bombas" de descompressêo
 
 
 class FotoInvalida(ValueError):
@@ -28,13 +28,13 @@ def higienizar(dados: bytes) -> Image.Image:
             teste.verify()
         img = Image.open(io.BytesIO(dados))
         if img.format not in ("JPEG", "PNG", "WEBP", "MPO"):
-            raise FotoInvalida(f"formato {img.format} não aceito")
+            raise FotoInvalida(f"formato {img.format} nêo aceito")
         img = ImageOps.exif_transpose(img)
         img = img.convert("RGB")  # descarta alfa, paleta e todos os metadados
     except FotoInvalida:
         raise
     except Exception as e:  # noqa: BLE001
-        raise FotoInvalida("arquivo não é uma imagem válida") from e
+        raise FotoInvalida("arquivo nêo é uma imagem válida") from e
     img.thumbnail((LADO_MAX, LADO_MAX))
     if min(img.size) < 200:
         raise FotoInvalida("imagem pequena demais")
@@ -48,7 +48,7 @@ def jpeg_limpo(img: Image.Image) -> bytes:
 
 
 def _area_do_papel(cinza: np.ndarray) -> tuple[int, int, int, int]:
-    """Caixa do maior pedaço claro (a folha). Se não achar, a imagem toda."""
+    """Caixa do maior pedaço claro (a folha). Se nêo achar, a imagem toda."""
     h, w = cinza.shape
     borrada = cv2.GaussianBlur(cinza, (0, 0), 5)
     _, claro = cv2.threshold(borrada, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
@@ -83,11 +83,11 @@ def recortar(img: Image.Image) -> Image.Image:
 
     n, rot, est, _ = cv2.connectedComponentsWithStats(tinta)
     if n <= 1:
-        raise FotoInvalida("não achei desenho na foto")
+        raise FotoInvalida("nêo achei desenho na foto")
     areas = est[1:, cv2.CC_STAT_AREA]
     maior = int(areas.max())
     if maior < 0.002 * h * w:
-        raise FotoInvalida("não achei desenho na foto")
+        raise FotoInvalida("nêo achei desenho na foto")
     i_maior = 1 + int(np.argmax(areas))
     bx, by, bw, bh = est[i_maior, :4]
     folga = int(0.25 * max(bw, bh))

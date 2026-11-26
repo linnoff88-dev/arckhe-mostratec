@@ -50,7 +50,7 @@
   /* contador de renascimentos (aparece depois do 1º renascer) */
   #h-ren { flex:0 0 auto; font-weight:800; font-size:13px; display:flex; flex-direction:column; justify-content:center;
            align-items:center; padding:4px 7px; line-height:1.25; color:#86efac }
-  /* botão Renascer: aparece quando há uma Capivara Lendária */
+  /* botêo Renascer: aparece quando há uma Capivara Lendária */
   #b-renascer { position:fixed; left:50%; transform:translateX(-50%); bottom:140px; z-index:3; background:#4ade80;
                 box-shadow:0 5px 0 #15803d; animation:chama 1.2s infinite; white-space:nowrap; padding:10px 18px }
   @keyframes chama { 50% { filter:brightness(1.15); transform:translateX(-50%) scale(1.05) } }
@@ -187,16 +187,16 @@
 
 <script>
 /* =====================================================================
-   EVOLUA A CAPIVARA — Fábrica de Jogos INEMA (versão 0.2.0)
+   EVOLUA A CAPIVARA — Fábrica de Jogos INEMA (versêo 0.2.0)
    ---------------------------------------------------------------------
-   QUER CRIAR A SUA VERSÃO? Comece mudando os valores do CONFIG abaixo.
+   QUER CRIAR A SUA VERSêO? Comece mudando os valores do CONFIG abaixo.
    Salve o arquivo e abra de novo no navegador para ver o efeito.
    Depois, peça para uma IA: "neste jogo, adicione um 8º estágio que..."
    ===================================================================== */
 const CONFIG = {
   titulo: "Evolua a Capivara",
 
-  // ESTÁGIOS DE EVOLUÇÃO (do menor para o maior). Duas iguais juntas viram o próximo.
+  // ESTÁGIOS DE EVOLUÇêO (do menor para o maior). Duas iguais juntas viram o próximo.
   //   nome: o que aparece na tela
   //   moedasPorSegundo: quanto CADA capivara desse estágio rende sozinha
   //   corpo / barriga: cores do desenho
@@ -223,7 +223,7 @@ const CONFIG = {
   bonusToque: 1,              // tocar numa capivara dá X segundos da renda dela na hora
 
   // NÍVEL E XP
-  xpPorFusao: 6,              // XP de cada fusão (multiplicado pelo estágio novo)
+  xpPorFusao: 6,              // XP de cada fusêo (multiplicado pelo estágio novo)
   xpPrimeiroNivel: 40,        // XP para ir do nível 1 ao 2
   xpAumentoPorNivel: 30,      // cada nível pede mais este tanto de XP
   premioNivel: 30,            // moedas de prêmio ao subir (vezes o número do nível)
@@ -267,7 +267,7 @@ const CONFIG = {
   bonusPorRenascer: 0.25,     // +25% de renda para sempre a cada renascimento
 
   // LOJA DE SKINS: o visual vale para TODAS as capivaras e fica salvo no aparelho.
-  //   id: nome interno (não mude depois de publicar, senão quem comprou perde)
+  //   id: nome interno (nêo mude depois de publicar, senêo quem comprou perde)
   //   tipo: qual desenho usar ("nenhum", "palha", "escuros", "bone",
   //         "arcoiris", "dourada", "pixel")
   //   preco + moeda: "moedas" (🪙, da partida) ou "sementes" (🌱, de renascer)
@@ -298,7 +298,7 @@ const CONFIG = {
 /* ===================== daqui para baixo é o motor ===================== */
 
 const VERSAO = "0.3.0";
-const FONTE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML; // cópia do jogo para o botão "Baixar"
+const FONTE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML; // cópia do jogo para o botêo "Baixar"
 const $ = id => document.getElementById(id);
 const QR_SVG = $("tpl-qr").innerHTML;           // o desenho do QR code (fica no <template> lá em cima)
 // painel embaixo do jogo: o puxador amarelo sobe o painel; "Voltar ao jogo" desce
@@ -371,7 +371,7 @@ function alternaSom() { somLigado = !somLigado; $("b-som").textContent = somLiga
 let E = null;               // tudo o que é salvo (moedas, nível, capivaras...)
 let rodando = false;        // false = jogo pausado atrás de uma tela
 let cenIdx = 0, transicao = null;
-let celebra = null;         // tela "NOVA EVOLUÇÃO!" aberta
+let celebra = null;         // tela "NOVA EVOLUÇêO!" aberta
 let arrasto = null;         // capivara sendo arrastada
 let ocioso = 0, salvaT = 0, tremor = 0, demoReinicia = 0;
 const particulas = [], textos = [], aneis = [], banners = [];
@@ -384,7 +384,7 @@ let fimPendente = false;    // chegou na Lendária: mostrar a tela de fim quando
 function metaNova() { return { sementes: 0, renascimentos: 0, skins: ["classica"], skin: "classica", apelido: "" }; }
 let META = metaNova();
 function carregaMeta() {
-  if (DEMO) return metaNova();               // a vitrine sempre começa limpa e não grava nada
+  if (DEMO) return metaNova();               // a vitrine sempre começa limpa e nêo grava nada
   try { return Object.assign(metaNova(), JSON.parse(localStorage.getItem(CHAVE_META) || "{}")); } catch (e) { return metaNova(); }
 }
 function salvaMeta() { if (DEMO) return; try { localStorage.setItem(CHAVE_META, JSON.stringify(META)); } catch (e) {} }
@@ -395,7 +395,7 @@ function novaCapy(e) { return { e, anim: 0, cai: 0, fase: rnd(0, 6), tf: rnd(0.5
 function estadoNovo() {
   return { moedas: CONFIG.moedasIniciais, xp: 0, nivel: 1, compras: 0, maior: 0, fusoes: 0, toques: 0, ganho: 0,
            missaoIdx: 0, missao: null, presente: CONFIG.presenteACada, vagas: Array(NVAGAS).fill(null),
-           total: 0,              // todas as moedas ganhas nesta partida (é a pontuação do Top 10)
+           total: 0,              // todas as moedas ganhas nesta partida (é a pontuaçêo do Top 10)
            tempo: 0,              // segundos jogados nesta partida
            tempoLendaria: null,   // em quantos segundos chegou na Lendária (Top 10 de tempo)
            partida: Date.now().toString(36) + Math.floor(Math.random() * 1e4) };  // "RG" da partida no Top 10
@@ -414,9 +414,9 @@ function salvar() {
 function carrega() {
   try {
     let s = JSON.parse(localStorage.getItem(CHAVE) || "null");
-    if (!s) {                                  // save da versão 0.1.0? traz o progresso para a 0.2.0
+    if (!s) {                                  // save da versêo 0.1.0? traz o progresso para a 0.2.0
       s = JSON.parse(localStorage.getItem(CHAVE_ANTIGA) || "null");
-      if (s) { s.total = s.ganho || 0;         // a 0.1.0 não tinha "total": usa o que ela tinha
+      if (s) { s.total = s.ganho || 0;         // a 0.1.0 nêo tinha "total": usa o que ela tinha
                s.semTempo = true;               // nem relógio: essa partida fica fora do Top 10 de tempo
                if (s.maior >= ULTIMO) s.tempoLendaria = 0; }
     }
@@ -503,10 +503,10 @@ function soltaEm(destino) {      // largou a capivara arrastada em cima de um lu
   const alvo = E.vagas[destino];
   if (!alvo) { E.vagas[destino] = c; E.vagas[de] = null; c.anim = 0.5; return; }
   if (alvo.e === c.e && c.e < ULTIMO && alvo.cai <= 0) { funde(de, destino); return; }
-  if (alvo.e === c.e) aviso("Essa já é a evolução máxima! 👑");
+  if (alvo.e === c.e) aviso("Essa já é a evoluçêo máxima! 👑");
   E.vagas[destino] = c; E.vagas[de] = alvo; c.anim = alvo.anim = 0.5;   // diferentes: trocam de lugar
 }
-function funde(de, para) {       // FUSÃO! duas iguais viram o próximo estágio
+function funde(de, para) {       // FUSêO! duas iguais viram o próximo estágio
   const alvo = E.vagas[para]; E.vagas[de] = null;
   alvo.e++; alvo.anim = 1; E.fusoes++;
   const est = CONFIG.estagios[alvo.e], p = vagaPos[para];
@@ -516,7 +516,7 @@ function funde(de, para) {       // FUSÃO! duas iguais viram o próximo estági
   tremor = Math.max(tremor, 0.25 + alvo.e * 0.08);
   som("pop", 1 + alvo.e * 0.15);
   ganhaXP(CONFIG.xpPorFusao * alvo.e);
-  if (alvo.e > E.maior) {        // primeira vez neste estágio → tela NOVA EVOLUÇÃO!
+  if (alvo.e > E.maior) {        // primeira vez neste estágio → tela NOVA EVOLUÇêO!
     E.maior = alvo.e;
     celebra = { e: alvo.e, t: 0 };
     som("fanfarra");
@@ -525,7 +525,7 @@ function funde(de, para) {       // FUSÃO! duas iguais viram o próximo estági
     if (alvo.e === ULTIMO && E.tempoLendaria == null) { E.tempoLendaria = E.tempo; fimPendente = true; }  // chegou ao fim!
   }
 }
-function fundeAutomatico() {     // tecla F / botão 💡 quando não há dica: faz uma fusão
+function fundeAutomatico() {     // tecla F / botêo 💡 quando nêo há dica: faz uma fusêo
   const par = achaPar();
   if (!par) { aviso("Nenhum par igual. Compre mais capivaras!"); return; }
   arrasto = { de: par[0] }; soltaEm(par[1]);
@@ -586,7 +586,7 @@ function checaMissao() {
   E.moedas += premio; E.total += premio;
   const r = $("missao").getBoundingClientRect();
   explode(r.left + r.width / 2, r.top + r.height / 2, 30, ["#FACC15", "#ffffff", "#4ade80"], 320, "estrela");
-  flutua(r.left + r.width / 2, r.bottom + 24, "MISSÃO CUMPRIDA! +" + fmt(premio), "#FACC15", 22, 1.6);
+  flutua(r.left + r.width / 2, r.bottom + 24, "MISSêO CUMPRIDA! +" + fmt(premio), "#FACC15", 22, 1.6);
   anima($("missao"), "ok"); anima($("h-moedas"), "pulo");
   som("fanfarra", 1.5);
   E.missaoIdx++;
@@ -634,18 +634,18 @@ addEventListener("keydown", e => {
 });
 $("b-comprar").onclick = () => { iniciaAudio(); comprar(); };
 $("b-som").onclick = () => { iniciaAudio(); alternaSom(); };
-$("b-dica").onclick = () => { iniciaAudio(); if (ocioso > 5) fundeAutomatico(); else ocioso = 99; };  // 1º toque mostra a dica, 2º faz a fusão
+$("b-dica").onclick = () => { iniciaAudio(); if (ocioso > 5) fundeAutomatico(); else ocioso = 99; };  // 1º toque mostra a dica, 2º faz a fusêo
 $("b-menu").onclick = () => telaInicio();
 $("b-ajuda").onclick = () => { iniciaAudio(); telaAjuda(); };
 $("b-loja").onclick = () => { iniciaAudio(); telaLoja(); };
 $("b-renascer").onclick = () => { iniciaAudio(); telaRenascer(); };
 
-// ---------- demonstração (?demo=1): o jogo joga sozinho ----------
+// ---------- demonstraçêo (?demo=1): o jogo joga sozinho ----------
 const demo = { espera: 1.2, mov: null };
 function passoDemo(dt) {
   if (celebra) { if (celebra.t > 2.2) celebra = null; return; }
   if (demoReinicia > 0 && (demoReinicia -= dt) <= 0) { novoJogo(); return; }
-  if (demo.mov) {                          // a "mão" leva a capivara até a outra
+  if (demo.mov) {                          // a "mêo" leva a capivara até a outra
     const m = demo.mov; m.t = Math.min(1, m.t + dt / 0.55);
     const ease = m.t < 0.5 ? 2 * m.t * m.t : 1 - Math.pow(-2 * m.t + 2, 2) / 2;
     const a = vagaPos[m.de], b = vagaPos[m.para];
@@ -680,7 +680,7 @@ function passo(dt) {
     if (Math.random() < 0.6) particulas.push({ x: rnd(0, innerWidth), y: -10, vx: rnd(-40, 40), vy: rnd(60, 160), vida: 2.4, v0: 2.4,
       cor: ["#FACC15", "#f472b6", "#22d3ee", "#4ade80", "#ffffff"][Math.floor(rnd(0, 5))], tam: rnd(5, 9), tipo: "confete", giro: rnd(0, 6) });
   }
-  // vitrine (?demo=1): a tela de fim fica uns segundos no telão e o jogo recomeça sozinho
+  // vitrine (?demo=1): a tela de fim fica uns segundos no telêo e o jogo recomeça sozinho
   if (DEMO && !rodando && demoReinicia > 0 && (demoReinicia -= dt) <= 0) { fechaTela(); novoJogo(); rodando = true; }
   if (fimPendente && !celebra && rodando) { fimPendente = false; telaFim(); }
   if (!E || !rodando) return;
@@ -753,7 +753,7 @@ function estrela(g, x, y, r) {
 }
 
 // A CAPIVARA: (g = onde desenhar, x/y = centro, tam = tamanho, e = estágio, t = tempo)
-// o.skin = qual skin usar (se não disser, usa a skin equipada na loja)
+// o.skin = qual skin usar (se nêo disser, usa a skin equipada na loja)
 function desenhaCapivara(g, x, y, tam, e, t, o = {}) {
   const est = CONFIG.estagios[e], ac = est.acessorio;
   const skin = tipoSkin(o.skin || META.skin);
@@ -808,7 +808,7 @@ function desenhaCapivara(g, x, y, tam, e, t, o = {}) {
     });
   }
   if (ac === "robo") { g.fillStyle = "#e5e7eb"; [[-32, 10], [32, 10], [-22, 34], [22, 34]].forEach(([a, b]) => { circ(g, a, b, 2.6); g.fill(); }); }
-  if (ac === "cientista") {                         // tubo de ensaio na mão
+  if (ac === "cientista") {                         // tubo de ensaio na mêo
     g.save(); g.translate(24, -4); g.rotate(0.35);
     g.fillStyle = "#e0f2fe"; ret(g, -6, -24, 12, 28, 6); pinta(g);
     g.fillStyle = "#4ade80"; ret(g, -4.5, -8, 9, 10.5, 4.5); g.fill();
@@ -889,7 +889,7 @@ function desenhaCapivara(g, x, y, tam, e, t, o = {}) {
 // Tudo aqui usa as mesmas medidas da capivara: a cabeça vai de y=-64 a y=-10,
 // os olhos ficam em x=±13, y=-46. Quer uma skin nova? Copie um bloco e mude.
 function tipoSkin(id) { const s = CONFIG.skins.find(s => s.id === id); return s ? s.tipo : "nenhum"; }
-function hsl2hex(h, s, l) {                         // cor "HSL" (matiz, saturação, luz) → "#rrggbb"
+function hsl2hex(h, s, l) {                         // cor "HSL" (matiz, saturaçêo, luz) → "#rrggbb"
   s /= 100; l /= 100;
   const f = n => { const k = (n + h / 30) % 12, c = l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1));
                    return Math.round(c * 255).toString(16).padStart(2, "0"); };
@@ -1031,7 +1031,7 @@ function desenhaMarca(x, y, e) {                   // bolinha com o número do e
   g.fillStyle = "#0c0c10"; g.font = `800 ${Math.round(r * 1.25)}px system-ui`; g.textAlign = "center"; g.textBaseline = "middle";
   g.fillText(e + 1, x, y + 1);
 }
-function dedo(x, y, t) {                           // "mãozinha" da dica e da demonstração
+function dedo(x, y, t) {                           // "mêozinha" da dica e da demonstraçêo
   const g = ctx;
   g.strokeStyle = "rgba(255,255,255,.8)"; g.lineWidth = 3; circ(g, x, y, 18 + (t * 40 % 16)); g.stroke();
   g.fillStyle = "#fff"; g.strokeStyle = "#0c0c10"; g.lineWidth = 3; circ(g, x, y, 13); pinta(g);
@@ -1054,7 +1054,7 @@ function desenhaParticulas() {
   }
   g.globalAlpha = 1;
 }
-function desenhaCelebra(t) {                       // tela "NOVA EVOLUÇÃO!"
+function desenhaCelebra(t) {                       // tela "NOVA EVOLUÇêO!"
   const c = celebra, w = innerWidth, h = innerHeight, g = ctx, est = CONFIG.estagios[c.e];
   const a = Math.min(1, c.t * 4), m = Math.min(w, h);
   g.fillStyle = `rgba(12,12,16,${0.82 * a})`; g.fillRect(0, 0, w, h);
@@ -1069,10 +1069,10 @@ function desenhaCelebra(t) {                       // tela "NOVA EVOLUÇÃO!"
   const balanca = 1 + Math.sin(c.t * 8) * 0.04;
   let tamT = 56;                                    // diminui a letra até caber na largura da tela
   g.font = `900 ${tamT}px Sora, system-ui, sans-serif`;
-  const larg = g.measureText("NOVA EVOLUÇÃO!").width;
+  const larg = g.measureText("NOVA EVOLUÇêO!").width;
   if (larg > w - 40) tamT = Math.floor(tamT * (w - 40) / larg);
   g.save(); g.translate(w / 2, h * 0.21); g.scale(balanca, balanca);
-  texto("NOVA EVOLUÇÃO!", 0, 0, tamT, "#FACC15"); g.restore();
+  texto("NOVA EVOLUÇêO!", 0, 0, tamT, "#FACC15"); g.restore();
   texto(est.nome, w / 2, h * 0.74, Math.min(38, w * 0.075), "#ffffff");
   texto("+" + fmt(rendaDe(c.e) * ACEL) + " moedas por segundo cada", w / 2, h * 0.8, Math.min(20, w * 0.045), "#86efac", 800);
   if (c.t > 0.6 && Math.sin(t * 5) > -0.3) texto(DEMO ? "" : "toque para continuar", w / 2, h * 0.88, 17, "#e5e7eb", 700);
@@ -1110,7 +1110,7 @@ function desenha(t) {
     if (DEMO) dedo(arrasto.x + 14, arrasto.y + 22, t);
   }
   for (const f of textos) { g.globalAlpha = clamp(f.vida / (f.v0 * 0.4), 0, 1); texto(f.txt, f.x, f.y, f.tam, f.cor); g.globalAlpha = 1; }
-  // dica: depois de alguns segundos parado, a mãozinha mostra um par
+  // dica: depois de alguns segundos parado, a mêozinha mostra um par
   if (E && rodando && !DEMO && !arrasto && !celebra && ocioso > 5) {
     const par = achaPar();
     if (par) {
@@ -1163,7 +1163,7 @@ function laco(agora) {
 // ---------- telas ----------
 // tela(html, {faixa, larga}): abre uma janela por cima do jogo.
 //   faixa = mostra a faixa amarela do INEMA.CLUB no topo; larga = janela mais larga no PC
-let principal = null;       // tela "mãe" (início ou fim) para onde o botão Voltar leva
+let principal = null;       // tela "mêe" (início ou fim) para onde o botêo Voltar leva
 function tela(html, o = {}) {
   $("tela-conteudo").innerHTML = html;
   $("tela-conteudo").classList.toggle("duas", !!o.duas);
@@ -1178,7 +1178,7 @@ function pausa() { rodando = false; arrasto = null; salvar(); }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const mmss = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 
-// bloco do QR code + botão Baixar (tela inicial e tela de fim)
+// bloco do QR code + botêo Baixar (tela inicial e tela de fim)
 function blocoQR() {
   return `<div class="lado"><div class="qr">${QR_SVG}<div>📱 Jogue no seu celular</div></div>
     <button class="btn mini sec" onclick="baixar()">⬇ Baixar o jogo</button></div>`;
@@ -1201,11 +1201,11 @@ function telaInicio() {
     <canvas id="vitrine"></canvas>
     <p>${CONFIG.comoJogar1}<br>${CONFIG.comoJogar2}</p>
     <div class="linha"><button class="btn" onclick="jogar()">▶ Jogar</button>
-    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versão</button></div>
+    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versêo</button></div>
     ${botoesExtras()}
     ${temLendaria() && !DEMO ? `<div class="linha"><button class="btn" style="background:#4ade80;box-shadow:0 5px 0 #15803d" onclick="telaRenascer()">🌱 Renascer</button></div>` : ""}
     ${linhaRenascer()}
-    ${rec > 0 ? `<p style="font-size:14px">⭐ Sua melhor evolução: <b>${CONFIG.estagios[rec].nome}</b></p>` : ""}
+    ${rec > 0 ? `<p style="font-size:14px">⭐ Sua melhor evoluçêo: <b>${CONFIG.estagios[rec].nome}</b></p>` : ""}
     ${E ? `<button class="link" onclick="jogarDoZero()">Começar do zero</button>` : ""}
     <p style="font-size:12px;color:#888;margin:6px 0 0">Fábrica de Jogos INEMA · v${VERSAO}</p></div>
     ${blocoQR()}`, { faixa: true, duas: true });
@@ -1219,7 +1219,7 @@ function telaFim(msg) {
   const tempo = E.tempoLendaria != null ? E.tempoLendaria : E.tempo;
   let meio;
   if (DEMO) {
-    demoReinicia = 10;                                       // fica no telão e recomeça sozinho
+    demoReinicia = 10;                                       // fica no telêo e recomeça sozinho
     meio = `<p style="font-size:18px"><b>Agora é a sua vez!</b> Aponte a câmera do celular para o QR code e jogue.</p>`;
   } else {
     meio = (E.registrado ? `<p>✅ Salvo no Top 10 como <b>${esc(E.registrado)}</b></p>`
@@ -1254,7 +1254,7 @@ function entra(t, aba) {                     // esta partida entraria no placar 
   return lista.length < 10 || melhor(aba, v, lista[lista.length - 1].valor);
 }
 function entraAlgum() { if (DEMO || !E) return false; const t = carregaTop(); return entra(t, "pontos") || entra(t, "tempo"); }
-// filtro simples de palavrão (tira acento e troca 4→a, 3→e, 1→i, 0→o, 5→s, @→a antes de comparar)
+// filtro simples de palavrêo (tira acento e troca 4→a, 3→e, 1→i, 0→o, 5→s, @→a antes de comparar)
 const PALAVROES = ["porra", "caralh", "merd", "bost", "puta", "puto", "foda", "fodi", "buceta", "bucet", "piroc", "cacete",
   "viado", "arromb", "vagabund", "desgrac", "corno", "xoxot", "xota", "penis", "pqp", "fdp", "vsf", "vtnc", "tnc", "krl",
   "cuzao", "otari", "imbecil", "retardad", "nazi", "hitler", "babaca", "punheta", "bunda", "rola", "pau", "cu", "boquete", "putz"];
@@ -1280,7 +1280,7 @@ function registrar() {
   const ap = (campo ? campo.value : "").replace(/[^\p{L}\p{N} _.-]/gu, "").trim().slice(0, CONFIG.tamanhoApelido);
   const erro = m => { if ($("erro-apelido")) $("erro-apelido").textContent = m; som("erro"); };
   if (ap.length < 2) return erro("Use pelo menos 2 letras.");
-  if (palavrao(ap)) return erro("Ops! Escolha outro apelido, sem palavrão. 🙂");
+  if (palavrao(ap)) return erro("Ops! Escolha outro apelido, sem palavrêo. 🙂");
   const t = carregaTop(); let aba = "pontos";
   for (const k of ["tempo", "pontos"]) {
     if (!entra(t, k)) continue;
@@ -1302,7 +1302,7 @@ function telaTop(aba = "pontos", destaque = null) {
     : `<tr><td></td><td>Ninguém ainda. Seja o primeiro!</td><td></td></tr>`;
   const pode = !DEMO && E && !E.registrado && entraAlgum();
   tela(`<h1>🏆 Top 10</h1>
-    <div class="abas"><button class="${aba === "pontos" ? "on" : ""}" onclick="telaTop('pontos', '${destaque || ""}')">🪙 Pontuação</button>
+    <div class="abas"><button class="${aba === "pontos" ? "on" : ""}" onclick="telaTop('pontos', '${destaque || ""}')">🪙 Pontuaçêo</button>
     <button class="${aba === "tempo" ? "on" : ""}" onclick="telaTop('tempo', '${destaque || ""}')">⏱️ Tempo até a Lendária</button></div>
     <p style="font-size:13px;margin:2px 0">${aba === "tempo" ? "Quem criou a Capivara Lendária mais rápido" : "Mais moedas ganhas numa partida"}${CONFIG.placarDoDia ? " · placar de hoje" : ""}</p>
     <table class="top">${linhas}</table>
@@ -1322,7 +1322,7 @@ function telaRenascer() {
        e <b>+${Math.round(CONFIG.bonusPorRenascer * 100)}% de renda para sempre</b> (total: +${novoBonus}%).</p>
     ${E.registrado || !entraAlgum() ? "" : `<p style="color:#fde68a">Dica: antes, salve sua partida no 🏆 Top 10!</p>`}
     <div class="linha"><button class="btn" style="background:#4ade80;box-shadow:0 5px 0 #15803d" onclick="renascer()">🌱 Renascer agora</button>
-    <button class="btn sec" onclick="voltar()">Ainda não</button></div>`);
+    <button class="btn sec" onclick="voltar()">Ainda nêo</button></div>`);
 }
 function renascer() {
   if (!temLendaria() || DEMO) return;
@@ -1373,9 +1373,9 @@ function telaAjuda() {
   pausa();
   const evos = CONFIG.estagios.map((s, i) => `<div><canvas data-e="${i}" data-skin="classica"></canvas>${i + 1}. ${s.nome}</div>`).join("");
   tela(`<div class="ajuda"><h1>❓ Como jogar</h1>
-    <p>👆 Arraste uma capivara sobre outra <b>igual</b>: as duas viram a próxima evolução.<br>
+    <p>👆 Arraste uma capivara sobre outra <b>igual</b>: as duas viram a próxima evoluçêo.<br>
        🪙 Cada capivara dá moedas sozinha. Toque nela para ganhar moedas na hora.<br>
-       🎯 Cumpra a missão do topo para ganhar prêmios e subir de nível.</p>
+       🎯 Cumpra a missêo do topo para ganhar prêmios e subir de nível.</p>
     <p style="text-align:center;margin-bottom:0"><b>As 7 evoluções</b></p>
     <div class="evos">${evos}</div>
     <p>🌱 <b>Renascer:</b> quando tiver a Capivara Lendária, você pode recomeçar do zero e ganhar
@@ -1386,7 +1386,7 @@ function telaAjuda() {
 
 function telaCriar() {
   pausa();
-  tela(`<h1>🛠️ Crie a sua versão</h1>
+  tela(`<h1>🛠️ Crie a sua versêo</h1>
     <p><b>1.</b> Baixe este jogo (é um arquivo só).<br>
     <b>2.</b> Abra o arquivo num editor de texto e mude o <b>CONFIG</b> no topo: nomes dos estágios, cores, preços, missões, cenários, skins.<br>
     <b>3.</b> Quer mais? Cole o arquivo numa IA (ChatGPT, Gemini, Claude) e peça, por exemplo:</p>

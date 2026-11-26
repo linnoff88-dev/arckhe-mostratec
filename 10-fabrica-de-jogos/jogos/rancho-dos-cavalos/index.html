@@ -13,7 +13,7 @@
   /* só o canvas trava o gesto (arrastar o dedo = laçar, escovar, limpar) */
   #c { display:block; position:fixed; inset:0; width:100vw; height:100vh; touch-action:none }
 
-  /* HUD: moedas, nível e missão na esquerda; botão do mapa na direita */
+  /* HUD: moedas, nível e missêo na esquerda; botêo do mapa na direita */
   #hud { position:fixed; top:10px; left:10px; right:10px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px;
          pointer-events:none; font-weight:800; text-shadow:0 2px 4px #000; z-index:2 }
   #hud-esq { display:flex; flex-direction:column; gap:6px; width:min(310px, 64vw) }
@@ -46,7 +46,7 @@
   #controles { position:fixed; left:8px; right:8px; bottom:66px; display:flex; flex-direction:column; align-items:center; gap:8px; z-index:3 }
   #controles .fila { display:flex; gap:6px; justify-content:center; flex-wrap:wrap }
   #controles .and { min-width:76px }
-  /* botão com ícone em cima e nome embaixo (cabe 5 numa linha do celular) */
+  /* botêo com ícone em cima e nome embaixo (cabe 5 numa linha do celular) */
   .btn.ico { display:flex; flex-direction:column; align-items:center; gap:1px; padding:6px 5px; font-size:12.5px; min-width:62px; line-height:1.1 }
   .btn.ico i { font-style:normal; font-size:22px }
   #controles .grande { padding:12px 20px; font-size:18px; min-width:130px }
@@ -118,7 +118,7 @@
       <div class="barra"><div id="xp-barra"></div></div>
     </div>
     <div id="missao" class="cartao">
-      <div class="topo"><span>🎯 MISSÃO</span><span id="m-onde"></span></div>
+      <div class="topo"><span>🎯 MISSêO</span><span id="m-onde"></span></div>
       <div id="m-txt"></div>
       <div class="barra"><div id="m-barra"></div></div>
       <div id="m-premio"></div>
@@ -152,7 +152,7 @@
 /* =====================================================================
    RANCHO DOS CAVALOS — Fábrica de Jogos INEMA
    ---------------------------------------------------------------------
-   QUER CRIAR A SUA VERSÃO? Comece mudando os valores do CONFIG abaixo.
+   QUER CRIAR A SUA VERSêO? Comece mudando os valores do CONFIG abaixo.
    Salve o arquivo e abra de novo no navegador para ver o efeito.
    Depois, peça para uma IA: "neste jogo, adicione uma aventura que..."
    ===================================================================== */
@@ -168,7 +168,7 @@ const CONFIG = {
     menino: { nome: "Menino", pele: "#d9a066", cabelo: "#2b1a0e" },
   },
   coresRoupa: ["#ef4444", "#3b82f6", "#22c55e", "#a855f7", "#f97316", "#ec4899"],
-  nomeCavaloPadrao: "Trovão",   // nome do primeiro cavalo, se a pessoa não digitar outro
+  nomeCavaloPadrao: "Trovêo",   // nome do primeiro cavalo, se a pessoa nêo digitar outro
   nomesCavalos: ["Estrela", "Relâmpago", "Canela", "Pipoca", "Cometa", "Paçoca", "Ventania", "Biscoito", "Luar", "Faísca"],
 
   // ---------- RAÇAS (os cavalos que aparecem no curral para laçar) ----------
@@ -215,10 +215,10 @@ const CONFIG = {
   lugares: [
     { id: "fazenda", nome: "Fazenda",             desc: "Laçar e cuidar", nivel: 1, cor: "#fde68a" },
     { id: "campo",   nome: "Campo",               desc: "Trilhas e aventuras", nivel: 1, cor: "#bbf7d0" },
-    { id: "escola",  nome: "Escola de Equitação", desc: "Aulas e provas", nivel: 2, cor: "#bfdbfe" },
+    { id: "escola",  nome: "Escola de Equitaçêo", desc: "Aulas e provas", nivel: 2, cor: "#bfdbfe" },
     { id: "cidade",  nome: "Cidade",              desc: "Loja, escola e casa", nivel: 2, cor: "#e9d5ff" },
     { id: "arena",   nome: "Arena",               desc: "Campeonatos", nivel: 3, cor: "#fecaca" },
-    { id: "baile",   nome: "Salão do Baile",      desc: "Dance no ritmo", nivel: 4, cor: "#fbcfe8" },
+    { id: "baile",   nome: "Salêo do Baile",      desc: "Dance no ritmo", nivel: 4, cor: "#fbcfe8" },
   ],
 
   // ---------- AVENTURAS NO CAMPO ----------
@@ -234,7 +234,7 @@ const CONFIG = {
       objetos: [["tronco", 450], ["rio", 800, 1300], ["tronco", 1650]] },
   ],
 
-  // ---------- ESCOLA DE EQUITAÇÃO ----------
+  // ---------- ESCOLA DE EQUITAÇêO ----------
   professores: [
     { nome: "Professor Antônio", tipo: "menino", roupa: "#7c2d12", cabelo: "#9ca3af", pele: "#c68642", bigode: true },
     { nome: "Professora Beatriz", tipo: "menina", roupa: "#0f766e", cabelo: "#1f1309", pele: "#e8b48a" },
@@ -256,7 +256,7 @@ const CONFIG = {
       { pede: "acalmar", fala: "Um pássaro! Segure ACALMAR até o cavalo se acalmar." },
       { pede: "parar", fala: "Excelente! Agora PARE." } ] },
   ],
-  // provas com tempo: medalha de ouro/prata se fizer até X segundos (senão, bronze)
+  // provas com tempo: medalha de ouro/prata se fizer até X segundos (senêo, bronze)
   provas: [
     { id: "tambor", nome: "Prova dos Tambores", emoji: "🛢️", nivel: 2, comprimento: 2300, tambores: 5, ouro: 12, prata: 16, penalidade: 3,
       dica: "No tambor, passe ao TROTE ou ao PASSO. Galopando, o tambor cai (+3 s)." },
@@ -297,7 +297,7 @@ const CONFIG = {
     { p: "Qual andadura é a mais rápida?", r: ["Passo", "Trote", "Galope"], c: 2 },
     { p: "Como se chama o filhote do cavalo?", r: ["Bezerro", "Potro", "Cabrito"], c: 1 },
     { p: "O que o cavalo mais come?", r: ["Feno e capim", "Pizza", "Chocolate"], c: 0 },
-    { p: "O cavalo consegue cochilar em pé?", r: ["Sim", "Não", "Só no inverno"], c: 0 },
+    { p: "O cavalo consegue cochilar em pé?", r: ["Sim", "Nêo", "Só no inverno"], c: 0 },
     { p: "Quantos anos um cavalo costuma viver?", r: ["5 anos", "25 a 30 anos", "100 anos"], c: 1 },
     { p: "Para que serve escovar o cavalo?", r: ["Limpar o pelo e dar carinho", "Deixar ele azul", "Para nada"], c: 0 },
     { p: "Com o que se guia o cavalo?", r: ["Rédea", "Guarda-chuva", "Mochila"], c: 0 },
@@ -305,10 +305,10 @@ const CONFIG = {
   ],
 
   // ---------- MISSÕES ----------
-  // Sempre tem 1 missão na tela. Cumpriu? Comemoração, moedas, XP e a próxima na hora.
+  // Sempre tem 1 missêo na tela. Cumpriu? Comemoraçêo, moedas, XP e a próxima na hora.
   // tipo: lacar · escovar · comer · agua · carinho · limpar · andadura (g: 1 passo, 2 trote, 3 galope; n = segundos)
   //       pular · acalmar · aula · prova · aventura · corrida · baile · comprar · escola
-  // onde: lugar do mapa (a missão só aparece quando o lugar está liberado) · {n} e {cavalo} viram número e nome
+  // onde: lugar do mapa (a missêo só aparece quando o lugar está liberado) · {n} e {cavalo} viram número e nome
   missoes: [
     { tipo: "lacar",    n: 1, onde: "fazenda", texto: "Lace o seu primeiro cavalo no curral", moedas: 10, xp: 25 },
     { tipo: "escovar",  n: 3, onde: "fazenda", texto: "Dê {n} escovadas no {cavalo}",         moedas: 10, xp: 20 },
@@ -316,16 +316,16 @@ const CONFIG = {
     { tipo: "andadura", n: 5, g: 2, onde: "campo", texto: "Cavalgue a TROTE por {n} segundos", moedas: 15, xp: 25 },
     { tipo: "pular",    n: 2, onde: "campo",   texto: "Pule {n} troncos na trilha",           moedas: 15, xp: 25 },
     { tipo: "acalmar",  n: 1, onde: "campo",   texto: "Acalme o cavalo quando ele se assustar", moedas: 15, xp: 25 },
-    { tipo: "aula",     n: 1, onde: "escola",  texto: "Faça uma aula na Escola de Equitação", moedas: 20, xp: 30 },
+    { tipo: "aula",     n: 1, onde: "escola",  texto: "Faça uma aula na Escola de Equitaçêo", moedas: 20, xp: 30 },
     { tipo: "limpar",   n: 2, onde: "fazenda", texto: "Limpe a baia: arraste {n} sujeiras ao carrinho", moedas: 15, xp: 20 },
     { tipo: "escola",   n: 1, onde: "cidade",  texto: "Acerte uma pergunta na escola da Cidade", moedas: 15, xp: 20 },
     { tipo: "aventura", n: 1, onde: "campo",   texto: "Complete uma aventura no Campo",       moedas: 20, xp: 30 },
-    { tipo: "lacar",    n: 1, onde: "fazenda", texto: "Lace mais um cavalo para a coleção",   moedas: 15, xp: 20 },
+    { tipo: "lacar",    n: 1, onde: "fazenda", texto: "Lace mais um cavalo para a coleçêo",   moedas: 15, xp: 20 },
     { tipo: "andadura", n: 4, g: 3, onde: "campo", texto: "GALOPE por {n} segundos",          moedas: 15, xp: 25 },
     { tipo: "corrida",  n: 1, onde: "arena",   texto: "Dispute a Grande Corrida na Arena",    moedas: 25, xp: 35 },
     { tipo: "comprar",  n: 1, onde: "cidade",  texto: "Compre um item na Loja da Cidade",     moedas: 10, xp: 20 },
     { tipo: "prova",    n: 1, onde: "escola",  texto: "Faça uma prova com tempo na Escola",   moedas: 20, xp: 30 },
-    { tipo: "baile",    n: 1, onde: "baile",   texto: "Dance no Salão do Baile",              moedas: 20, xp: 30 },
+    { tipo: "baile",    n: 1, onde: "baile",   texto: "Dance no Salêo do Baile",              moedas: 20, xp: 30 },
     { tipo: "agua",     n: 1, onde: "fazenda", texto: "Dê água fresca ao {cavalo}",           moedas: 10, xp: 15 },
     { tipo: "carinho",  n: 2, onde: "fazenda", texto: "Faça {n} carinhos no {cavalo}",        moedas: 10, xp: 15 },
   ],
@@ -337,26 +337,26 @@ const CONFIG = {
     { xp: 40,  titulo: "Ajudante" },
     { xp: 100, titulo: "Cavaleiro aprendiz" },
     { xp: 175, titulo: "Cavaleiro" },
-    { xp: 270, titulo: "Peão de rodeio" },
-    { xp: 380, titulo: "Campeão regional" },
-    { xp: 510, titulo: "Campeão nacional" },
+    { xp: 270, titulo: "Peêo de rodeio" },
+    { xp: 380, titulo: "Campeêo regional" },
+    { xp: 510, titulo: "Campeêo nacional" },
     { xp: 660, titulo: "Lenda do rancho" },
   ],
   xpPorNivelExtra: 180,
 
-  // ---------- DEMONSTRAÇÃO (?demo=1) ----------
-  demo: { nomeCavalo: "Trovão", comprimentoPasseio: 1500, comprimentoCorrida: 2600 },
+  // ---------- DEMONSTRAÇêO (?demo=1) ----------
+  demo: { nomeCavalo: "Trovêo", comprimentoPasseio: 1500, comprimentoCorrida: 2600 },
 
   promptExemplo: "Neste jogo Rancho dos Cavalos, adicione uma raça nova no CONFIG.racas: " +
                  "o Cavalo Unicórnio, branco com crina arco-íris e um chifre dourado desenhado " +
                  "no canvas, que só aparece no curral a partir do nível 5. Crie também uma " +
                  "aventura nova no CONFIG.aventuras chamada \"Ponte da cachoeira\", com 3 troncos " +
-                 "e um susto de trovão. Explique o que você mudou.",
+                 "e um susto de trovêo. Explique o que você mudou.",
 };
 /* ===================== daqui para baixo é o motor ===================== */
 
 const VERSAO = "0.1.0";
-const FONTE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML; // cópia do jogo para o botão "Baixar"
+const FONTE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML; // cópia do jogo para o botêo "Baixar"
 const $ = id => document.getElementById(id);
 $("qr-painel").innerHTML = $("tpl-qr").innerHTML;
 // painel embaixo do jogo: o puxador amarelo sobe o painel; "Voltar ao jogo" desce
@@ -471,7 +471,7 @@ function evento(tipo, qtd = 1, info = {}) {
 function cumpreMissao() {
   const m = missaoAtual();
   E.missoesFeitas++; E.moedas += m.moedas;
-  festa("MISSÃO CUMPRIDA!", "+" + m.moedas + " 🪙 · +" + m.xp + " XP");
+  festa("MISSêO CUMPRIDA!", "+" + m.moedas + " 🪙 · +" + m.xp + " XP");
   $("missao").classList.remove("festa"); void $("missao").offsetWidth; $("missao").classList.add("festa");
   confete(W / 2, H * 0.4, 40);
   som("festa");
@@ -487,12 +487,12 @@ function proximaMissao() {
       if (k !== E.missaoIdx && lugarLiberado(L[k].onde) && !(pulaFeitas && E.feitasRodada.includes(k))) return k;
     return -1;
   };
-  let i = acha(inicio, true);                   // a próxima ainda não feita, num lugar liberado
+  let i = acha(inicio, true);                   // a próxima ainda nêo feita, num lugar liberado
   if (i < 0) {
     let todas = true;
     for (let k = inicio; k < L.length; k++) if (!E.feitasRodada.includes(k)) todas = false;
     if (todas) { E.rodada++; E.feitasRodada = []; i = acha(CONFIG.missoesRepetirDe, true); }  // nova rodada, números maiores
-    else i = acha(CONFIG.missoesRepetirDe, false);   // as que faltam estão trancadas: repete uma liberada
+    else i = acha(CONFIG.missoesRepetirDe, false);   // as que faltam estêo trancadas: repete uma liberada
   }
   E.missaoIdx = i < 0 ? 0 : i; E.mprog = 0; hudSujo = true;
 }
@@ -600,7 +600,7 @@ const item = id => CONFIG.itens.find(i => i.id === id);
 function corEquip(tipo) { const id = E && E.equip[tipo]; return id ? item(id).cor : (CONFIG.padrao[tipo] || null); }
 
 // ---------- O CAVALO ----------
-// Desenhado de lado, olhando para a direita, com a origem no chão embaixo da barriga.
+// Desenhado de lado, olhando para a direita, com a origem no chêo embaixo da barriga.
 // o = { cor, crina, manchas, pintas, fase (passo das pernas), and (0 parado, 1 passo, 2 trote, 3 galope),
 //       empina (0 a 1), comer (0 a 1, baixa a cabeça), dir (1 ou -1), montador (personagem), lama, brilho, itens }
 function desenhaCavalo(x, y, s, o) {
@@ -684,7 +684,7 @@ function desenhaCavalo(x, y, s, o) {
   // montador
   if (o.montador) {
     desenhaPessoa(o.montador, "montado", -3, -88, 1, o.fase);
-    if (o.itens && o.itens.redea) {                               // rédea: da boca até as mãos
+    if (o.itens && o.itens.redea) {                               // rédea: da boca até as mêos
       ctx.save(); cabeca();
       const ar = o.itens.redea === "arco";
       ctx.lineWidth = 2.5; ctx.strokeStyle = ar ? "#ef4444" : o.itens.redea;
@@ -740,7 +740,7 @@ function desenhaPessoa(p, pose, x, y, s, fase = 0) {
   if (chapeu) {                                                 // chapéu comprado na loja
     elip(0, cy - 9, 19, 4.5, 0, chapeu, TINTA, 2.5); caixa(-9, cy - 22, 18, 13, 5, chapeu, TINTA, 2.5);
     ctx.fillStyle = "#7c2d12"; ctx.fillRect(-9, cy - 13, 18, 3);
-  } else if (pose === "montado" || p.capacete) {                // capacete de equitação (segurança!)
+  } else if (pose === "montado" || p.capacete) {                // capacete de equitaçêo (segurança!)
     ctx.beginPath(); ctx.arc(0, cy - 2, 13, Math.PI, 0); ctx.closePath(); ctx.fillStyle = "#1f2937"; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = TINTA; ctx.stroke();
     membro([[2, cy - 3], [16, cy - 3]], 2, "#1f2937");
   } else {
@@ -763,7 +763,7 @@ let topo = 160, base = 700;
 function medeLayout() {
   const hud = $("hud");
   topo = hud.classList.contains("hidden") ? 12 : $("hud-esq").getBoundingClientRect().bottom + 8;
-  if (W >= 1200 && modo === "trilha") topo = Math.min(topo, 175);  // no PC largo o cartão da cavalgada cabe ao lado do HUD
+  if (W >= 1200 && modo === "trilha") topo = Math.min(topo, 175);  // no PC largo o cartêo da cavalgada cabe ao lado do HUD
   const ctr = $("controles"), hc = ctr.children.length ? ctr.offsetHeight : 0;
   base = H - 66 - hc - 8;
   document.documentElement.style.setProperty("--base", (H - base) + "px");
@@ -805,7 +805,7 @@ function montaControles() {
   if (modo === "trilha") {
     CONFIG.andaduras.forEach((a, i) => liga("g" + i, () => mudaAndadura(i)));
     liga("b-pular", pular);
-    const ba = $("b-acalmar");                                   // SEGURAR o botão acalma
+    const ba = $("b-acalmar");                                   // SEGURAR o botêo acalma
     ba.addEventListener("pointerdown", e => { e.preventDefault(); R.acalmando = true; });
     for (const ev of ["pointerup", "pointerleave", "pointercancel"]) ba.addEventListener(ev, () => R.acalmando = false);
   }
@@ -884,7 +884,7 @@ function icone(id, cx, cy, S) {
     caixa(-50, -6, 100, 38, 6, "#f87171"); for (let i = 0; i < 4; i++) caixa(-46 + i * 25, 2, 18, 30, 8, "#7f1d1d");
     ["#22c55e", "#3b82f6", "#FACC15"].forEach((c, i) => { caixa(-40 + i * 40, -40, 3, 34, 1, "#fff"); poli([[-37 + i * 40, -40], [-20 + i * 40, -34], [-37 + i * 40, -28]], c, TINTA, 2); });
     poli([[-10, -30], [10, -30], [6, -14], [-6, -14]], "#FACC15"); caixa(-6, -14, 12, 8, 2, "#ca8a04");
-  } else if (id === "baile") {                                  // salão com globo de luz e notas
+  } else if (id === "baile") {                                  // salêo com globo de luz e notas
     caixa(-44, -16, 88, 48, 4, "#c084fc"); poli([[-50, -14], [0, -44], [50, -14]], "#7e22ce");
     caixa(-12, 4, 24, 28, 3, "#4c1d95"); circ(0, -24, 9, "#e5e7eb"); texto("♪", -30, 4, 26, "#fef08a", "center", true); texto("♫", 30, 2, 26, "#fef08a", "center", true);
   }
@@ -981,7 +981,7 @@ function lacoSolta(auto) {
   const m = maoDoLaco(), voo = 0.45;
   let alvo = CU.mira || { x: W / 2, y: curralLayout().cy };
   const p = maisPerto(alvo.x, alvo.y, voo);
-  // mira automática: pelo botão/teclado ou, no nível 1, se soltou perto de um cavalo
+  // mira automática: pelo botêo/teclado ou, no nível 1, se soltou perto de um cavalo
   if (p.h && (auto || (E.nivel <= 2 && p.d < 90))) alvo = centroCavalo(p.h, voo);
   CU.laco = { x0: m.x, y0: m.y, x1: alvo.x, y1: alvo.y, t: 0, voo, raio: bom ? CONFIG.laco.raioBom : CONFIG.laco.raioRuim, bom };
   if (!bom) aviso(v < z[0] ? "Pouca força! Solte quando a barra estiver no VERDE 🟢" : "Força demais! Solte no VERDE 🟢");
@@ -1112,7 +1112,7 @@ function estabuloLayout() {
 }
 function posMonte(i, n) { const L = estabuloLayout(); return { x: W / 2 + (i - (n - 1) / 2) * 62, y: Math.min(base - 14, L.hy + 18) }; }
 function marcaFerramenta() { ["escova", "carinho"].forEach(f => { const b = $("f-" + f); if (b) b.classList.toggle("ativo", ES.ferramenta === f); }); }
-function trocaCavalo() { if (E.cavalos.length < 2) return aviso("Lace mais cavalos no curral para ter uma coleção! 🪢"); E.ativo = (E.ativo + 1) % E.cavalos.length; som("ok"); hudSujo = true; salvar(); }
+function trocaCavalo() { if (E.cavalos.length < 2) return aviso("Lace mais cavalos no curral para ter uma coleçêo! 🪢"); E.ativo = (E.ativo + 1) % E.cavalos.length; som("ok"); hudSujo = true; salvar(); }
 function dar(tipo) {
   const c = cavaloAtivo(); if (!c) return;
   const L = estabuloLayout();
@@ -1136,7 +1136,7 @@ CENAS.estabulo = {
   },
   draw() {
     const L = estabuloLayout(), c = cavaloAtivo(), s = L.s;
-    // parede de tábuas e chão de palha
+    // parede de tábuas e chêo de palha
     ctx.fillStyle = "#b07a45"; ctx.fillRect(0, 0, W, H);
     for (let x = 0; x < W; x += 46) { ctx.fillStyle = (x / 46) % 2 ? "#a06c3a" : "#b98350"; ctx.fillRect(x, 0, 44, H); ctx.fillStyle = "#7a4f28"; ctx.fillRect(x + 44, 0, 2, H); }
     caixa(-10, L.hy - 170 * s - 30, W + 20, 16, 0, "#7a4f28", TINTA, 3);
@@ -1150,7 +1150,7 @@ CENAS.estabulo = {
     // balde de água
     const b = L.balde; poli([[b.x, b.y], [b.x + b.w, b.y], [b.x + b.w - 6, b.y + b.h], [b.x + 6, b.y + b.h]], "#94a3b8");
     caixa(b.x + 3, b.y + 3, b.w - 6, 8, 3, ES.bebendo ? "#38bdf8" : "#7dd3fc", TINTA, 2);
-    // carrinho de mão (para a sujeira)
+    // carrinho de mêo (para a sujeira)
     const r = L.carrinho; poli([[r.x, r.y], [r.x + r.w, r.y], [r.x + r.w - 12, r.y + r.h - 14], [r.x + 10, r.y + r.h - 14]], "#16a34a");
     circ(r.x + r.w / 2, r.y + r.h - 8, 9, "#374151"); texto("🧹 aqui", r.x + r.w / 2, r.y + 18, 13, "#fff");
     // o cavalo
@@ -1165,7 +1165,7 @@ CENAS.estabulo = {
       if (!ES.arrasto) texto("↖", p.x + 18, p.y - 18, 14, "#fff");
     }
     if (ES.arrasto && ES.arrasto.tipo !== "monte") texto(ES.arrasto.tipo === "escova" ? "🪮" : "🤚", ES.arrasto.x, ES.arrasto.y, 34, "#fff", "center", false);
-    // cartão com nome, raça e as 4 barras
+    // cartêo com nome, raça e as 4 barras
     const cw = Math.min(W - 20, 520), cx = (W - cw) / 2, cy = topo;
     caixa(cx, cy, cw, 82, 14, "#fffbeb", TINTA, 3);
     texto(c.nome + " · " + CONFIG.racas[c.raca].nome + (E.cavalos.length > 1 ? "  (" + (E.ativo + 1) + "/" + E.cavalos.length + ")" : ""), cx + 12, cy + 16, 15, "#1a1206", "left", false);
@@ -1386,7 +1386,7 @@ CENAS.trilha = {
       camada(1, 160, x => { caixa(x, gy - 34, 7, 34, 2, "#a16207", TINTA, 2); });
       caixa(-10, gy - 28, W + 20, 5, 2, "#ca8a04", TINTA, 2);
     }
-    // chão
+    // chêo
     ctx.fillStyle = cen === "campo" ? "#5cb85c" : "#e2c290"; ctx.fillRect(0, gy - 10, W, H);
     ctx.fillStyle = cen === "campo" ? "#c9a26b" : "#d6b07a"; ctx.fillRect(0, gy - 4, W, 24);
     ctx.fillStyle = TINTA; ctx.fillRect(0, gy - 11, W, 2);
@@ -1426,7 +1426,7 @@ CENAS.trilha = {
     elip(hx, gy + 2, 50 * s * (1 - R.alt / 300), 8 * s, 0, "#00000033", null);
     desenhaCavalo(hx, gy - R.alt, s, { ...corDaRaca(c ? c.raca : 0), fase: R.fase, and: R.noAr ? 3 : and, empina: R.empina,
       montador: R.caindo > 0 ? null : eu(), itens: itensDoCavalo(), lama: c ? Math.ceil((100 - c.limpeza) / 30) : 0 });
-    if (R.caindo > 0) {                                          // caiu sentado no chão (e já levanta)
+    if (R.caindo > 0) {                                          // caiu sentado no chêo (e já levanta)
       ctx.save(); ctx.translate(hx - 70 * s, gy); ctx.rotate(-1.3 * Math.min(1, R.caindo)); desenhaPessoa(eu(), "pe", 0, 0, s); ctx.restore();
       texto("Ops! 😵", hx - 70 * s, gy - 120 * s, 20, "#fff");
     }
@@ -1439,7 +1439,7 @@ CENAS.trilha = {
       barraCanvas(bx + 70, by - 19, 70, 14, R.susto.medo / 100, "#ef4444");
       texto(R.acalmando ? "Acalmando... 🤲" : "Segure ACALMAR!", bx + 70, by + 12, 13, R.acalmando ? "#a7f3d0" : "#FACC15");
     }
-    // cartão de cima: andadura, energia e progresso
+    // cartêo de cima: andadura, energia e progresso
     const cw = Math.min(W - 20, 540), cx = (W - cw) / 2; let cy = topo;
     caixa(cx, cy, cw, 60, 14, "#fffbeb", TINTA, 3);
     texto(CONFIG.andaduras[R.g].nome.toUpperCase(), cx + 12, cy + 18, 18, ["#6b7280", "#15803d", "#1d4ed8", "#b91c1c"][R.g], "left", false);
@@ -1508,7 +1508,7 @@ function fimAventura(a, i) {
   E.aventuras++; let extra = "";
   if (a.id === "potro") {
     if (E.cavalos.length < CONFIG.maxEstabulo) { E.cavalos.push(novoCavalo(7, "Potrinho " + (E.aventuras))); extra = "<p>🐴 O potro agora mora no seu estábulo!</p>"; }
-    else extra = "<p>🐴 O potro voltou para a mãe. Que alegria!</p>";
+    else extra = "<p>🐴 O potro voltou para a mêe. Que alegria!</p>";
   }
   if (a.id === "carta" && !E.medalhas.some(m => m.nome === "Carteiro do Rancho")) { E.medalhas.push({ nome: "Carteiro do Rancho", emoji: "✉️" }); extra = "<p>🏅 Nova medalha: <b>Carteiro do Rancho</b></p>"; }
   ganhaMoedas(a.moedas); ganhaXP(a.xp); evento("aventura"); salvar();
@@ -1517,10 +1517,10 @@ function fimAventura(a, i) {
     rodapeTela(`<button class="btn" onclick="iniciaAventura(${i})">🔁 De novo</button><button class="btn sec" onclick="menuCampo()">🌳 Outras</button>`), 2.5, () => irPara("mapa"));
 }
 
-// ----- ESCOLA DE EQUITAÇÃO: aulas (com professor ou professora) e provas -----
+// ----- ESCOLA DE EQUITAÇêO: aulas (com professor ou professora) e provas -----
 function menuEscola() {
   const p = CONFIG.professores;
-  tela(`<h2>🏫 Escola de Equitação</h2>
+  tela(`<h2>🏫 Escola de Equitaçêo</h2>
     <p>Escolha quem vai dar a aula:</p>
     <div class="escolha">${p.map((x, i) => `<button class="pers ${E.professor === i ? "sel" : ""}" onclick="E.professor=${i};salvar();menuEscola()"><span style="font-size:40px">${x.tipo === "menino" ? "👨‍🏫" : "👩‍🏫"}</span><br>${x.nome}</button>`).join("")}</div>
     <div class="opcoes">` +
@@ -1541,7 +1541,7 @@ function fimAula(k) {
   E.aulasFeitas++; ganhaMoedas(20); ganhaXP(novo ? 30 : 12); evento("aula"); salvar();
   tela(`<h2>📜 Certificado</h2>
     <div style="border:4px double #FACC15;border-radius:12px;padding:14px;background:#fffbeb;color:#1a1206">
-      <p style="color:#1a1206;margin:0">A Escola de Equitação certifica que</p>
+      <p style="color:#1a1206;margin:0">A Escola de Equitaçêo certifica que</p>
       <p style="font-size:22px;font-weight:900;color:#1a1206;margin:6px 0">${E.personagem.tipo === "menino" ? "o cavaleiro" : "a amazona"} e ${nomeAtivo()}</p>
       <p style="color:#1a1206;margin:0">concluíram a <b>${a.titulo}</b></p>
       <p style="font-size:20px;font-weight:900;color:#b45309;margin:8px 0">🎖️ ${a.certificado}</p>
@@ -1582,7 +1582,7 @@ function iniciaCampeonato(id) {
     objs: objsProva(c.saltos, c.comprimento, "cerca"), dica: "Pule todos os obstáculos no menor tempo!", aoTerminar: () => fimCampeonato(c) });
 }
 function fimCampeonato(c) {
-  // tempos de todo mundo → classificação
+  // tempos de todo mundo → classificaçêo
   const lista = [{ nome: "Você", cavalo: nomeAtivo(), t: R.tFinal, voce: true, roupa: E.personagem.roupa }];
   CONFIG.rivais.forEach((r, k) => {
     let t;
@@ -1593,10 +1593,10 @@ function fimCampeonato(c) {
   lista.sort((a, b) => a.t - b.t);
   const pos = lista.findIndex(x => x.voce) + 1, moedas = CONFIG.premiosCampeonato[pos - 1];
   const emoji = ["🏆", "🥈", "🥉", "🎗️"][pos - 1];
-  if (pos <= 3) E.trofeus.push({ nome: c.nome, lugar: pos, emoji }); else E.medalhas.push({ nome: c.nome + " (participação)", emoji });
+  if (pos <= 3) E.trofeus.push({ nome: c.nome, lugar: pos, emoji }); else E.medalhas.push({ nome: c.nome + " (participaçêo)", emoji });
   E.corridas++; ganhaMoedas(moedas); ganhaXP(pos === 1 ? 40 : 25); if (c.id === "corrida") evento("corrida"); salvar();
   const bloco = (x, h, cor, p) => x ? `<div style="height:${h}px;background:${cor}" class="${x.voce ? "voce" : ""}"><span>${["🏆", "🥈", "🥉"][p]}</span>${x.nome}<br><small>${x.t.toFixed(1)} s</small></div>` : "";
-  tela(`<h2>${pos === 1 ? (E.personagem.tipo === "menino" ? "🏆 CAMPEÃO!" : "🏆 CAMPEÃ!") : pos + "º lugar!"}</h2><p><b>${c.nome}</b></p>
+  tela(`<h2>${pos === 1 ? (E.personagem.tipo === "menino" ? "🏆 CAMPEêO!" : "🏆 CAMPEê!") : pos + "º lugar!"}</h2><p><b>${c.nome}</b></p>
     <div class="podio">${bloco(lista[1], 90, "#e5e7eb", 1)}${bloco(lista[0], 130, "#FACC15", 0)}${bloco(lista[2], 70, "#d97706", 2)}</div>
     <p>4º: ${lista[3].nome} (${lista[3].t.toFixed(1)} s)</p>
     <p style="font-size:22px">${emoji} +${moedas} 🪙 · +${pos === 1 ? 40 : 25} XP</p>${pos > 1 ? "<p><small>Dica: cavalo bem cuidado corre até 15% mais!</small></p>" : ""}` +
@@ -1667,8 +1667,8 @@ function telaEstante() {
   const racas = new Set(E.cavalos.map(c => c.raca));
   tela(`<h2>🏠 Minha casa · Estante</h2>` +
     sec("🏆 Troféus", E.trofeus.map(t => `<div><span>${t.emoji}</span>${t.lugar}º · ${t.nome}</div>`), "Vença um campeonato na Arena!") +
-    sec("🏅 Medalhas", E.medalhas.map(m => `<div><span>${m.emoji}</span>${m.nome}</div>`), "Faça provas na Escola de Equitação.") +
-    sec("📜 Certificados", E.certificados.map(c => `<div><span>📜</span>${c}</div>`), "Faça aulas na Escola de Equitação.") +
+    sec("🏅 Medalhas", E.medalhas.map(m => `<div><span>${m.emoji}</span>${m.nome}</div>`), "Faça provas na Escola de Equitaçêo.") +
+    sec("📜 Certificados", E.certificados.map(c => `<div><span>📜</span>${c}</div>`), "Faça aulas na Escola de Equitaçêo.") +
     sec(`🐴 Cavalos (${racas.size}/${CONFIG.racas.length} raças)`, E.cavalos.map(c => `<div><span>🐴</span><b>${c.nome}</b><br>${CONFIG.racas[c.raca].nome}</div>`), "Lace cavalos no curral.") +
     sec("🎒 Itens", E.itens.map(i => `<div><span>${item(i).emoji}</span>${item(i).nome}</div>`), "Compre na Loja de prêmios.") +
     rodapeTela(`<button class="btn" onclick="irPara('cidade')">🏘️ Cidade</button>`), 2);
@@ -1715,7 +1715,7 @@ CENAS.baile = {
     const gx = W / 2, gy = topo + 60; caixa(gx - 1, topo, 2, 40, 1, "#ddd", null);
     circ(gx, gy, 24, "#e5e7eb", TINTA, 3);
     for (let i = 0; i < 6; i++) { const a = relogio * 1.5 + i; ctx.fillStyle = "#ffffff33"; ctx.beginPath(); ctx.arc(gx + Math.cos(a) * W * .4, base - 100 + Math.sin(a * 1.3) * 60, 26, 0, 7); ctx.fill(); }
-    // chão de madeira
+    // chêo de madeira
     const fy = base - 70; ctx.fillStyle = "#a16207"; ctx.fillRect(0, fy, W, H);
     for (let x = -40; x < W + 40; x += 40) { ctx.strokeStyle = "#78350f"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, fy); ctx.lineTo(x + (x - W / 2) * .4, H); ctx.stroke(); }
     // o casal dançando (gira no "perfeito")
@@ -1786,7 +1786,7 @@ function telaInicio() {
     <div class="cores">${CONFIG.coresRoupa.map(c => `<button class="cor ${escolha.roupa === c ? "sel" : ""}" data-cor="${c}" style="background:${c}" aria-label="cor da roupa"></button>`).join("")}</div>
     <p style="margin:8px 0 4px">Nome do seu cavalo:</p>
     <input id="nome-cavalo" maxlength="12" value="${s ? (s.cavalos[0] ? s.cavalos[0].nome : s.nomeCavalo) : CONFIG.nomeCavaloPadrao}">
-    <div class="linha"><button class="btn" id="b-jogar">▶ Jogar</button><button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versão</button></div>
+    <div class="linha"><button class="btn" id="b-jogar">▶ Jogar</button><button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versêo</button></div>
     ${s ? `<p style="font-size:13px">Seu rancho está salvo: nível ${s.nivel}, ${s.cavalos.length} cavalo(s). <a href="#" id="b-zera" style="color:#a8a8b3">Recomeçar do zero</a></p>` : ""}`);
   const redesenha = () => document.querySelectorAll(".pers").forEach(b => { b.classList.toggle("sel", b.dataset.tipo === escolha.tipo); previa(b.querySelector("canvas"), b.dataset.tipo); });
   document.querySelectorAll(".pers").forEach(b => b.onclick = () => { escolha.tipo = b.dataset.tipo; som("ok"); redesenha(); });
@@ -1803,12 +1803,12 @@ function comecar() {
   salvar(); fechaTela();
   $("hud").classList.remove("hidden"); atualizaHUD();
   setModo("mapa");
-  aviso("Toque no lugar que está brilhando: é onde está a sua missão! ✨", 3.5);
+  aviso("Toque no lugar que está brilhando: é onde está a sua missêo! ✨", 3.5);
 }
 
-// ---------- criar a minha versão ----------
+// ---------- criar a minha versêo ----------
 function telaCriar() {
-  tela(`<h1>🛠️ Crie a sua versão</h1>
+  tela(`<h1>🛠️ Crie a sua versêo</h1>
     <p><b>1.</b> Baixe este jogo (é um arquivo só).<br>
     <b>2.</b> Abra o arquivo num editor de texto e mude o <b>CONFIG</b> no topo: raças, cores, velocidades das andaduras, aventuras, aulas, itens da loja, missões.<br>
     <b>3.</b> Quer mais? Cole o arquivo numa IA (ChatGPT, Gemini, Claude) e peça, por exemplo:</p>
@@ -1823,7 +1823,7 @@ function baixar() {
 }
 
 // =====================================================================
-// DEMONSTRAÇÃO (?demo=1): o jogo joga sozinho no telão do estande
+// DEMONSTRAÇêO (?demo=1): o jogo joga sozinho no telêo do estande
 // =====================================================================
 const DM = { etapa: -1, t: 0, f: {}, mao: null };
 function estadoDemo() {
@@ -1845,7 +1845,7 @@ function pilotoDemo() {
   if (g === 3 && R.energia < 10) g = 2;
   if (g !== R.g) mudaAndadura(g);
 }
-// arrasta a "mão" da demo entre dois pontos (escovar, limpar, carinho)
+// arrasta a "mêo" da demo entre dois pontos (escovar, limpar, carinho)
 function arrastoDemo(nome, t0, t1, ponto) {
   if (DM.t < t0) return;
   const f = DM.f;

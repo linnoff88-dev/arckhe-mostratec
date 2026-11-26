@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Assistente de voz · INEMA</title>
-<meta name="description" content="Monte um robô assistente da casa, tipo Alexa, ligado a um modelo de IA (ChatGPT, Claude, Gemini ou modelo local). Versão ESP32-S3 e versão Raspberry Pi, com circuito, código, privacidade e custo.">
+<meta name="description" content="Monte um robô assistente da casa, tipo Alexa, ligado a um modelo de IA (ChatGPT, Claude, Gemini ou modelo local). Versêo ESP32-S3 e versêo Raspberry Pi, com circuito, código, privacidade e custo.">
 <link rel="stylesheet" href="../../assets/pagina.css">
 <style>
 .dg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
@@ -23,7 +23,7 @@
 <body>
 <header class="topo"><div class="wrap">
   <a class="marca" href="https://inema.club/?src=mostratec">INEMA<b>.</b>CLUB</a>
-  <nav class="nav" aria-label="Seção Robôs para montar">
+  <nav class="nav" aria-label="Seçêo Robôs para montar">
     <a class="capa-link" href="../../">← Mostratec</a>
     <a href="../">Robôs para montar</a>
     <a href="../robo-de-papel/">Robô de papel</a>
@@ -38,26 +38,26 @@
   <h1>Um assistente de voz <em>feito por você</em></h1>
   <p class="lead">Você fala, ele entende, pergunta a um modelo de IA e responde em voz alta, como a Alexa. Funciona com o ChatGPT, o Claude, o Gemini ou um modelo que roda de graça no seu computador. E você decide <b>quando ele ouve</b> e o que fica guardado.</p>
   <div class="acoes">
-    <a class="btn pri" href="#esp32">Versão ESP32-S3</a>
-    <a class="btn" href="#pi">Versão Raspberry Pi</a>
+    <a class="btn pri" href="#esp32">Versêo ESP32-S3</a>
+    <a class="btn" href="#pi">Versêo Raspberry Pi</a>
   </div>
 </section>
 
 <section id="como">
   <p class="sec">Como funciona</p>
   <h2>Do microfone à resposta em 5 etapas</h2>
-  <p class="ler">O assistente fica quieto até ouvir a <b>palavra de ativação</b> (ou até você apertar o botão). Só então ele grava alguns segundos, transforma a voz em texto, manda o texto para a IA e transforma a resposta em voz. Se o pedido for um comando da casa ("liga a luz"), ele vai direto para o controle da casa, sem gastar IA.</p>
+  <p class="ler">O assistente fica quieto até ouvir a <b>palavra de ativaçêo</b> (ou até você apertar o botêo). Só entêo ele grava alguns segundos, transforma a voz em texto, manda o texto para a IA e transforma a resposta em voz. Se o pedido for um comando da casa ("liga a luz"), ele vai direto para o controle da casa, sem gastar IA.</p>
   <figure class="fig">
     <svg class="dg" viewBox="0 0 360 500" role="img" aria-labelledby="fl-t">
-      <title id="fl-t">Fluxo: microfone, palavra de ativação, transcrição, modelo de IA ou comando da casa, voz sintetizada e alto-falante</title>
+      <title id="fl-t">Fluxo: microfone, palavra de ativaçêo, transcriçêo, modelo de IA ou comando da casa, voz sintetizada e alto-falante</title>
       <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ac" d="M0 0L10 5L0 10z"/></marker></defs>
       <rect x="60" y="10" width="240" height="54" rx="12" class="bx"/>
       <text x="180" y="34" text-anchor="middle" class="t">1. Microfone</text>
       <text x="180" y="54" text-anchor="middle" class="m">ouve o ambiente, sem gravar</text>
       <path d="M180 64V86" class="s" marker-end="url(#ar)"/>
       <rect x="60" y="90" width="240" height="54" rx="12" class="bx"/>
-      <text x="180" y="114" text-anchor="middle" class="t">2. Palavra de ativação</text>
-      <text x="180" y="134" text-anchor="middle" class="m">ou botão · LED acende</text>
+      <text x="180" y="114" text-anchor="middle" class="t">2. Palavra de ativaçêo</text>
+      <text x="180" y="134" text-anchor="middle" class="m">ou botêo · LED acende</text>
       <path d="M180 144V166" class="s" marker-end="url(#ar)"/>
       <rect x="60" y="170" width="240" height="54" rx="12" class="bx"/>
       <text x="180" y="194" text-anchor="middle" class="t">3. Voz vira texto</text>
@@ -82,13 +82,13 @@
       <text x="180" y="462" text-anchor="middle" class="t">Alto-falante</text>
       <text x="180" y="482" text-anchor="middle" class="m">áudio apagado em seguida</text>
     </svg>
-    <figcaption>Transcrição e voz rodam no seu computador. Só o texto da pergunta vai para a IA, e só se você usar um serviço on-line.</figcaption>
+    <figcaption>Transcriçêo e voz rodam no seu computador. Só o texto da pergunta vai para a IA, e só se você usar um serviço on-line.</figcaption>
   </figure>
   <div class="tabela"><table>
-    <thead><tr><th></th><th>Versão 1 · ESP32-S3 + servidor</th><th>Versão 2 · Raspberry Pi tudo em um</th></tr></thead>
+    <thead><tr><th></th><th>Versêo 1 · ESP32-S3 + servidor</th><th>Versêo 2 · Raspberry Pi tudo em um</th></tr></thead>
     <tbody>
       <tr><td><b>Onde fica o "cérebro"</b></td><td>No seu PC ou num Raspberry Pi da casa. O ESP32 só ouve e fala.</td><td>Tudo no Raspberry Pi</td></tr>
-      <tr><td><b>Ativação</b></td><td>Botão (aperte para falar). Palavra de ativação é desafio avançado.</td><td>Palavra de ativação local (openWakeWord)</td></tr>
+      <tr><td><b>Ativaçêo</b></td><td>Botêo (aperte para falar). Palavra de ativaçêo é desafio avançado.</td><td>Palavra de ativaçêo local (openWakeWord)</td></tr>
       <tr><td><b>Custo das peças</b></td><td>R$ 120–180 (usa um PC que você já tem)</td><td>R$ 500–900 (Raspberry Pi 4 ou 5)</td></tr>
       <tr><td><b>Bom para</b></td><td>Aprender eletrônica, áudio I2S e rede</td><td>Robô independente para levar à feira</td></tr>
     </tbody>
@@ -96,7 +96,7 @@
 </section>
 
 <section id="esp32" class="robo">
-  <p class="sec">Versão 1</p>
+  <p class="sec">Versêo 1</p>
   <h2>ESP32-S3 + servidor no PC</h2>
   <h3>Peças</h3>
   <div class="tabela"><table>
@@ -113,7 +113,7 @@
     </tbody>
   </table></div>
 
-  <h3>Ligação</h3>
+  <h3>Ligaçêo</h3>
   <figure class="fig">
     <svg class="dg" viewBox="0 0 360 450" role="img" aria-labelledby="ci-t">
       <title id="ci-t">Circuito: INMP441 nos pinos 4, 5 e 6, MAX98357A nos pinos 16, 17 e 18, LED no 2 e servo no 9 do ESP32-S3</title>
@@ -137,7 +137,7 @@
       <path d="M340 145V300" class="w"/>
       <rect x="40" y="190" width="240" height="70" rx="10" class="b"/>
       <text x="160" y="218" text-anchor="middle" class="t">ESP32-S3 (PSRAM)</text>
-      <text x="160" y="240" text-anchor="middle" class="m">USB 5V · botão BOOT = falar</text>
+      <text x="160" y="240" text-anchor="middle" class="m">USB 5V · botêo BOOT = falar</text>
       <path d="M87 260V300" class="w"/><path d="M220 260V385" class="w"/>
       <rect x="10" y="300" width="160" height="70" rx="10" class="b"/>
       <text x="22" y="324" class="t">LED</text>
@@ -149,7 +149,7 @@
       <text x="22" y="408" class="t">Servo SG90 (opcional)</text>
       <text x="22" y="430" class="m">sinal → 9 · + → 5V · − → GND</text>
     </svg>
-    <figcaption>Os números são os GPIO do ESP32-S3. GND de todas as peças ligados juntos. O INMP441 só aceita 3,3 V: nunca ligue no 5V.</figcaption>
+    <figcaption>Os números sêo os GPIO do ESP32-S3. GND de todas as peças ligados juntos. O INMP441 só aceita 3,3 V: nunca ligue no 5V.</figcaption>
   </figure>
 
   <h3>Passo a passo</h3>
@@ -157,20 +157,20 @@
     <li><b>Instale o servidor no PC</b>: Python 3.10+, depois <code>pip install flask faster-whisper openai python-dotenv requests</code>, o <a href="https://github.com/rhasspy/piper">Piper</a> com a voz <code>pt_BR-faber-medium</code> e o ffmpeg.</li>
     <li><b>Escolha a IA</b> no arquivo <code>.env</code> (veja abaixo). Para começar sem custo, use o Ollama no próprio PC.</li>
     <li><b>Monte o circuito</b> na protoboard, conferindo pino por pino com a figura.</li>
-    <li><b>No Arduino IDE</b>, instale o núcleo ESP32 versão 3 ou mais nova, escolha "ESP32S3 Dev Module" e ative <b>PSRAM: OPI PSRAM</b>.</li>
+    <li><b>No Arduino IDE</b>, instale o núcleo ESP32 versêo 3 ou mais nova, escolha "ESP32S3 Dev Module" e ative <b>PSRAM: OPI PSRAM</b>.</li>
     <li><b>Crie o <code>segredos.h</code></b> com o nome e a senha do Wi-Fi e o endereço do servidor. Envie o código para a placa.</li>
-    <li><b>Teste:</b> segure o botão BOOT, fale "que horas são no Japão?" e solte. O LED acende enquanto grava.</li>
+    <li><b>Teste:</b> segure o botêo BOOT, fale "que horas sêo no Japêo?" e solte. O LED acende enquanto grava.</li>
   </ol>
 
   <h3>Código do ESP32-S3 (Arduino)</h3>
 <pre><code>// Assistente de voz - ESP32-S3 (núcleo ESP32 3.x no Arduino IDE)
-// Segure o botão BOOT e fale (até 4 s). A resposta sai no alto-falante.
+// Segure o botêo BOOT e fale (até 4 s). A resposta sai no alto-falante.
 #include &lt;WiFi.h&gt;
 #include &lt;HTTPClient.h&gt;
 #include &lt;ESP_I2S.h&gt;
 #include "segredos.h"  // WIFI_NOME, WIFI_SENHA, SERVIDOR
                        // Só dados da rede. Chave de IA NUNCA entra aqui.
-const int BOTAO = 0;   // botão BOOT da própria placa
+const int BOTAO = 0;   // botêo BOOT da própria placa
 const int LED = 2;     // aceso = gravando
 I2SClass mic, falante;
 
@@ -188,7 +188,7 @@ void setup() {
 }
 
 void loop() {
-  if (digitalRead(BOTAO) == HIGH) return;  // só grava com o botão
+  if (digitalRead(BOTAO) == HIGH) return;  // só grava com o botêo
   digitalWrite(LED, HIGH);
   size_t tam = 0;
   uint8_t *wav = mic.recordWAV(4, &amp;tam);    // 4 s de áudio
@@ -221,7 +221,7 @@ from faster_whisper import WhisperModel
 from openai import OpenAI          # serve para qualquer IA "compatível com OpenAI"
 from dotenv import load_dotenv
 
-load_dotenv()                      # lê o .env, que NÃO vai para o GitHub
+load_dotenv()                      # lê o .env, que NêO vai para o GitHub
 ia = OpenAI(base_url=os.environ["IA_URL"],
             api_key=os.environ.get("CHAVE_IA", "local"))
 MODELO = os.environ["IA_MODELO"]
@@ -264,7 +264,7 @@ def receber():
         if texto:
             resposta = comando_da_casa(texto) or perguntar_ia(texto)
         else:
-            resposta = "Não entendi. Pode repetir?"
+            resposta = "Nêo entendi. Pode repetir?"
         saida = os.path.join(pasta, "resposta.wav")
         falar(resposta, saida)
         with open(saida, "rb") as f:
@@ -279,14 +279,14 @@ if __name__ == "__main__":
 <section id="ia">
   <p class="sec">Qual IA usar</p>
   <h2>Troque de IA mudando duas linhas</h2>
-  <p class="ler">O servidor fala com qualquer IA que aceite o formato da OpenAI. Basta mudar o endereço (<code>IA_URL</code>) e o nome do modelo (<code>IA_MODELO</code>) no arquivo <code>.env</code>. Nomes de modelo mudam com frequência: confira na documentação do provedor.</p>
+  <p class="ler">O servidor fala com qualquer IA que aceite o formato da OpenAI. Basta mudar o endereço (<code>IA_URL</code>) e o nome do modelo (<code>IA_MODELO</code>) no arquivo <code>.env</code>. Nomes de modelo mudam com frequência: confira na documentaçêo do provedor.</p>
   <div class="tabela"><table>
     <thead><tr><th>IA</th><th>IA_URL</th><th>Custo</th></tr></thead>
     <tbody>
       <tr><td><b>Ollama (modelo local)</b></td><td><code>http://localhost:11434/v1</code></td><td>Grátis. Roda no seu PC, nada sai da casa.</td></tr>
       <tr><td><b>ChatGPT (OpenAI)</b></td><td><code>https://api.openai.com/v1</code></td><td>Pago por uso</td></tr>
       <tr><td><b>Claude (Anthropic)</b></td><td><code>https://api.anthropic.com/v1/</code></td><td>Pago por uso</td></tr>
-      <tr><td><b>Gemini (Google)</b></td><td>endereço "compatível com OpenAI" da documentação do Gemini</td><td>Tem faixa gratuita com limite</td></tr>
+      <tr><td><b>Gemini (Google)</b></td><td>endereço "compatível com OpenAI" da documentaçêo do Gemini</td><td>Tem faixa gratuita com limite</td></tr>
     </tbody>
   </table></div>
 <pre><code># .env - fica SÓ no computador do servidor. Coloque ".env" no .gitignore.
@@ -295,19 +295,19 @@ IA_MODELO=qwen2.5:3b
 # Para usar um serviço pago, troque as duas linhas acima e preencha:
 # CHAVE_IA=cole-aqui-a-sua-chave
 CASA_URL=http://192.168.0.30</code></pre>
-  <div class="alerta"><b>A chave da IA é como a senha do cartão.</b> Ela fica só no <code>.env</code> do servidor. <b>Nunca</b> no código do ESP32 (dá para ler a memória da placa) e <b>nunca</b> no GitHub: robôs varrem os repositórios e usam chaves vazadas em minutos, e a conta vem para quem é dono da chave. Serviços pagos exigem conta de maior de idade: peça a um responsável, defina um <b>limite de gasto</b> no painel do provedor ou fique no Ollama, que é grátis.</div>
-  <p class="dica"><b>Quanto custa?</b> Serviços on-line cobram por tamanho de texto (tokens). Uma pergunta curta com resposta de duas frases custa uma fração de centavo, mas mil perguntas por dia num estande somam. Respostas curtas (<code>max_tokens=120</code>) e comandos da casa resolvidos sem IA economizam.</p>
+  <div class="alerta"><b>A chave da IA é como a senha do cartêo.</b> Ela fica só no <code>.env</code> do servidor. <b>Nunca</b> no código do ESP32 (dá para ler a memória da placa) e <b>nunca</b> no GitHub: robôs varrem os repositórios e usam chaves vazadas em minutos, e a conta vem para quem é dono da chave. Serviços pagos exigem conta de maior de idade: peça a um responsável, defina um <b>limite de gasto</b> no painel do provedor ou fique no Ollama, que é grátis.</div>
+  <p class="dica"><b>Quanto custa?</b> Serviços on-line cobram por tamanho de texto (tokens). Uma pergunta curta com resposta de duas frases custa uma fraçêo de centavo, mas mil perguntas por dia num estande somam. Respostas curtas (<code>max_tokens=120</code>) e comandos da casa resolvidos sem IA economizam.</p>
 </section>
 
 <section id="pi" class="robo">
-  <p class="sec">Versão 2</p>
+  <p class="sec">Versêo 2</p>
   <h2>Raspberry Pi tudo em um</h2>
-  <p class="ler">Aqui não há ESP32: o Raspberry Pi ouve, detecta a palavra de ativação, transcreve, pergunta à IA e fala. Use um Raspberry Pi 4 ou 5 com 4 GB ou mais, um microfone USB e uma caixinha de som USB ou P2. No Pi, prefira o Whisper <code>"base"</code> (mais rápido que o <code>"small"</code>) e uma IA on-line ou o Ollama rodando num PC da casa.</p>
+  <p class="ler">Aqui nêo há ESP32: o Raspberry Pi ouve, detecta a palavra de ativaçêo, transcreve, pergunta à IA e fala. Use um Raspberry Pi 4 ou 5 com 4 GB ou mais, um microfone USB e uma caixinha de som USB ou P2. No Pi, prefira o Whisper <code>"base"</code> (mais rápido que o <code>"small"</code>) e uma IA on-line ou o Ollama rodando num PC da casa.</p>
   <div class="tabela"><table>
     <thead><tr><th>Peça</th><th>Para que serve</th><th>Preço aprox. (out/2026, a conferir)</th></tr></thead>
     <tbody>
       <tr><td><b>Raspberry Pi 4 ou 5 (4 GB+)</b></td><td>O cérebro inteiro</td><td>R$ 450–800</td></tr>
-      <tr><td><b>Fonte oficial USB-C e cartão microSD 32 GB</b></td><td>Energia estável e sistema</td><td>R$ 60–100</td></tr>
+      <tr><td><b>Fonte oficial USB-C e cartêo microSD 32 GB</b></td><td>Energia estável e sistema</td><td>R$ 60–100</td></tr>
       <tr><td><b>Microfone USB</b></td><td>Ouvir</td><td>R$ 25–60</td></tr>
       <tr><td><b>Caixinha de som USB ou P2</b></td><td>Falar</td><td>R$ 30–60</td></tr>
     </tbody>
@@ -340,17 +340,17 @@ with sd.InputStream(samplerate=TAXA, channels=1, dtype="int16",
                 falar(comando_da_casa(texto) or perguntar_ia(texto), saida)
                 subprocess.run(["aplay", "-q", saida])
         ativa.reset()</code></pre>
-  <p class="dica">As palavras de ativação prontas do openWakeWord são em inglês ("hey jarvis", "alexa"). Treinar uma palavra própria em português, como o nome do seu robô, é um ótimo desafio de versão 3.</p>
+  <p class="dica">As palavras de ativaçêo prontas do openWakeWord sêo em inglês ("hey jarvis", "alexa"). Treinar uma palavra própria em português, como o nome do seu robô, é um ótimo desafio de versêo 3.</p>
 </section>
 
 <section id="corpo">
   <p class="sec">O corpo do robô</p>
   <h2>Caixa, luz e uma cabeça que gira</h2>
   <ul class="ler">
-    <li><b>Caixa:</b> papelão grosso ou impressão 3D, cerca de 10 × 10 × 14 cm. Furo de 5 mm na frente para o microfone e furos pequenos embaixo ou atrás para o alto-falante.</li>
+    <li><b>Caixa:</b> papelêo grosso ou impressêo 3D, cerca de 10 × 10 × 14 cm. Furo de 5 mm na frente para o microfone e furos pequenos embaixo ou atrás para o alto-falante.</li>
     <li><b>Microfone longe do alto-falante</b>, de preferência em lados opostos. Se ficarem colados, o robô ouve a própria voz.</li>
     <li><b>Luz:</b> o LED (ou um anel de LEDs) fica bem à vista. Aceso = ouvindo. É um aviso honesto para quem está por perto.</li>
-    <li><b>Cabeça que "olha":</b> na versão 1, o servo gira a parte de cima para a frente quando você aperta o botão. Para virar de verdade na direção de quem fala, a versão 3 usa <b>dois microfones</b> (esquerda e direita) e gira para o lado com som mais forte.</li>
+    <li><b>Cabeça que "olha":</b> na versêo 1, o servo gira a parte de cima para a frente quando você aperta o botêo. Para virar de verdade na direçêo de quem fala, a versêo 3 usa <b>dois microfones</b> (esquerda e direita) e gira para o lado com som mais forte.</li>
   </ul>
 </section>
 
@@ -358,9 +358,9 @@ with sd.InputStream(samplerate=TAXA, channels=1, dtype="int16",
   <p class="sec">Teste e melhore</p>
   <h2>Checklist e erros comuns</h2>
   <ul class="ler">
-    <li>O LED acende só enquanto o botão está apertado (ou depois da palavra)?</li>
+    <li>O LED acende só enquanto o botêo está apertado (ou depois da palavra)?</li>
     <li>O servidor responde? Teste no PC: <code>curl -X POST --data-binary @teste.wav http://localhost:5000/falar -o r.wav</code></li>
-    <li>Quanto tempo leva entre soltar o botão e ouvir a resposta? Anote: esse é o seu número principal.</li>
+    <li>Quanto tempo leva entre soltar o botêo e ouvir a resposta? Anote: esse é o seu número principal.</li>
     <li>Em 10 perguntas, quantas ele entendeu certo?</li>
   </ul>
   <div class="tabela"><table>
@@ -371,10 +371,10 @@ with sd.InputStream(samplerate=TAXA, channels=1, dtype="int16",
       <tr><td><b>Resposta picotada ou acelerada</b></td><td>Taxa de amostragem diferente de 16 000 Hz</td><td>Confira o ffmpeg com <code>-ar 16000</code></td></tr>
       <tr><td><b>Demora mais de 10 s</b></td><td>Whisper grande demais para o PC</td><td>Troque <code>"small"</code> por <code>"base"</code>; IA com respostas mais curtas</td></tr>
       <tr><td><b>Entende palavras erradas</b></td><td>Microfone longe, ruído, eco do alto-falante</td><td>Fale a 30–50 cm, afaste o alto-falante do microfone</td></tr>
-      <tr><td><b>Placa não conecta ao servidor</b></td><td>Firewall do PC ou IP errado</td><td>Libere a porta 5000 na rede local; confira o IP do PC</td></tr>
+      <tr><td><b>Placa nêo conecta ao servidor</b></td><td>Firewall do PC ou IP errado</td><td>Libere a porta 5000 na rede local; confira o IP do PC</td></tr>
     </tbody>
   </table></div>
-  <p class="teste"><b>Registre a versão 1 → versão 2</b> no <a href="../#caderno">caderno de testes</a>: tempo de resposta, acertos em 10 perguntas, o que mudou. Exemplo: "v1: 9 s, 6/10 · troquei Whisper small por base · v2: 5 s, 6/10".</p>
+  <p class="teste"><b>Registre a versêo 1 → versêo 2</b> no <a href="../#caderno">caderno de testes</a>: tempo de resposta, acertos em 10 perguntas, o que mudou. Exemplo: "v1: 9 s, 6/10 · troquei Whisper small por base · v2: 5 s, 6/10".</p>
 </section>
 
 <section id="seguranca">
@@ -382,10 +382,10 @@ with sd.InputStream(samplerate=TAXA, channels=1, dtype="int16",
   <h2>Um assistente que respeita a casa</h2>
   <div class="alerta"><b>Combine com quem mora com você.</b> Avise que existe um aparelho que ouve, mostre o LED e explique quando ele grava. Visitantes também precisam saber. Nunca deixe o assistente escondido.</div>
   <ul class="ler">
-    <li><b>Não grave o tempo todo.</b> Antes do botão ou da palavra de ativação, nada sai do aparelho e nada é salvo.</li>
+    <li><b>Nêo grave o tempo todo.</b> Antes do botêo ou da palavra de ativaçêo, nada sai do aparelho e nada é salvo.</li>
     <li><b>Apague depois de usar.</b> O código usa pasta temporária: o áudio some assim que a resposta sai.</li>
-    <li><b>Botão de mudo físico:</b> uma chave que corta o 3V3 do microfone. Desligado de verdade, não por software.</li>
-    <li><b>Energia:</b> tudo por USB 5 V (carregador de celular ou power bank). Nada ligado direto na tomada. Se usar bateria Li-ion, só com placa de proteção, nunca carregue sem ninguém olhando e não guarde bateria solta junto de moedas ou chaves.</li>
+    <li><b>Botêo de mudo físico:</b> uma chave que corta o 3V3 do microfone. Desligado de verdade, nêo por software.</li>
+    <li><b>Energia:</b> tudo por USB 5 V (carregador de celular ou power bank). Nada ligado direto na tomada. Se usar bateria Li-ion, só com placa de proteçêo, nunca carregue sem ninguém olhando e nêo guarde bateria solta junto de moedas ou chaves.</li>
   </ul>
 </section>
 
@@ -393,10 +393,10 @@ with sd.InputStream(samplerate=TAXA, channels=1, dtype="int16",
   <p class="sec">Para ir além</p>
   <h2>Próximos passos</h2>
   <ul class="ler">
-    <li>Ligue o assistente ao <a href="../../11-solucoes-praticas/controle-casa/">controle da casa (S7)</a> para luz, ventilador e portão.</li>
-    <li>Dê memória curta: guarde as últimas 3 perguntas para ele entender "e amanhã?".</li>
+    <li>Ligue o assistente ao <a href="../../11-solucoes-praticas/controle-casa/">controle da casa (S7)</a> para luz, ventilador e portêo.</li>
+    <li>Dê memória curta: guarde as últimas 3 perguntas para ele entender "e amanhê?".</li>
     <li>No curso aberto <a class="clube" href="https://inematds.github.io/robot/">Robótica do Zero ao Expert</a> do INEMA.CLUB, a trilha 5 trata de LLM como cérebro do robô e voz local.</li>
-    <li>Veja também o <a href="../robo-vigia/">robô vigia</a>, que usa visão computacional no lugar da voz.</li>
+    <li>Veja também o <a href="../robo-vigia/">robô vigia</a>, que usa visêo computacional no lugar da voz.</li>
   </ul>
 </section>
 </main>

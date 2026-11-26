@@ -3,9 +3,9 @@
   {
    "slug": "snake-eai",
    "titulo": "Snake",
-   "descricao": "A clássica cobrinha agora na EAI! Coma as maçãs, cresça e não bata nas paredes.",
+   "descricao": "A clássica cobrinha agora na EAI! Coma as maçês, cresça e nêo bata nas paredes.",
    "area": "ARCADE",
-   "categoria": "Ação",
+   "categoria": "Açêo",
    "idade": null,
    "serie": null,
    "ativo": true,
@@ -16,7 +16,7 @@
    "titulo": "Pong",
    "descricao": "O clássico dos clássicos! Jogue contra a CPU ou desafie um amigo no modo 2 jogadores.",
    "area": "ARCADE",
-   "categoria": "Ação",
+   "categoria": "Açêo",
    "idade": null,
    "serie": null,
    "ativo": true,
@@ -58,7 +58,7 @@
   {
    "slug": "dragon-world",
    "titulo": "Dragon World",
-   "descricao": "Um mundo estilo Minecraft com dragões! Crie poções, equipe asas, choque ovos de dragão, transforme-se em dragão e animais, explore diferentes mapas e voe pelos céus!",
+   "descricao": "Um mundo estilo Minecraft com dragões! Crie poções, equipe asas, choque ovos de dragêo, transforme-se em dragêo e animais, explore diferentes mapas e voe pelos céus!",
    "area": "ARCADE",
    "categoria": "Aventura",
    "idade": null,
@@ -146,7 +146,7 @@
   {
    "slug": "battle-royale",
    "titulo": "Battle Royale 2D",
-   "descricao": "Sobreviva em um mapa gigante com zona que encolhe! Colete armas, munição e escudos. Elimine 49 bots e seja o último sobrevivente. 5 tipos de armas, sistema de loot e muito mais!",
+   "descricao": "Sobreviva em um mapa gigante com zona que encolhe! Colete armas, muniçêo e escudos. Elimine 49 bots e seja o último sobrevivente. 5 tipos de armas, sistema de loot e muito mais!",
    "area": "ARCADE",
    "categoria": "Acao",
    "idade": null,
@@ -300,7 +300,7 @@
   {
    "slug": "crypto-miner",
    "titulo": "Crypto Miner Empire",
-   "descricao": "Monte seu império de mineração! Compre GPUs, otimize energia, faça upgrades e acumule moedas digitais neste simulador idle.",
+   "descricao": "Monte seu império de mineraçêo! Compre GPUs, otimize energia, faça upgrades e acumule moedas digitais neste simulador idle.",
    "area": "ARCADE",
    "categoria": "Estrategia",
    "idade": null,
@@ -322,7 +322,7 @@
   {
    "slug": "dragon-quest-legends",
    "titulo": "Dragon Quest Legends",
-   "descricao": "Embarque numa jornada épica com dragões! Treine seu dragão, batalhe contra inimigos, explore masmorras e colete tesouros lendários.",
+   "descricao": "Embarque numa jornada épica com dragões! Treine seu dragêo, batalhe contra inimigos, explore masmorras e colete tesouros lendários.",
    "area": "ARCADE",
    "categoria": "Aventura",
    "idade": null,
@@ -333,7 +333,7 @@
   {
    "slug": "fruit-ninja-master",
    "titulo": "Fruit Ninja Master",
-   "descricao": "Corte frutas com precisão e reflexos rápidos! Evite as bombas, faça combos e desbloqueie lâminas especiais neste clássico de ação.",
+   "descricao": "Corte frutas com precisêo e reflexos rápidos! Evite as bombas, faça combos e desbloqueie lâminas especiais neste clássico de açêo.",
    "area": "ARCADE",
    "categoria": "Acao",
    "idade": null,
@@ -399,7 +399,7 @@
   {
    "slug": "pet-world",
    "titulo": "Pet World Paradise",
-   "descricao": "Cuide dos seus animais de estimação! Alimente, brinque, decore a casa e colecione dezenas de pets fofos no seu paraíso animal.",
+   "descricao": "Cuide dos seus animais de estimaçêo! Alimente, brinque, decore a casa e colecione dezenas de pets fofos no seu paraíso animal.",
    "area": "ARCADE",
    "categoria": "Aventura",
    "idade": null,
@@ -421,7 +421,7 @@
   {
    "slug": "space-explorer",
    "titulo": "Space Explorer Kids",
-   "descricao": "Explore o espaço sideral! Visite planetas, descubra estrelas, colete recursos espaciais e construa sua estação orbital nesta aventura cósmica.",
+   "descricao": "Explore o espaço sideral! Visite planetas, descubra estrelas, colete recursos espaciais e construa sua estaçêo orbital nesta aventura cósmica.",
    "area": "ARCADE",
    "categoria": "Aventura",
    "idade": null,
@@ -443,7 +443,7 @@
   {
    "slug": "quiz-matematica",
    "titulo": "Quiz de Matemática",
-   "descricao": "Teste suas habilidades matemáticas! Adição, subtração, multiplicação e divisão com diferentes níveis.",
+   "descricao": "Teste suas habilidades matemáticas! Adiçêo, subtraçêo, multiplicaçêo e divisêo com diferentes níveis.",
    "area": "EDUCATIONAL",
    "categoria": "Matemática",
    "idade": "7-9",
@@ -513,8 +513,8 @@
   },
   {
    "slug": "soma-subtracao",
-   "titulo": "Soma e Subtração",
-   "descricao": "Pratique adição e subtração com representação visual de objetos!",
+   "titulo": "Soma e Subtraçêo",
+   "descricao": "Pratique adiçêo e subtraçêo com representaçêo visual de objetos!",
    "area": "EDUCATIONAL",
    "categoria": "Matemática",
    "idade": "7-9",
@@ -558,8 +558,8 @@
   },
   {
    "slug": "heroi-digitacao",
-   "titulo": "Herói da Digitação",
-   "descricao": "Melhore sua velocidade de digitação! Textos em português para todas as idades.",
+   "titulo": "Herói da Digitaçêo",
+   "descricao": "Melhore sua velocidade de digitaçêo! Textos em português para todas as idades.",
    "area": "EDUCATIONAL",
    "categoria": "Português",
    "idade": "10-12",
@@ -657,7 +657,7 @@
   {
    "slug": "ingles-vocabulario",
    "titulo": "Vocabulário em Inglês",
-   "descricao": "Aprenda palavras em inglês com imagens, áudio e tradução!",
+   "descricao": "Aprenda palavras em inglês com imagens, áudio e traduçêo!",
    "area": "EDUCATIONAL",
    "categoria": "Inglês",
    "idade": "7-9",
@@ -688,7 +688,7 @@
   {
    "slug": "profissoes-idiomas",
    "titulo": "Profissões em Idiomas",
-   "descricao": "Aprenda vocabulário de profissões em Inglês, Espanhol, Francês, Alemão, Italiano e Japonês! 9 fases com palavras, frases e conversas fluentes. Personalize seu avatar e compre skins!",
+   "descricao": "Aprenda vocabulário de profissões em Inglês, Espanhol, Francês, Alemêo, Italiano e Japonês! 9 fases com palavras, frases e conversas fluentes. Personalize seu avatar e compre skins!",
    "area": "EDUCATIONAL",
    "categoria": "Inglês",
    "idade": "10-12",
@@ -794,7 +794,7 @@
   {
    "slug": "quiz-leitura",
    "titulo": "Quiz de Leitura",
-   "descricao": "Perguntas sobre textos lidos. Teste sua interpretação de texto com histórias variadas!",
+   "descricao": "Perguntas sobre textos lidos. Teste sua interpretaçêo de texto com histórias variadas!",
    "area": "EDUCATIONAL",
    "categoria": "Português",
    "idade": "7-9",
@@ -809,7 +809,7 @@
   {
    "slug": "rpg-narrativo",
    "titulo": "RPG Narrativo Educativo",
-   "descricao": "Crie decisões dentro de histórias guiadas! Aventuras na floresta, escola e espaço. Desenvolva leitura, argumentação e produção textual.",
+   "descricao": "Crie decisões dentro de histórias guiadas! Aventuras na floresta, escola e espaço. Desenvolva leitura, argumentaçêo e produçêo textual.",
    "area": "EDUCATIONAL",
    "categoria": "Português",
    "idade": "10-12",
@@ -940,7 +940,7 @@
   {
    "slug": "cinco-sentidos",
    "titulo": "Jogo dos Cinco Sentidos",
-   "descricao": "Explore visão, tato, olfato, paladar e audição! Associe objetos aos sentidos corretos.",
+   "descricao": "Explore visêo, tato, olfato, paladar e audiçêo! Associe objetos aos sentidos corretos.",
    "area": "EDUCATIONAL",
    "categoria": "Ciências",
    "idade": "4-6",
@@ -968,7 +968,7 @@
   {
    "slug": "experimentos-guiados",
    "titulo": "Experimentos Guiados",
-   "descricao": "Experimentos simples com registro passo a passo! Vulcão, arco-íris, crescimento de plantas e magnetismo.",
+   "descricao": "Experimentos simples com registro passo a passo! Vulcêo, arco-íris, crescimento de plantas e magnetismo.",
    "area": "EDUCATIONAL",
    "categoria": "Ciências",
    "idade": "7-9",
@@ -998,7 +998,7 @@
   {
    "slug": "sustentabilidade",
    "titulo": "Jogo da Sustentabilidade",
-   "descricao": "Tome decisões ambientais e veja o impacto! Simulação de escolhas ecológicas para o planeta.",
+   "descricao": "Tome decisões ambientais e veja o impacto! Simulaçêo de escolhas ecológicas para o planeta.",
    "area": "EDUCATIONAL",
    "categoria": "Ciências",
    "idade": "10-12",
@@ -1040,7 +1040,7 @@
   {
    "slug": "mapa-escola",
    "titulo": "Mapa da Escola e Bairro",
-   "descricao": "Crie e explore mapas simples! Aprenda direções, pontos cardeais e noção espacial.",
+   "descricao": "Crie e explore mapas simples! Aprenda direções, pontos cardeais e noçêo espacial.",
    "area": "EDUCATIONAL",
    "categoria": "Geografia",
    "idade": "4-6",
@@ -1054,7 +1054,7 @@
   },
   {
    "slug": "simulacao-cidade",
-   "titulo": "Simulação de Cidade",
+   "titulo": "Simulaçêo de Cidade",
    "descricao": "Crie uma cidade sustentável! Construa, gerencie recursos e tome decisões sobre felicidade, economia e meio ambiente.",
    "area": "EDUCATIONAL",
    "categoria": "Geografia",
@@ -1086,7 +1086,7 @@
   {
    "slug": "musica-ritmo",
    "titulo": "Música e Ritmo Corporal",
-   "descricao": "Jogos rítmicos com bateria virtual, jogo da memória musical, piano e ritmo! Desenvolva percepção sonora.",
+   "descricao": "Jogos rítmicos com bateria virtual, jogo da memória musical, piano e ritmo! Desenvolva percepçêo sonora.",
    "area": "EDUCATIONAL",
    "categoria": "Artes",
    "idade": "4-6",
@@ -1119,7 +1119,7 @@
   {
    "slug": "stop-motion",
    "titulo": "Stop Motion Simples",
-   "descricao": "Crie animações quadro a quadro! Arraste objetos, capture frames e reproduza sua animação.",
+   "descricao": "Crie animações quadro a quadro! Arraste objetos, capture frames e reproduza sua animaçêo.",
    "area": "EDUCATIONAL",
    "categoria": "Artes",
    "idade": "10-12",
@@ -1150,7 +1150,7 @@
   {
    "slug": "quiz-gamificado",
    "titulo": "Quiz Gamificado",
-   "descricao": "Revisão de conteúdos de todas as matérias! Quiz interativo com pontos, níveis e medalhas.",
+   "descricao": "Revisêo de conteúdos de todas as matérias! Quiz interativo com pontos, níveis e medalhas.",
    "area": "EDUCATIONAL",
    "categoria": "Transversal",
    "idade": "4-6",
@@ -1167,7 +1167,7 @@
   {
    "slug": "escape-room",
    "titulo": "Escape Room Educativo",
-   "descricao": "Resolva enigmas de português, matemática, ciências e lógica para escapar! Desenvolva resolução de problemas.",
+   "descricao": "Resolva enigmas de português, matemática, ciências e lógica para escapar! Desenvolva resoluçêo de problemas.",
    "area": "EDUCATIONAL",
    "categoria": "Transversal",
    "idade": "7-9",
@@ -1197,7 +1197,7 @@
   {
    "slug": "chemistry-lab-pro",
    "titulo": "Chemistry Lab Pro",
-   "descricao": "Laboratório virtual de química completo! 10 áreas com 50 experimentos cada. Orgânica, inorgânica, físico-química, bioquímica e mais. Sistema de progressão e conquistas!",
+   "descricao": "Laboratório virtual de química completo! 10 áreas com 50 experimentos cada. Orgânica, inorgânica, físico-química, bioquímica e mais. Sistema de progressêo e conquistas!",
    "area": "EDUCATIONAL",
    "categoria": "Ciências",
    "idade": "13+",
@@ -1227,7 +1227,7 @@
   {
    "slug": "history-conquest",
    "titulo": "History Conquest",
-   "descricao": "Conquiste a história mundial! 10 eras com 50 eventos cada. Brasil Colônia, Revolução Industrial, Guerras Mundiais, Era Digital e mais. Sistema de conquistas e timeline!",
+   "descricao": "Conquiste a história mundial! 10 eras com 50 eventos cada. Brasil Colônia, Revoluçêo Industrial, Guerras Mundiais, Era Digital e mais. Sistema de conquistas e timeline!",
    "area": "EDUCATIONAL",
    "categoria": "História",
    "idade": "13+",
@@ -1242,7 +1242,7 @@
   {
    "slug": "language-master",
    "titulo": "Language Master",
-   "descricao": "Domine 10 idiomas diferentes! 50 lições por idioma. Inglês, espanhol, francês, alemão, italiano, japonês, mandarim, coreano, russo e árabe!",
+   "descricao": "Domine 10 idiomas diferentes! 50 lições por idioma. Inglês, espanhol, francês, alemêo, italiano, japonês, mandarim, coreano, russo e árabe!",
    "area": "EDUCATIONAL",
    "categoria": "Inglês",
    "idade": "13+",
@@ -1257,7 +1257,7 @@
   {
    "slug": "biology-explorer",
    "titulo": "Biology Explorer",
-   "descricao": "Explore o mundo da biologia! 10 reinos com 50 descobertas cada. Citologia, genética, evolução, ecologia, botânica, zoologia e mais!",
+   "descricao": "Explore o mundo da biologia! 10 reinos com 50 descobertas cada. Citologia, genética, evoluçêo, ecologia, botânica, zoologia e mais!",
    "area": "EDUCATIONAL",
    "categoria": "Ciências",
    "idade": "13+",
@@ -1272,7 +1272,7 @@
   {
    "slug": "geography-empire",
    "titulo": "Geography Empire",
-   "descricao": "Construa seu império geográfico! 10 continentes com 50 territórios cada. Geopolítica, climatologia, cartografia, urbanização e mais!",
+   "descricao": "Construa seu império geográfico! 10 continentes com 50 territórios cada. Geopolítica, climatologia, cartografia, urbanizaçêo e mais!",
    "area": "EDUCATIONAL",
    "categoria": "Geografia",
    "idade": "13+",
@@ -1287,7 +1287,7 @@
   {
    "slug": "code-academy",
    "titulo": "Code Academy",
-   "descricao": "Academia de programação completa! 10 linguagens com 50 desafios cada. JavaScript, Python, Java, C++, HTML/CSS, SQL, React, Node.js e mais!",
+   "descricao": "Academia de programaçêo completa! 10 linguagens com 50 desafios cada. JavaScript, Python, Java, C++, HTML/CSS, SQL, React, Node.js e mais!",
    "area": "EDUCATIONAL",
    "categoria": "Lógica",
    "idade": "13+",
@@ -1347,7 +1347,7 @@
   {
    "slug": "music-theory-hero",
    "titulo": "Music Theory Hero",
-   "descricao": "Domine a teoria musical! 10 áreas com 50 lições cada. Leitura de partitura, harmonia, ritmo, composição, história da música e mais!",
+   "descricao": "Domine a teoria musical! 10 áreas com 50 lições cada. Leitura de partitura, harmonia, ritmo, composiçêo, história da música e mais!",
    "area": "EDUCATIONAL",
    "categoria": "Artes",
    "idade": "13+",
@@ -1407,7 +1407,7 @@
   {
    "slug": "psychology-lab",
    "titulo": "Psychology Lab",
-   "descricao": "Laboratório de psicologia! 10 áreas com 50 experimentos cada. Behaviorismo, Psicanálise, Cognição, Neurociência, Psicologia Social e mais!",
+   "descricao": "Laboratório de psicologia! 10 áreas com 50 experimentos cada. Behaviorismo, Psicanálise, Cogniçêo, Neurociência, Psicologia Social e mais!",
    "area": "EDUCATIONAL",
    "categoria": "Ciências",
    "idade": "13+",
@@ -1422,7 +1422,7 @@
   {
    "slug": "statistics-detective",
    "titulo": "Statistics Detective",
-   "descricao": "Detetive estatístico! 10 campos com 50 casos cada. Probabilidade, distribuições, inferência, regressão, análise de dados e mais!",
+   "descricao": "Detetive estatístico! 10 campos com 50 casos cada. Probabilidade, distribuições, inferência, regressêo, análise de dados e mais!",
    "area": "EDUCATIONAL",
    "categoria": "Matemática",
    "idade": "13+",
@@ -1437,7 +1437,7 @@
   {
    "slug": "engineering-lab",
    "titulo": "Engineering Lab",
-   "descricao": "Laboratório de engenharia! 10 especialidades com 50 projetos cada. Civil, Mecânica, Elétrica, Computação, Química, Robótica e mais!",
+   "descricao": "Laboratório de engenharia! 10 especialidades com 50 projetos cada. Civil, Mecânica, Elétrica, Computaçêo, Química, Robótica e mais!",
    "area": "EDUCATIONAL",
    "categoria": "Ciências",
    "idade": "13+",
@@ -1514,7 +1514,7 @@
   {
    "slug": "historia-brasil-mundo",
    "titulo": "História: Brasil e Mundo",
-   "descricao": "Conquiste 7 eras da história! Dos povos indígenas às Guerras Mundiais, passando pelo Brasil Colônia, Idade Média e Revolução Industrial.",
+   "descricao": "Conquiste 7 eras da história! Dos povos indígenas às Guerras Mundiais, passando pelo Brasil Colônia, Idade Média e Revoluçêo Industrial.",
    "area": "EDUCATIONAL",
    "categoria": "História",
    "idade": "7-9",
@@ -1574,7 +1574,7 @@
   },
   {
    "slug": "logica-programacao",
-   "titulo": "Lógica de Programação",
+   "titulo": "Lógica de Programaçêo",
    "descricao": "Programe um robô para resolver desafios! Aprenda comandos, loops e condicionais em 10 níveis de dificuldade crescente.",
    "area": "EDUCATIONAL",
    "categoria": "Lógica",
@@ -1589,7 +1589,7 @@
   {
    "slug": "arte-digital",
    "titulo": "Arte Digital Studio",
-   "descricao": "Crie arte digital! Desenho livre, teoria das cores, simetria, pixel art e composição em desafios criativos.",
+   "descricao": "Crie arte digital! Desenho livre, teoria das cores, simetria, pixel art e composiçêo em desafios criativos.",
    "area": "EDUCATIONAL",
    "categoria": "Artes",
    "idade": "10-12",
@@ -1604,7 +1604,7 @@
   },
   {
    "slug": "educacao-financeira",
-   "titulo": "Educação Financeira",
+   "titulo": "Educaçêo Financeira",
    "descricao": "Gerencie suas finanças por 12 meses! Aprenda sobre orçamento, poupança, investimentos e a diferença entre necessidades e desejos.",
    "area": "EDUCATIONAL",
    "categoria": "Transversal",

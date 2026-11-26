@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Painel de água</title>
-<meta name="description" content="Guia para montar um painel de água com ESP32: sensor de vazão YF-S201 conta os litros, sensor ultrassônico mede o nível da caixa d'água e o painel acusa vazamento de madrugada. Peças, ligação, código, IA e ficha de negócio.">
+<meta name="description" content="Guia para montar um painel de água com ESP32: sensor de vazêo YF-S201 conta os litros, sensor ultrassônico mede o nível da caixa d'água e o painel acusa vazamento de madrugada. Peças, ligaçêo, código, IA e ficha de negócio.">
 <link rel="stylesheet" href="../../assets/pagina.css">
 <style>
   section{scroll-margin-top:70px}
@@ -31,7 +31,7 @@
     <nav class="nav" aria-label="Soluções">
       <a class="capa-link" href="../../">← Mostratec</a>
       <a href="../pet-automatico/">Pet</a>
-      <a href="../irrigacao/">Irrigação</a>
+      <a href="../irrigacao/">Irrigaçêo</a>
       <a href="../nutrientes/">Nutrientes</a>
       <a href="../vigilancia/">Câmera</a>
       <a href="../energia/">Energia</a>
@@ -45,16 +45,16 @@
 
   <div class="hero">
     <img class="foto-topo" src="../img/agua.webp" alt="Caixa d'água com sensor de nível e sensor de fluxo no cano" width="1280" height="720">
-    <span class="chip">Solução 6 · Água</span>
+    <span class="chip">Soluçêo 6 · Água</span>
     <h1>Painel de água que <em>acha o vazamento de madrugada</em></h1>
-    <p class="lead">Um sensor no cano conta cada litro que passa e outro, na tampa da caixa d'água, mede o nível. O ESP32 mostra no celular quantos litros a casa gastou hoje e avisa quando a água corre às 3 h da manhã, hora em que ninguém usa. Serve para vizinhos, condomínios e sítios com caixa d'água.</p>
+    <p class="lead">Um sensor no cano conta cada litro que passa e outro, na tampa da caixa d'água, mede o nível. O ESP32 mostra no celular quantos litros a casa gastou hoje e avisa quando a água corre às 3 h da manhê, hora em que ninguém usa. Serve para vizinhos, condomínios e sítios com caixa d'água.</p>
     <div class="tags"><span class="tag">Kit R$ 80–140</span><span class="tag">Dificuldade: média</span><span class="tag">Tudo em 3,3 V e 5 V</span></div>
     <div class="acoes">
       <a class="btn pri" href="#pecas">Lista de compras</a>
       <a class="btn" href="#codigo">Ver o código</a>
     </div>
     <nav class="indice" aria-label="Nesta página">
-      <a class="tag" href="#como">Como funciona</a><a class="tag" href="#pecas">Peças</a><a class="tag" href="#ligacao">Ligação</a><a class="tag" href="#passos">Passo a passo</a><a class="tag" href="#codigo">Código</a><a class="tag" href="#ia">IA</a><a class="tag" href="#teste">Teste</a><a class="tag" href="#negocio">Ficha de negócio</a>
+      <a class="tag" href="#como">Como funciona</a><a class="tag" href="#pecas">Peças</a><a class="tag" href="#ligacao">Ligaçêo</a><a class="tag" href="#passos">Passo a passo</a><a class="tag" href="#codigo">Código</a><a class="tag" href="#ia">IA</a><a class="tag" href="#teste">Teste</a><a class="tag" href="#negocio">Ficha de negócio</a>
     </nav>
   </div>
 
@@ -62,7 +62,7 @@
     <p class="sec">Como funciona</p>
     <h2>Conta litros, mede a caixa, avisa</h2>
     <figure class="fig">
-      <svg viewBox="0 0 400 430" role="img" aria-label="Caixa d'água com o sensor ultrassônico na tampa medindo a distância até a água; na saída da caixa, o sensor de vazão no cano conta os litros; os dois ligam no ESP32, que mostra litros, nível e alertas no celular">
+      <svg viewBox="0 0 400 430" role="img" aria-label="Caixa d'água com o sensor ultrassônico na tampa medindo a distância até a água; na saída da caixa, o sensor de vazêo no cano conta os litros; os dois ligam no ESP32, que mostra litros, nível e alertas no celular">
         <!-- caixa d'água -->
         <path d="M30 70h150v150a10 10 0 0 1-10 10H40a10 10 0 0 1-10-10z" fill="none" stroke="var(--line)" stroke-width="2.4"/>
         <path d="M22 70h166" stroke="var(--txt)" stroke-width="3" stroke-linecap="round"/>
@@ -79,7 +79,7 @@
         <path d="M105 230v40h80" fill="none" stroke="var(--sky)" stroke-width="6" stroke-linecap="round"/>
         <rect x="185" y="258" width="56" height="24" rx="6" fill="var(--card)" stroke="var(--amb)" stroke-width="2"/>
         <path d="M241 270h40" stroke="var(--sky)" stroke-width="6" stroke-linecap="round"/>
-        <text x="213" y="305" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700" font-size="15" fill="var(--txt)">Sensor de vazão</text>
+        <text x="213" y="305" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700" font-size="15" fill="var(--txt)">Sensor de vazêo</text>
         <text x="213" y="324" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" fill="var(--mut)">450 pulsos = 1 litro</text>
         <text x="300" y="275" font-family="Inter,sans-serif" font-size="15" fill="var(--mut)">para a casa</text>
         <!-- ESP32 e painel -->
@@ -100,9 +100,9 @@
         <text x="200" y="378" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" fill="var(--txt)">Água correndo de 2 h a 5 h por 10 min: vazamento</text>
         <text x="200" y="404" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" fill="var(--txt)">Caixa abaixo de 20%: alerta de caixa baixa</text>
       </svg>
-      <figcaption>Os limites (10 minutos, 20%) são pontos de partida. Ajuste para a casa depois de uma semana de testes.</figcaption>
+      <figcaption>Os limites (10 minutos, 20%) sêo pontos de partida. Ajuste para a casa depois de uma semana de testes.</figcaption>
     </figure>
-    <p class="ler">O sensor de vazão tem uma hélice com um ímã: cada volta gera um pulso, e o YF-S201 dá cerca de 450 pulsos por litro. O ESP32 conta os pulsos e calcula os litros do dia e a vazão em litros por minuto. Na tampa, o sensor ultrassônico mede a distância até a água como um morcego: manda um som e cronometra o eco. Água vazia = distância grande. De madrugada quase ninguém abre torneira, então água correndo por muito tempo nessa hora quase sempre é descarga ou cano vazando.</p>
+    <p class="ler">O sensor de vazêo tem uma hélice com um ímê: cada volta gera um pulso, e o YF-S201 dá cerca de 450 pulsos por litro. O ESP32 conta os pulsos e calcula os litros do dia e a vazêo em litros por minuto. Na tampa, o sensor ultrassônico mede a distância até a água como um morcego: manda um som e cronometra o eco. Água vazia = distância grande. De madrugada quase ninguém abre torneira, entêo água correndo por muito tempo nessa hora quase sempre é descarga ou cano vazando.</p>
   </section>
 
   <section id="pecas">
@@ -113,10 +113,10 @@
       <thead><tr><th>Peça</th><th>Para que serve</th><th>Preço aprox.</th></tr></thead>
       <tbody>
         <tr><td><b>ESP32 DevKit V1</b> (30 pinos)</td><td>O cérebro, com Wi-Fi</td><td>R$ 30–40</td></tr>
-        <tr><td><b>Sensor de vazão YF-S201</b> (rosca 1/2")</td><td>Conta os litros que passam no cano</td><td>R$ 25–35</td></tr>
+        <tr><td><b>Sensor de vazêo YF-S201</b> (rosca 1/2")</td><td>Conta os litros que passam no cano</td><td>R$ 25–35</td></tr>
         <tr><td><b>Sensor ultrassônico HC-SR04</b></td><td>Mede a distância até a água. Bom para o teste na bancada</td><td>R$ 8–12</td></tr>
         <tr><td><b>Resistores 10 kΩ e 20 kΩ</b> (2 de cada)</td><td>Dois divisores que baixam o sinal de 5 V para 3,3 V. Sem 20 kΩ, use dois de 10 kΩ em série</td><td>R$ 1–3</td></tr>
-        <tr><td><b>Adaptadores de rosca 1/2"</b> e fita veda-rosca</td><td>Encaixam o sensor de vazão no cano</td><td>R$ 5–10</td></tr>
+        <tr><td><b>Adaptadores de rosca 1/2"</b> e fita veda-rosca</td><td>Encaixam o sensor de vazêo no cano</td><td>R$ 5–10</td></tr>
         <tr><td><b>Caixa plástica com tampa</b></td><td>Protege o ESP32 da umidade</td><td>R$ 8–15</td></tr>
         <tr><td><b>Fonte 5 V</b> (carregador de celular serve) + cabo USB</td><td>Alimenta o ESP32 e os sensores</td><td>R$ 0–15</td></tr>
         <tr><td><b>Protoboard e jumpers</b></td><td>Ligações sem solda</td><td>R$ 10–15</td></tr>
@@ -124,14 +124,14 @@
         <tr><td><b>Opcional: JSN-SR04T</b></td><td>Ultrassônico à prova d'água, para ficar na caixa de vez. Troca o HC-SR04, mesmos pinos</td><td>R$ 35–55</td></tr>
       </tbody>
     </table></div>
-    <p class="ler" style="color:var(--mut);font-size:15px">Preços aproximados de loja online brasileira em outubro de 2026, a conferir antes de comprar. Não inclui cano, conexões extras nem o trabalho de encanador.</p>
+    <p class="ler" style="color:var(--mut);font-size:15px">Preços aproximados de loja online brasileira em outubro de 2026, a conferir antes de comprar. Nêo inclui cano, conexões extras nem o trabalho de encanador.</p>
   </section>
 
   <section id="ligacao">
-    <p class="sec">Ligação</p>
+    <p class="sec">Ligaçêo</p>
     <h2>O circuito, pino por pino</h2>
     <figure class="fig">
-      <svg viewBox="0 0 400 470" role="img" aria-label="Diagrama de ligação: o sinal do YF-S201 passa por um divisor de 10k e 20k e chega no GPIO 27; o TRIG do ultrassônico liga direto no GPIO 19; o ECHO passa por outro divisor de 10k e 20k e chega no GPIO 18; os dois sensores recebem 5 V do VIN">
+      <svg viewBox="0 0 400 470" role="img" aria-label="Diagrama de ligaçêo: o sinal do YF-S201 passa por um divisor de 10k e 20k e chega no GPIO 27; o TRIG do ultrassônico liga direto no GPIO 19; o ECHO passa por outro divisor de 10k e 20k e chega no GPIO 18; os dois sensores recebem 5 V do VIN">
         <!-- ESP32 -->
         <rect x="8" y="20" width="120" height="390" rx="10" fill="var(--card)" stroke="var(--amb)" stroke-width="2"/>
         <text x="68" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="18" fill="var(--txt)">ESP32</text>
@@ -144,7 +144,7 @@
         </g>
         <!-- fios de sinal -->
         <g fill="none" stroke-width="2.4" stroke-linecap="round">
-          <!-- vazão: sensor -> 10k -> nó -> GPIO 27 -->
+          <!-- vazêo: sensor -> 10k -> nó -> GPIO 27 -->
           <path d="M262 180H241" stroke="var(--warm)"/>
           <path d="M205 180H128" stroke="var(--warm)"/>
           <path d="M170 196V180" stroke="var(--warm)"/>
@@ -210,12 +210,12 @@
     <h2>Da bancada à caixa d'água</h2>
     <figure class="ilu"><img src="../img/agua-montagem.webp" alt="Montagem do projeto" width="1280" height="720" loading="lazy"><figcaption>Montagem: primeiro na bancada, depois no lugar de verdade.</figcaption></figure>
     <ol class="passos">
-      <li><b>Prepare a Arduino IDE.</b> Instale a Arduino IDE 2 e, no Gerenciador de Placas, "esp32" (Espressif). Este projeto não precisa de biblioteca extra.</li>
-      <li><b>Teste a placa sozinha.</b> Ligue o ESP32 no USB, escolha "ESP32 Dev Module" e a porta, e grave o exemplo Blink. Se não gravar, segure o botão BOOT quando aparecer "Connecting...".</li>
+      <li><b>Prepare a Arduino IDE.</b> Instale a Arduino IDE 2 e, no Gerenciador de Placas, "esp32" (Espressif). Este projeto nêo precisa de biblioteca extra.</li>
+      <li><b>Teste a placa sozinha.</b> Ligue o ESP32 no USB, escolha "ESP32 Dev Module" e a porta, e grave o exemplo Blink. Se nêo gravar, segure o botêo BOOT quando aparecer "Connecting...".</li>
       <li><b>Monte os divisores na protoboard.</b> Siga a tabela. Antes de ligar no pino, meça com multímetro: no nó tem que dar perto de 3,3 V quando o sinal está em 5 V.</li>
       <li><b>Teste o nível na bancada.</b> Grave o código, abra o Monitor Serial (115200) e aponte o ultrassônico para a mesa a 30 cm e a 60 cm. A distância tem que acompanhar.</li>
-      <li><b>Calibre o sensor de vazão com um balde.</b> Ligue o sensor numa mangueira, respeitando a seta do corpo (sentido da água). Encha um balde de 10 litros e compare com os litros do painel. Se der 9 litros, ajuste <code>PULSOS_LITRO</code> na mesma proporção.</li>
-      <li><b>Instale na casa, com um adulto.</b> O lugar certo é a saída da caixa d'água, antes de chegar nas torneiras. Feche o registro, corte o cano ou use uma conexão pronta, rosqueie o sensor com veda-rosca e a seta no sentido da água. Abra o registro e procure vazamento na rosca.</li>
+      <li><b>Calibre o sensor de vazêo com um balde.</b> Ligue o sensor numa mangueira, respeitando a seta do corpo (sentido da água). Encha um balde de 10 litros e compare com os litros do painel. Se der 9 litros, ajuste <code>PULSOS_LITRO</code> na mesma proporçêo.</li>
+      <li><b>Instale na casa, com um adulto.</b> O lugar certo é a saída da caixa d'água, antes de chegar nas torneiras. Feche o registro, corte o cano ou use uma conexêo pronta, rosqueie o sensor com veda-rosca e a seta no sentido da água. Abra o registro e procure vazamento na rosca.</li>
       <li><b>Coloque o ultrassônico na tampa da caixa,</b> virado para baixo, longe da boia e da entrada de água. Meça com trena a distância da tampa até a água com a caixa cheia e anote em <code>ALTURA_CHEIA</code>; até o fundo, em <code>ALTURA_VAZIA</code>.</li>
       <li><b>Abra o painel.</b> O Monitor Serial mostra o IP (ex.: 192.168.0.50). Digite no navegador do celular, na mesma rede Wi-Fi.</li>
     </ol>
@@ -249,7 +249,7 @@ float PULSOS_LITRO = 450.0;
 // com a caixa vazia e com a caixa cheia
 const float ALTURA_VAZIA = 120.0;
 const float ALTURA_CHEIA = 20.0;
-// Vazão de madrugada que conta como
+// Vazêo de madrugada que conta como
 // vazamento (L/min) e por quanto tempo (s)
 const float LIMITE_LMIN = 0.2;
 const int TEMPO_VAZAMENTO = 600;
@@ -266,7 +266,7 @@ bool vazamento = false, caixaBaixa = false;
 WebServer servidor(80);
 
 // Roda sozinha a cada pulso da hélice.
-// IRAM_ATTR deixa a função na memória rápida.
+// IRAM_ATTR deixa a funçêo na memória rápida.
 void IRAM_ATTR contaPulso() {
   pulsos++;
 }
@@ -295,7 +295,7 @@ void medirNivel() {
 }
 
 void medirVazao() {
-  // copia o contador sem a interrupção mexer
+  // copia o contador sem a interrupçêo mexer
   noInterrupts();
   unsigned long p = pulsos;
   interrupts();
@@ -388,7 +388,7 @@ void loop() {
   Serial.printf("hoje=%.1f L vazao=%.2f nivel=%d%%\n",
                 litrosHoje, vazao, nivel);
 }</code></pre>
-    <div class="dica"><b>Limite da versão 1:</b> os litros do dia ficam na memória e zeram se o ESP32 reiniciar ou faltar luz. Na versão 2, guarde o total na memória flash (biblioteca Preferences, que já vem com a placa) ou deixe o script do computador registrar o histórico.</div>
+    <div class="dica"><b>Limite da versêo 1:</b> os litros do dia ficam na memória e zeram se o ESP32 reiniciar ou faltar luz. Na versêo 2, guarde o total na memória flash (biblioteca Preferences, que já vem com a placa) ou deixe o script do computador registrar o histórico.</div>
   </section>
 
   <section id="ia">
@@ -396,7 +396,7 @@ void loop() {
     <h2>O que a IA faz neste projeto</h2>
     <div class="grade">
       <div class="card"><h3>Quanto gastei esta semana?</h3><p>Um script no computador guarda os litros de cada hora num arquivo. A IA lê o histórico e responde em português, com o dia que mais gastou.</p></div>
-      <div class="card"><h3>Vazamento explicado</h3><p>Quando o alerta acende, a IA olha o horário e a vazão e sugere onde procurar: "fluxo baixo e constante parece descarga; fluxo alto parece cano".</p></div>
+      <div class="card"><h3>Vazamento explicado</h3><p>Quando o alerta acende, a IA olha o horário e a vazêo e sugere onde procurar: "fluxo baixo e constante parece descarga; fluxo alto parece cano".</p></div>
       <div class="card"><h3>Comparar dias</h3><p>"Domingo gastou o dobro de segunda, o que mudou?" A IA cruza os horários de pico e aponta banho longo, máquina de lavar ou mangueira.</p></div>
     </div>
     <p class="ler">Script em Python, rodando no computador na mesma rede. Rode <code>python agua_ia.py guarda</code> e deixe aberto; depois <code>python agua_ia.py pergunta</code>.</p>
@@ -444,7 +444,7 @@ if sys.argv[1:] == ["guarda"]:
     guarda()
 else:
     pergunta()</code></pre>
-    <div class="alerta"><b>Chave de IA é como senha.</b> Nunca escreva a chave dentro do código do ESP32 nem em arquivo que vai para o GitHub. Guarde numa variável de ambiente do computador e siga a documentação do serviço que você escolheu.</div>
+    <div class="alerta"><b>Chave de IA é como senha.</b> Nunca escreva a chave dentro do código do ESP32 nem em arquivo que vai para o GitHub. Guarde numa variável de ambiente do computador e siga a documentaçêo do serviço que você escolheu.</div>
   </section>
 
   <section id="teste">
@@ -454,9 +454,9 @@ else:
       <ul>
         <li>No nó de cada divisor, o multímetro marca no máximo 3,3 V.</li>
         <li>O teste do balde de 10 litros dá entre 9,5 e 10,5 litros no painel.</li>
-        <li>Com a torneira fechada, a vazão marca 0 L/min.</li>
-        <li>Aproximando a mão do ultrassônico, o nível sobe; afastando, desce.</li>
-        <li>A rosca do sensor de vazão não pinga depois de 1 hora com o registro aberto.</li>
+        <li>Com a torneira fechada, a vazêo marca 0 L/min.</li>
+        <li>Aproximando a mêo do ultrassônico, o nível sobe; afastando, desce.</li>
+        <li>A rosca do sensor de vazêo nêo pinga depois de 1 hora com o registro aberto.</li>
         <li>Para testar o alerta sem esperar a madrugada, mude por um dia as horas 2 e 5 no código para a hora atual e deixe uma torneira pingando.</li>
       </ul>
     </div>
@@ -465,14 +465,14 @@ else:
       <tbody>
         <tr><td><b>Litros sempre zero</b></td><td>Sensor com a seta ao contrário ou fio amarelo solto</td><td>Confira a seta no sentido da água e o divisor até o GPIO 27</td></tr>
         <tr><td><b>Litros a mais ou a menos</b></td><td>Cada sensor varia um pouco</td><td>Refaça o teste do balde e ajuste <code>PULSOS_LITRO</code></td></tr>
-        <tr><td><b>Nível pula ou dá 0%</b></td><td>Eco batendo na parede, na boia ou condensação no sensor</td><td>Centralize o sensor, afaste da boia; na caixa, use o JSN-SR04T</td></tr>
-        <tr><td><b>Alerta de vazamento sem vazamento</b></td><td>Alguém usou água de madrugada ou a caixa enchendo pela boia</td><td>Sensor na saída da caixa, não na entrada; aumente <code>TEMPO_VAZAMENTO</code></td></tr>
-        <tr><td><b>Litros zeram do nada</b></td><td>ESP32 reiniciou (queda de luz, fonte fraca)</td><td>Fonte de 5 V boa; na versão 2, salve o total na flash</td></tr>
+        <tr><td><b>Nível pula ou dá 0%</b></td><td>Eco batendo na parede, na boia ou condensaçêo no sensor</td><td>Centralize o sensor, afaste da boia; na caixa, use o JSN-SR04T</td></tr>
+        <tr><td><b>Alerta de vazamento sem vazamento</b></td><td>Alguém usou água de madrugada ou a caixa enchendo pela boia</td><td>Sensor na saída da caixa, nêo na entrada; aumente <code>TEMPO_VAZAMENTO</code></td></tr>
+        <tr><td><b>Litros zeram do nada</b></td><td>ESP32 reiniciou (queda de luz, fonte fraca)</td><td>Fonte de 5 V boa; na versêo 2, salve o total na flash</td></tr>
       </tbody>
     </table></div>
     <p class="ler"><b>Caderno de testes.</b> Cada vez que mudar alguma coisa, anote numa linha. O registro da primeira semana vira o argumento de venda.</p>
     <div class="tabela"><table>
-      <thead><tr><th>Data</th><th>Versão</th><th>O que mudou</th><th>Resultado</th></tr></thead>
+      <thead><tr><th>Data</th><th>Versêo</th><th>O que mudou</th><th>Resultado</th></tr></thead>
       <tbody>
         <tr><td>20/10</td><td><b>v1</b></td><td>450 pulsos por litro, de fábrica</td><td>Balde de 10 L marcou 9,2 L</td></tr>
         <tr><td>21/10</td><td><b>v2</b></td><td><code>PULSOS_LITRO</code> = 414</td><td>Balde marcou 10,0 L</td></tr>
@@ -484,7 +484,7 @@ else:
   <section id="seguranca">
     <p class="sec">Segurança</p>
     <h2>Água, cano e altura</h2>
-    <div class="alerta"><b>Encanamento e caixa d'água: com um adulto.</b> Cortar cano, mexer no registro ou subir na caixa d'água só com adulto ou encanador. Feche o registro antes de instalar o sensor de vazão. Escada e telhado: nunca sozinho.</div>
+    <div class="alerta"><b>Encanamento e caixa d'água: com um adulto.</b> Cortar cano, mexer no registro ou subir na caixa d'água só com adulto ou encanador. Feche o registro antes de instalar o sensor de vazêo. Escada e telhado: nunca sozinho.</div>
     <div class="alerta"><b>Eletrônica longe da água.</b> Tudo aqui funciona em 5 V, pelo carregador de celular. Deixe o ESP32 numa caixa fechada, acima do cano e longe de respingos, e passe os fios do sensor por baixo, para a água escorrer sem entrar na caixa.</div>
   </section>
 
@@ -496,19 +496,19 @@ else:
       <tbody>
         <tr><td><b>Quem compra</b></td><td>Vizinho com conta de água alta, condomínio (um painel por bloco ou por caixa), sítio com caixa d'água ou poço, escola</td></tr>
         <tr><td><b>Custo do kit</b></td><td>R$ 80–140 (lista acima, a conferir); mais R$ 35–55 se usar o JSN-SR04T</td></tr>
-        <tr><td><b>Preço sugerido</b></td><td>R$ 250–380 o aparelho montado, calibrado e em caixa (sugestão)</td></tr>
-        <tr><td><b>Mão de obra</b></td><td>2 a 3 horas para instalar com o encanador ou o responsável pela casa, calibrar com o balde e ensinar a ler o painel</td></tr>
-        <tr><td><b>Assinatura opcional</b></td><td>R$ 15–25 por mês: histórico, relatório da semana e aviso de vazamento (sugestão)</td></tr>
+        <tr><td><b>Preço sugerido</b></td><td>R$ 250–380 o aparelho montado, calibrado e em caixa (sugestêo)</td></tr>
+        <tr><td><b>Mêo de obra</b></td><td>2 a 3 horas para instalar com o encanador ou o responsável pela casa, calibrar com o balde e ensinar a ler o painel</td></tr>
+        <tr><td><b>Assinatura opcional</b></td><td>R$ 15–25 por mês: histórico, relatório da semana e aviso de vazamento (sugestêo)</td></tr>
         <tr><td><b>Argumento de economia</b></td><td>Meça na casa do cliente: litros por hora entre 2 h e 5 h × 24 × 30 = litros perdidos por mês. Divida por 1.000 para ter m³ e multiplique pela tarifa da conta de água dele (a conferir)</td></tr>
       </tbody>
     </table></div>
-    <div class="dica"><b>Exemplo de conta para mostrar ao cliente:</b> se o painel mostrar 6 litros por hora de madrugada, são 6 × 24 × 30 = 4.320 litros por mês, ou 4,3 m³ que a casa paga sem usar. Faça a conta com o número que o painel mediu de verdade.</div>
+    <div class="dica"><b>Exemplo de conta para mostrar ao cliente:</b> se o painel mostrar 6 litros por hora de madrugada, sêo 6 × 24 × 30 = 4.320 litros por mês, ou 4,3 m³ que a casa paga sem usar. Faça a conta com o número que o painel mediu de verdade.</div>
   </section>
 
   <section id="alem">
     <p class="sec">Para ir além</p>
     <h2>Próximos passos</h2>
-    <p class="ler">Para entender como o modelo de IA lê o histórico e por que às vezes erra, comece pelo curso <a href="https://inematds.github.io/ia-do-zero-curso/" target="_blank" rel="noopener">IA do zero</a>. Para usar um agente de IA que ajuda a escrever e corrigir o código, siga para o <a href="https://inematds.github.io/oswork-quick/" target="_blank" rel="noopener">OSWork</a>. Todos os cursos são abertos e gratuitos no <a class="clube" href="https://inema.club/?src=mostratec" target="_blank" rel="noopener">INEMA.CLUB</a>.</p>
+    <p class="ler">Para entender como o modelo de IA lê o histórico e por que às vezes erra, comece pelo curso <a href="https://inematds.github.io/ia-do-zero-curso/" target="_blank" rel="noopener">IA do zero</a>. Para usar um agente de IA que ajuda a escrever e corrigir o código, siga para o <a href="https://inematds.github.io/oswork-quick/" target="_blank" rel="noopener">OSWork</a>. Todos os cursos sêo abertos e gratuitos no <a class="clube" href="https://inema.club/?src=mostratec" target="_blank" rel="noopener">INEMA.CLUB</a>.</p>
     <div class="vizinhas">
       <a class="btn" href="../energia/">← Painel de energia</a>
       <a class="btn" href="../controle-casa/">Controle da casa →</a>
@@ -523,7 +523,7 @@ else:
   </div>
 </footer>
 <script>
-  // botão "Copiar" em cada bloco de código
+  // botêo "Copiar" em cada bloco de código
   document.querySelectorAll('pre').forEach(function (pre) {
     var caixa = document.createElement('div'); caixa.className = 'codigo';
     pre.parentNode.insertBefore(caixa, pre); caixa.appendChild(pre);

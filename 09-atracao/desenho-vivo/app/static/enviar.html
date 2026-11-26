@@ -31,7 +31,7 @@
     <p class="lead">Desenhe um personagem com braços e pernas, tire uma foto <b>só do papel</b> e mande aqui. Em menos de um minuto ele aparece andando, pulando e dançando na TV do estande e neste celular.</p>
   </section>
 
-  <div class="alerta"><b>Antes de enviar:</b> o desenho aparece <b>em público, na TV do estande</b>, depois que a equipe aprova. Não escreva seu nome no papel e não fotografe pessoas. Uma IA (Agnes ou Codex) faz uma <b>versão filme</b> do personagem: para isso a foto do papel é enviada a esse serviço. Tudo é <b>apagado no fim do dia</b> (no máximo em 24 horas). Não pedimos nome, e-mail nem telefone.</div>
+  <div class="alerta"><b>Antes de enviar:</b> o desenho aparece <b>em público, na TV do estande</b>, depois que a equipe aprova. Nêo escreva seu nome no papel e nêo fotografe pessoas. Uma IA (Agnes ou Codex) faz uma <b>versêo filme</b> do personagem: para isso a foto do papel é enviada a esse serviço. Tudo é <b>apagado no fim do dia</b> (no máximo em 24 horas). Nêo pedimos nome, e-mail nem telefone.</div>
 
   <form class="form" id="form">
     <label class="foto" id="area">
@@ -40,7 +40,7 @@
       <input type="file" name="foto" id="foto" accept="image/jpeg,image/png,image/webp" capture="environment" required>
     </label>
     <label class="campo">Apelido (opcional)
-      <input type="text" name="apelido" maxlength="20" autocomplete="off" placeholder="ex.: Robô Trovão">
+      <input type="text" name="apelido" maxlength="20" autocomplete="off" placeholder="ex.: Robô Trovêo">
       <small>Aparece embaixo do desenho na TV. Use um apelido, nunca seu nome completo.</small>
     </label>
     <label class="aceite"><input type="checkbox" name="aceite" value="1" required> Entendi que o desenho aparece na TV do estande e é apagado no fim do dia.</label>
@@ -53,7 +53,7 @@
     <p class="sec">Dicas</p>
     <h2>Para dar certo</h2>
     <ol class="passos">
-      <li><b>Corpo inteiro e tudo ligado.</b> De frente, como um boneco em pé, com braços e pernas afastados do corpo. A cabeça, os braços e as pernas encostam no corpo: parte solta pode sumir na animação.</li>
+      <li><b>Corpo inteiro e tudo ligado.</b> De frente, como um boneco em pé, com braços e pernas afastados do corpo. A cabeça, os braços e as pernas encostam no corpo: parte solta pode sumir na animaçêo.</li>
       <li><b>Traço forte.</b> Canetinha escura no contorno. Lápis fraco some na foto.</li>
       <li><b>Só o papel.</b> Folha branca, sem outros desenhos em volta, foto de cima.</li>
     </ol>
@@ -78,7 +78,7 @@ f.addEventListener('submit', async (e) => {
   try {
     const r = await fetch('/api/enviar', {method: 'POST', body: new FormData(f)});
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.erro || 'Não deu certo. Tente de novo.');
+    if (!r.ok) throw new Error(j.erro || 'Nêo deu certo. Tente de novo.');
     b.textContent = 'Desenho enviado!'; msg.style.color = 'var(--ok,#4ade80)'; msg.textContent = 'Enviado! Voltando para a lista de desenhos...';
     setTimeout(() => { location.href = '/galeria?enviado=' + encodeURIComponent(j.id); }, 1200);
   } catch (err) {

@@ -10,9 +10,9 @@
   html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
   html,body { margin:0; background:#7ccf5a; color:var(--texto);
               touch-action:pan-y; user-select:none; -webkit-user-select:none; font-family:system-ui,-apple-system,"Segoe UI",sans-serif }
-  /* só o canvas trava o gesto: arrastar nos canteiros não rola a página */
+  /* só o canvas trava o gesto: arrastar nos canteiros nêo rola a página */
   #c { display:block; position:fixed; inset:0; width:100vw; height:100vh; touch-action:none }
-  /* ---- barra do topo (moedas, nível, missão, celeiro) ---- */
+  /* ---- barra do topo (moedas, nível, missêo, celeiro) ---- */
   #topo { position:fixed; top:8px; left:8px; right:8px; display:flex; flex-wrap:wrap; gap:6px; align-items:stretch; z-index:2 }
   .chip { background:rgba(12,12,16,.82); border:2px solid var(--preto); border-radius:12px; padding:5px 10px;
           font-weight:800; font-size:clamp(13px,1.9vw,17px); display:flex; align-items:center; gap:6px; white-space:nowrap }
@@ -117,11 +117,11 @@
 
 <script>
 /* =====================================================================
-   VIDA NA FAZENDA — Fábrica de Jogos INEMA (versão 0.2.0)
+   VIDA NA FAZENDA — Fábrica de Jogos INEMA (versêo 0.2.0)
    ---------------------------------------------------------------------
-   QUER CRIAR A SUA VERSÃO? Comece mudando os valores do CONFIG abaixo.
+   QUER CRIAR A SUA VERSêO? Comece mudando os valores do CONFIG abaixo.
    Salve o arquivo e abra de novo no navegador para ver o efeito.
-   Depois, peça para uma IA: "neste jogo, adicione uma ovelha que dá lã..."
+   Depois, peça para uma IA: "neste jogo, adicione uma ovelha que dá lê..."
    ===================================================================== */
 const CONFIG = {
   titulo: "Vida na Fazenda",
@@ -159,7 +159,7 @@ const CONFIG = {
     ovo:     { nome: "Ovo",     emoji: "🥚", venda: 6,  xp: 2 },
     leite:   { nome: "Leite",   emoji: "🥛", venda: 12, xp: 3 },
     mel:     { nome: "Mel",     emoji: "🍯", venda: 18, xp: 4 },
-    pao:     { nome: "Pão",     emoji: "🍞", venda: 25, xp: 8 },
+    pao:     { nome: "Pêo",     emoji: "🍞", venda: 25, xp: 8 },
     sorvete: { nome: "Sorvete", emoji: "🍦", venda: 45, xp: 12 },
   },
 
@@ -176,22 +176,22 @@ const CONFIG = {
   ],
   xpExtraPorNivel: 180,        // depois do último nível da lista, cada nível novo pede mais isto de XP
   bonusVendaPorNivel: 0.05,    // +5% no preço de venda a cada nível
-  reservaIngredientes: 2,      // o caminhão deixa no celeiro até 2 de cada ingrediente das suas máquinas
-  caminhaoVolta: 1.6,          // segundos que o caminhão leva para ir à feira e voltar
+  reservaIngredientes: 2,      // o caminhêo deixa no celeiro até 2 de cada ingrediente das suas máquinas
+  caminhaoVolta: 1.6,          // segundos que o caminhêo leva para ir à feira e voltar
 
   // MISSÕES em ordem. Tipos: plantar, colher, coletar (de animal), produzir (máquina),
   // vender (item ou "qualquer"), comprar (animal, máquina ou "robo"), ganhar (moedas).
-  // Quando a lista acaba (ou a próxima ainda não dá), o jogo inventa missões sozinho.
+  // Quando a lista acaba (ou a próxima ainda nêo dá), o jogo inventa missões sozinho.
   missoes: [
     { tipo: "plantar",  item: "cenoura",  qtd: 4,   texto: "Plante 4 cenouras",          moedas: 5,  xp: 5 },
     { tipo: "colher",   item: "cenoura",  qtd: 5,   texto: "Colha 5 cenouras",           moedas: 8,  xp: 6 },
-    { tipo: "vender",   item: "qualquer", qtd: 5,   texto: "Venda 5 itens no caminhão",  moedas: 10, xp: 6 },
+    { tipo: "vender",   item: "qualquer", qtd: 5,   texto: "Venda 5 itens no caminhêo",  moedas: 10, xp: 6 },
     { tipo: "comprar",  item: "galinha",  qtd: 1,   texto: "Compre uma galinha",         moedas: 10, xp: 8 },
     { tipo: "colher",   item: "trigo",    qtd: 3,   texto: "Colha 3 trigos",             moedas: 10, xp: 8 },
     { tipo: "coletar",  item: "ovo",      qtd: 2,   texto: "Pegue 2 ovos da galinha",    moedas: 10, xp: 8 },
     { tipo: "comprar",  item: "padaria",  qtd: 1,   texto: "Compre a padaria",           moedas: 15, xp: 10 },
-    { tipo: "produzir", item: "pao",      qtd: 1,   texto: "Asse 1 pão",                 moedas: 15, xp: 10 },
-    { tipo: "vender",   item: "pao",      qtd: 1,   texto: "Venda 1 pão",                moedas: 15, xp: 10 },
+    { tipo: "produzir", item: "pao",      qtd: 1,   texto: "Asse 1 pêo",                 moedas: 15, xp: 10 },
+    { tipo: "vender",   item: "pao",      qtd: 1,   texto: "Venda 1 pêo",                moedas: 15, xp: 10 },
     { tipo: "colher",   item: "milho",    qtd: 4,   texto: "Colha 4 milhos",             moedas: 15, xp: 12 },
     { tipo: "comprar",  item: "vaca",     qtd: 1,   texto: "Compre uma vaca",            moedas: 20, xp: 12 },
     { tipo: "colher",   item: "morango",  qtd: 3,   texto: "Colha 3 morangos",           moedas: 20, xp: 12 },
@@ -211,7 +211,7 @@ const CONFIG = {
 /* ===================== daqui para baixo é o motor ===================== */
 
 const VERSAO = "0.2.0";
-// guarda o HTML original agora, antes de o jogo mexer na página (é ele que o botão "Baixar" entrega)
+// guarda o HTML original agora, antes de o jogo mexer na página (é ele que o botêo "Baixar" entrega)
 const FONTE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML;
 const cv = document.getElementById("c"), ctx = cv.getContext("2d");
 const $ = id => document.getElementById(id);
@@ -334,7 +334,7 @@ function acaoCanteiro(i, deslizando = false, porRobo = false) {
     if (porRobo) return false;
     const s = SEMENTE[seleciona];
     if (s.nivel > estado.nivel) { aviso(`🔒 ${s.nome} chega no nível ${s.nivel}`); return false; }
-    if (estado.moedas < s.preco) { if (!deslizando) aviso("Sem moedas: venda no caminhão! 🚚"); return false; }
+    if (estado.moedas < s.preco) { if (!deslizando) aviso("Sem moedas: venda no caminhêo! 🚚"); return false; }
     estado.moedas -= s.preco; c.s = s.id; c.t = 0;
     poeira(cx, cy + 10, "#7a4426", 8); somPlantar();
     evento("plantar", s.id, 1);
@@ -400,7 +400,7 @@ function acaoMaquina(id, porRobo = false) {
 }
 
 function vender() {
-  if (caminhao.anim > 0) { aviso("O caminhão já volta! 🚚"); return false; }
+  if (caminhao.anim > 0) { aviso("O caminhêo já volta! 🚚"); return false; }
   // ingredientes das máquinas que você tem ficam guardados (até "reservaIngredientes")
   const guarda = {};
   for (const id in estado.maquinas) for (const k in MAQUINA[id].receita) guarda[k] = CONFIG.reservaIngredientes;
@@ -440,7 +440,7 @@ function missaoAleatoria() {
   const sem = CONFIG.sementes.filter(s => s.nivel <= n);
   const s = sem[rndInt(Math.max(0, sem.length - 3), sem.length - 1)], q = s.id === "abobora" ? 2 : rndInt(3, 6);
   op.push({ tipo: "colher", item: s.id, qtd: q, texto: `Colha ${q} × ${s.emoji} ${s.nome}` });
-  const v = rndInt(6, 12); op.push({ tipo: "vender", item: "qualquer", qtd: v, texto: `Venda ${v} itens no caminhão` });
+  const v = rndInt(6, 12); op.push({ tipo: "vender", item: "qualquer", qtd: v, texto: `Venda ${v} itens no caminhêo` });
   const g = 60 + n * 30; op.push({ tipo: "ganhar", item: null, qtd: g, texto: `Ganhe ${g} moedas vendendo` });
   for (const a of CONFIG.animais) if (estado.animais[a.id]) { const k = rndInt(2, 3); op.push({ tipo: "coletar", item: a.produto, qtd: k, texto: `Pegue ${k} × ${item(a.produto).emoji} ${item(a.produto).nome}` }); }
   for (const m of CONFIG.maquinas) if (estado.maquinas[m.id]) { const k = rndInt(1, 2); op.push({ tipo: "produzir", item: m.produto, qtd: k, texto: `Faça ${k} × ${item(m.produto).emoji} ${item(m.produto).nome}` }); }
@@ -467,9 +467,9 @@ function evento(tipo, id, q) {
     m.feita = true; estado.missoesFeitas++;
     if (m.seq !== undefined) estado.seqFeitas.push(m.seq);
     estado.moedas += m.moedas;
-    aviso(`✅ Missão cumprida! +${m.moedas} 🪙  +${m.xp} XP`);
+    aviso(`✅ Missêo cumprida! +${m.moedas} 🪙  +${m.xp} XP`);
     confete(LW / 2, 60, 50); somFesta();
-    estado.proximaMissao = 1.2;  // próxima missão em 1,2 s
+    estado.proximaMissao = 1.2;  // próxima missêo em 1,2 s
     ganhaXp(m.xp);
   }
 }
@@ -579,7 +579,7 @@ function layout() {
   if (cena.w > cena.h * 1.15) {                // tela deitada: canteiros à esquerda, resto à direita
     const wc = cena.w * 0.54;
     grade({ x: cena.x, y: cena.y, w: wc, h: cena.h }, 4, 3, canteiros, gap);
-    // linha 1: animais · linha 2: máquinas + robô · linha 3: caminhão bem largo
+    // linha 1: animais · linha 2: máquinas + robô · linha 3: caminhêo bem largo
     const ex = [extras[0], extras[1], extras[2], extras[4], extras[5], extras[3], { ...extras[6], span: 3 }];
     grade({ x: cena.x + wc + gap * 2, y: cena.y, w: cena.w - wc - gap * 2, h: cena.h }, 3, 3, ex, gap);
   } else {                                      // tela em pé (celular): canteiros em cima, resto embaixo
@@ -733,7 +733,7 @@ function desenhaCanteiro(s, t) {
   if (!DEMO && rodando && cursorVisivel && cursor === s.i) { ctx.strokeStyle = "#FACC15"; ctx.lineWidth = 4; rr(x, y, lado, lado, 16); ctx.stroke(); }
 }
 
-// cartão (cercadinho) onde ficam animais, máquinas, robô e caminhão
+// cartêo (cercadinho) onde ficam animais, máquinas, robô e caminhêo
 function cartao(s, cor) { ctx.fillStyle = cor; rr(s.x, s.y, s.w, s.h, 16); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = CONT(); ctx.stroke(); }
 function rotulo(s, txt) {
   const tam = clamp(s.h * 0.11, 11, 16);
@@ -745,7 +745,7 @@ function etiquetaCompra(s, id, t) {  // "🪙 30" ou "🔒 Nível 4"
   const txt = pode ? `🪙 ${c.preco}` : `🔒 Nível ${c.nivel}`;
   let tam = clamp(s.h * 0.12, 11, 17);
   ctx.font = `900 ${tam}px system-ui`;
-  const cabe = (s.w - 12) / (ctx.measureText(txt).width + 16);   // diminui a letra se o cartão for estreito
+  const cabe = (s.w - 12) / (ctx.measureText(txt).width + 16);   // diminui a letra se o cartêo for estreito
   if (cabe < 1) { tam = Math.max(9, tam * cabe); ctx.font = `900 ${tam}px system-ui`; }
   const w = ctx.measureText(txt).width + 12;
   const esc = pode && tem ? 1 + Math.sin(t * 6) * 0.06 : 1;
@@ -754,7 +754,7 @@ function etiquetaCompra(s, id, t) {  // "🪙 30" ou "🔒 Nível 4"
   ctx.lineWidth = 2.5; ctx.strokeStyle = CONT(); ctx.stroke();
   ctx.fillStyle = "#1c1917"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, 0, 1); ctx.restore();
 }
-function bolha(x, y, id, tam, t) {  // balão com produto pronto
+function bolha(x, y, id, tam, t) {  // balêo com produto pronto
   const p = Math.sin(t * 6) * 3;
   circ(x, y + p, tam * 0.62, "#fff", 3);
   desenhaItem(id, x, y + p, tam * 0.85);
@@ -858,10 +858,10 @@ function desenhaRoboCasa(s, t) {
 }
 function desenhaCaminhao(s, t) {
   cartao(s, "#bae6fd");
-  // o cartão tem 3 faixas: texto "Toque para VENDER" em cima, caminhão no meio, nome embaixo
+  // o cartêo tem 3 faixas: texto "Toque para VENDER" em cima, caminhêo no meio, nome embaixo
   // (assim os caixotes nunca ficam por cima do texto, nem no celular)
   const tamT = clamp(s.h * 0.12, 12, 18), tamR = clamp(s.h * 0.11, 11, 16);
-  const y0 = s.y + tamT * 2 + 4, y1 = s.y + s.h - tamR * 1.8;   // espaço livre para o caminhão
+  const y0 = s.y + tamT * 2 + 4, y1 = s.y + s.h - tamR * 1.8;   // espaço livre para o caminhêo
   // o desenho vai de -51 (topo dos caixotes) a +28 (rodas) em unidades de "tam/100"
   const tam = Math.max(10, Math.min(s.w * 0.55, (y1 - y0) / 0.8));
   const cy = y0 + tam * 0.51;
@@ -888,7 +888,7 @@ function desenhaCaminhao(s, t) {
   ctx.font = `900 ${tamT}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   ctx.fillStyle = "#1c1917";
   ctx.fillText(n ? "Toque para VENDER 🪙" : "Celeiro vazio", s.x + s.w / 2, s.y + tamT + 4, s.w - 10);
-  rotulo(s, "Caminhão da feira");
+  rotulo(s, "Caminhêo da feira");
   if (n && caminhao.anim === 0) { ctx.strokeStyle = `rgba(250,204,21,${0.5 + Math.sin(t * 6) * 0.5})`; ctx.lineWidth = 4; rr(s.x - 2, s.y - 2, s.w + 4, s.h + 4, 18); ctx.stroke(); }
 }
 
@@ -942,7 +942,7 @@ function atualizaHud(dt) {
   }
   const itens = Object.keys(estado.inv).filter(k => estado.inv[k] > 0);
   poeTexto("celeiro", itens.length ? "<span>📦 Celeiro</span>" + itens.map(k => `<span>${item(k).emoji} ${estado.inv[k]}</span>`).join("")
-                                   : "<span>📦 Celeiro vazio: colha e venda no caminhão</span>");
+                                   : "<span>📦 Celeiro vazio: colha e venda no caminhêo</span>");
 }
 function montaSementes() {
   if (!estado) return;
@@ -1012,7 +1012,7 @@ function decideDemo() {
   // 2) pegar o que estiver pronto
   const prontos = alvosProntos().filter(s => !(robo && robo.alvo === s));
   if (prontos.length) return { slot: prontos[0] };
-  // 3) vender quando o celeiro encher (ou se a missão pede)
+  // 3) vender quando o celeiro encher (ou se a missêo pede)
   const vendeMissao = m && !m.feita && (m.tipo === "vender" || m.tipo === "ganhar") && totalCeleiro() > 0;
   if (caminhao.anim === 0 && (totalCeleiro() >= 6 || vendeMissao || estado.moedas < 3 && totalCeleiro() > 0)) return { slot: slots.find(s => s.tipo === "caminhao") };
   // 4) plantar num canteiro vazio, escolhendo a semente
@@ -1085,24 +1085,24 @@ function telaInicio() {
   let recorde = 0; try { recorde = +localStorage.getItem(CHAVE_RECORDE) || 0; } catch (e) {}
   tela(`<h1>🌻 ${CONFIG.titulo}</h1>
     <p>Toque no <b>canteiro</b> para plantar a semente escolhida embaixo. Quando crescer, toque de novo para <b>colher</b>.
-    Venda no <b>caminhão</b>, compre animais, a padaria e um robô que colhe sozinho!</p>
+    Venda no <b>caminhêo</b>, compre animais, a padaria e um robô que colhe sozinho!</p>
     <p style="font-size:14px"><b>Dica:</b> arraste o dedo por vários canteiros de uma vez.<br>
     PC: <b>1–5</b> escolhem a semente · <b>setas + espaço</b> plantam/colhem · <b>V</b> vende · <b>C</b> pega produtos</p>
     <div class="linha">${save ? `<button class="btn" onclick="novaPartida(true)">▶ Jogar (continuar no nível ${save.nivel})</button>
       <button class="btn sec" onclick="novaPartida(false)">↻ Começar do zero</button>` : `<button class="btn" onclick="novaPartida(false)">▶ Jogar</button>`}
-    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versão</button></div>
+    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versêo</button></div>
     <p style="font-size:12px;color:#888;margin-top:14px">${recorde ? `Seu recorde: nível ${recorde} · ` : ""}Fábrica de Jogos INEMA · v${VERSAO}</p>`);
 }
 function telaCriar() {
   if (rodando && !DEMO) try { localStorage.setItem(CHAVE_SAVE, JSON.stringify(estado)); } catch (e) {}
   rodando = false;
-  tela(`<h1>🛠️ Crie a sua versão</h1>
+  tela(`<h1>🛠️ Crie a sua versêo</h1>
     <p><b>1.</b> Baixe este jogo (é um arquivo só).<br>
     <b>2.</b> Abra o arquivo num editor de texto e mude o <b>CONFIG</b> no topo: sementes, preços, tempo de crescer, animais, missões.<br>
     <b>3.</b> Quer mais? Cole o arquivo numa IA (ChatGPT, Gemini, Claude) e peça, por exemplo:</p>
-    <pre>Neste jogo da fazenda, adicione uma ovelha que dá lã
+    <pre>Neste jogo da fazenda, adicione uma ovelha que dá lê
 a cada 6 segundos e uma máquina de tecelagem:
-lã + algodão = cachecol. Coloque o algodão como
+lê + algodêo = cachecol. Coloque o algodêo como
 semente nova no nível 5. Explique o que você mudou.</pre>
     <div class="linha"><button class="btn" onclick="baixar()">⬇ Baixar o jogo</button>
     <button class="btn sec" onclick="telaInicio()">Voltar</button></div>

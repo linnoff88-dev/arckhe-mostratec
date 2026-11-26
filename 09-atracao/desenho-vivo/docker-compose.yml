@@ -1,6 +1,6 @@
 # Desenho Vivo — "Desenho que ganha vida" (INEMA na MOSTRATEC 2026)
 #
-# Só o motor leve (padrão, roda em qualquer VPS pequena):
+# Só o motor leve (padrêo, roda em qualquer VPS pequena):
 #   OPERADOR_SENHA=... docker compose up -d --build
 # Com o Animated Drawings (precisa de mais CPU/RAM, ver README):
 #   OPERADOR_SENHA=... MOTOR=ad docker compose --profile ad up -d --build
@@ -18,7 +18,7 @@ services:
       RETENCAO_HORAS: ${RETENCAO_HORAS:-24}
       APAGAR_TUDO_AS: ${APAGAR_TUDO_AS:-23:30}
       MAX_MB: ${MAX_MB:-10}
-      ARTE: ${ARTE:-1}                 # versão filme (serviço artista no host, ver README)
+      ARTE: ${ARTE:-1}                 # versêo filme (serviço artista no host, ver README)
       ARTE_TIMEOUT: ${ARTE_TIMEOUT:-300}
       TZ: America/Sao_Paulo
     volumes:
@@ -33,7 +33,7 @@ services:
     build:
       context: ./motor-ad
       args:
-        MAX_JOBS: ${MAX_JOBS:-4}   # VPS com 4 GB: MAX_JOBS=2 (compilação do mmcv)
+        MAX_JOBS: ${MAX_JOBS:-4}   # VPS com 4 GB: MAX_JOBS=2 (compilaçêo do mmcv)
     image: desenho-vivo-motor-ad
     restart: unless-stopped
     mem_limit: ${MOTOR_AD_MEM:-6g}

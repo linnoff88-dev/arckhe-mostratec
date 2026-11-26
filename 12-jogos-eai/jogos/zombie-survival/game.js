@@ -103,7 +103,7 @@ class ZombieSurvivalIdle {
 
     // Input
     this.lastShot = 0;
-    this.resize(); // depois de criar tudo o que o resize usa (revisão MOSTRATEC)
+    this.resize(); // depois de criar tudo o que o resize usa (revisêo MOSTRATEC)
     this.setupInput();
 
     // Start

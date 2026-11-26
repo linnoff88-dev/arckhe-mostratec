@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""DEMO ideia 6 (MOSTRATEC): foto de rosto -> 4 versões "do futuro" em ilustração amigável.
+"""DEMO ideia 6 (MOSTRATEC): foto de rosto -> 4 versões "do futuro" em ilustraçêo amigável.
 
 Motor: Codex pela ASSINATURA (codex exec + image_gen), foto anexada com -i. Nenhuma API paga.
 Uso:
   python3 gerar.py                      # gera os 4 temas
   python3 gerar.py inventor cientista   # só os temas indicados
-  python3 gerar.py --foto outra.jpg     # outra foto (somente com autorização do dono do rosto)
+  python3 gerar.py --foto outra.jpg     # outra foto (somente com autorizaçêo do dono do rosto)
 Saída: trabalho/<tema>/arte.png (bruto) e saida/<NN>-<tema>.png (1024x1024).
 """
 import os, subprocess, sys
@@ -26,21 +26,21 @@ TEMAS = {
 
 
 def prompt(cena):
-    return f'''Use sua ferramenta de geração de imagem (image_gen) para criar UMA imagem quadrada 1:1 e salve o PNG
-como arte.png neste diretório. Não crie nem edite nenhum outro arquivo.
+    return f'''Use sua ferramenta de geraçêo de imagem (image_gen) para criar UMA imagem quadrada 1:1 e salve o PNG
+como arte.png neste diretório. Nêo crie nem edite nenhum outro arquivo.
 
 Referência: a foto anexada é do próprio dono do projeto (autorizado). Use-a como referência do rosto:
 mantenha os traços reconhecíveis — homem por volta de 60 anos, careca com pouco cabelo branco nas laterais,
-barba curta branca, óculos retangulares de armação preta grossa, sorriso amigável.
+barba curta branca, óculos retangulares de armaçêo preta grossa, sorriso amigável.
 
 Cena: retrato de meio corpo dele como {cena}.
 
-Estilo OBRIGATÓRIO: ilustração cartoon 2D de livro infantil / desenho animado, contornos pretos marcados,
+Estilo OBRIGATÓRIO: ilustraçêo cartoon 2D de livro infantil / desenho animado, contornos pretos marcados,
 cores chapadas com sombreado simples (cel shading), proporções levemente caricatas (cabeça um pouco maior),
 pele e roupa SEM textura de foto, fundo desenhado e simplificado. Deve ser óbvio à primeira vista que é um
-desenho, nunca uma foto. NÃO fotorrealista, NÃO 3D realista, NÃO deepfake.
+desenho, nunca uma foto. NêO fotorrealista, NêO 3D realista, NêO deepfake.
 Luz neutra, cores vivas, amarelo #FACC15 como cor de destaque.
-Uma única pessoa, rosto inteiro visível de frente, os dois olhos visíveis, mãos normais ou fora do quadro.
+Uma única pessoa, rosto inteiro visível de frente, os dois olhos visíveis, mêos normais ou fora do quadro.
 SEM texto, SEM letras, SEM números, SEM logotipos, SEM marca d'água.
 Responda só "ok" quando terminar.'''
 

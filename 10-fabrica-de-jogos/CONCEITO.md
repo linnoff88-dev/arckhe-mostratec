@@ -2,11 +2,11 @@
 
 **Objetivo do Nei:** fazer o adolescente **querer criar o próprio jogo** para jogar com os amigos. A feira é só a porta de entrada. O sistema fica online depois e continua puxando a pessoa.
 
-Público: ensino médio. Inspiração: a mecânica do "Roube um Ovo" (ovo → chocar → pet → roubar), sem usar a marca.
+Público: ensino médio. Inspiraçêo: a mecânica do "Roube um Ovo" (ovo → chocar → pet → roubar), sem usar a marca.
 
 ## A ideia em uma linha
 
-**Você joga, gosta, e o próprio jogo te mostra como fazer o seu.** Todo jogo da Fábrica tem o botão **"Criar a minha versão"**.
+**Você joga, gosta, e o próprio jogo te mostra como fazer o seu.** Todo jogo da Fábrica tem o botêo **"Criar a minha versêo"**.
 
 ## O caminho da pessoa (funil)
 
@@ -17,9 +17,9 @@ FEIRA  ovo de plástico com QR
   ↓
 2. JOGAR     "Roube o Ovo" no navegador, com o pet dela, contra robôs; placar e conquistas
   ↓
-3. MUDAR     botão "Criar a minha versão": troca pet, cenário, velocidade, regras — sem código
+3. MUDAR     botêo "Criar a minha versêo": troca pet, cenário, velocidade, regras — sem código
   ↓
-4. CRIAR     com IA: prompts prontos ("cole no ChatGPT/Gemini/Claude e peça: adicione um chefão")
+4. CRIAR     com IA: prompts prontos ("cole no ChatGPT/Gemini/Claude e peça: adicione um chefêo")
   ↓
 5. BAIXAR    o jogo vira UM arquivo .html → abre em qualquer lugar, manda no WhatsApp, publica grátis
   ↓
@@ -30,10 +30,10 @@ Cada etapa é uma **conquista**, igual a um jogo: 🥚 Chocou → 🎮 Jogou →
 
 ## Por que funciona com adolescente
 
-- **Começa jogando, não estudando.** A vontade de criar nasce de "quero que o MEU jogo tenha isso".
+- **Começa jogando, nêo estudando.** A vontade de criar nasce de "quero que o MEU jogo tenha isso".
 - **Resultado em 2 minutos.** Já no passo 3 o jogo é "dele", com o pet e as regras que escolheu.
-- **É para mostrar.** Um arquivo único que roda no celular do amigo. Quem recebe joga e vê o botão "Criar a minha versão": o jogo se espalha sozinho.
-- **IA como ferramenta de criação**, não como mágica: os prompts ensinam a pedir, testar e corrigir.
+- **É para mostrar.** Um arquivo único que roda no celular do amigo. Quem recebe joga e vê o botêo "Criar a minha versêo": o jogo se espalha sozinho.
+- **IA como ferramenta de criaçêo**, nêo como mágica: os prompts ensinam a pedir, testar e corrigir.
 
 ## Como fica no ar (simples e barato)
 
@@ -48,12 +48,12 @@ Cada etapa é uma **conquista**, igual a um jogo: 🥚 Chocou → 🎮 Jogou →
 
 **Privacidade:** sem cadastro, sem nome, sem foto, sem e-mail. Nada de dado pessoal de menor sai do celular.
 
-## O que o pacote "Criar a minha versão" contém
+## O que o pacote "Criar a minha versêo" contém
 
 1. **Editor sem código:** escolher pet, cenário (floresta, espaço, cidade, laboratório), velocidade, quantidade de ovos, regra de roubo.
-2. **10 prompts prontos para IA**, do fácil ao difícil: mudar cores → novo pet → power-up → chefão → modo 2 jogadores.
+2. **10 prompts prontos para IA**, do fácil ao difícil: mudar cores → novo pet → power-up → chefêo → modo 2 jogadores.
 3. **Download** do jogo em um `.html` com o código legível e comentado em português.
-4. **Guia Roblox**: o mesmo jogo explicado em Luau, passo a passo no Roblox Studio com o assistente de IA. Fica na trilha do INEMA.club. Não dá para testar Roblox Studio no Linux daqui, então o guia precisa ser validado num Windows ou Mac.
+4. **Guia Roblox**: o mesmo jogo explicado em Luau, passo a passo no Roblox Studio com o assistente de IA. Fica na trilha do INEMA.club. Nêo dá para testar Roblox Studio no Linux daqui, entêo o guia precisa ser validado num Windows ou Mac.
 
 ## Cronograma até 26/10
 
@@ -61,9 +61,9 @@ Cada etapa é uma **conquista**, igual a um jogo: 🥚 Chocou → 🎮 Jogou →
 |---|---|
 | 17–19 | Jogo base "Roube o Ovo" (canvas, robôs, chocar, pets geram moedas) |
 | 19–20 | Banco de pets + tela do ovo chocando + raridade |
-| 20–22 | Editor "Criar a minha versão" + download em .html |
+| 20–22 | Editor "Criar a minha versêo" + download em .html |
 | 22–23 | 10 prompts de IA testados + página de conquistas |
-| 23–24 | Landing do QR, arte dos ovos, cartão; teste com 3 a 5 adolescentes |
+| 23–24 | Landing do QR, arte dos ovos, cartêo; teste com 3 a 5 adolescentes |
 | 25–26 | Ajustes, congelar, imprimir QRs, montar os ovos |
 | depois | Guia Roblox + trilha INEMA.club; multiplayer online |
 

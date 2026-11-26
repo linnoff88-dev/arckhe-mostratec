@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Controle da casa</title>
-<meta name="description" content="Guia para montar um controle de luz e ventilador com ESP32: botões no celular, horário, sensor de presença PIR e comando em texto com IA. Tudo em 12 V. Peças, ligação, código e ficha de negócio.">
+<meta name="description" content="Guia para montar um controle de luz e ventilador com ESP32: botões no celular, horário, sensor de presença PIR e comando em texto com IA. Tudo em 12 V. Peças, ligaçêo, código e ficha de negócio.">
 <link rel="stylesheet" href="../../assets/pagina.css">
 <style>
   section{scroll-margin-top:70px}
@@ -31,7 +31,7 @@
     <nav class="nav" aria-label="Soluções">
       <a class="capa-link" href="../../">← Mostratec</a>
       <a href="../pet-automatico/">Pet</a>
-      <a href="../irrigacao/">Irrigação</a>
+      <a href="../irrigacao/">Irrigaçêo</a>
       <a href="../nutrientes/">Nutrientes</a>
       <a href="../vigilancia/">Câmera</a>
       <a href="../energia/">Energia</a>
@@ -45,7 +45,7 @@
 
   <div class="hero">
     <img class="foto-topo" src="../img/controle-casa.webp" alt="ESP32 com relé e sensor de presença ligando luz e ventilador" width="1280" height="720">
-    <span class="chip">Solução 7 · Controle da casa</span>
+    <span class="chip">Soluçêo 7 · Controle da casa</span>
     <h1>Luz e ventilador que <em>desligam sozinhos</em> quando a sala esvazia</h1>
     <p class="lead">Um ESP32 com dois relés liga e desliga uma luz e um ventilador pelo celular, por horário ou quando alguém entra. Um sensor de presença apaga a luz depois de 10 minutos sem ninguém. Com IA, você manda "desliga tudo da sala" em texto ou por voz.</p>
     <div class="tags"><span class="tag">Kit R$ 70–120</span><span class="tag">Dificuldade: fácil</span><span class="tag">Cargas só em 12 V</span></div>
@@ -54,7 +54,7 @@
       <a class="btn" href="#codigo">Ver o código</a>
     </div>
     <nav class="indice" aria-label="Nesta página">
-      <a class="tag" href="#como">Como funciona</a><a class="tag" href="#pecas">Peças</a><a class="tag" href="#ligacao">Ligação</a><a class="tag" href="#passos">Passo a passo</a><a class="tag" href="#codigo">Código</a><a class="tag" href="#ia">IA</a><a class="tag" href="#teste">Teste</a><a class="tag" href="#negocio">Ficha de negócio</a>
+      <a class="tag" href="#como">Como funciona</a><a class="tag" href="#pecas">Peças</a><a class="tag" href="#ligacao">Ligaçêo</a><a class="tag" href="#passos">Passo a passo</a><a class="tag" href="#codigo">Código</a><a class="tag" href="#ia">IA</a><a class="tag" href="#teste">Teste</a><a class="tag" href="#negocio">Ficha de negócio</a>
     </nav>
   </div>
 
@@ -62,7 +62,7 @@
     <p class="sec">Como funciona</p>
     <h2>Três jeitos de ligar, um jeito de desligar</h2>
     <figure class="fig">
-      <svg viewBox="0 0 400 392" role="img" aria-label="Fluxo do controle: botão no celular, horário e sensor de presença chegam ao ESP32, que aciona os relés da luz e do ventilador">
+      <svg viewBox="0 0 400 392" role="img" aria-label="Fluxo do controle: botêo no celular, horário e sensor de presença chegam ao ESP32, que aciona os relés da luz e do ventilador">
         <g fill="none" stroke="var(--line)" stroke-width="2">
           <rect x="10" y="10" width="120" height="74" rx="12"/>
           <rect x="140" y="10" width="120" height="74" rx="12"/>
@@ -97,7 +97,7 @@
           <text x="200" y="370">tudo em 12 V, com fonte pronta</text>
         </g>
       </svg>
-      <figcaption>O horário vem da internet (NTP), então o ESP32 não precisa de relógio. Os 10 minutos e as 22 h são pontos de partida: ajuste depois dos testes.</figcaption>
+      <figcaption>O horário vem da internet (NTP), entêo o ESP32 nêo precisa de relógio. Os 10 minutos e as 22 h sêo pontos de partida: ajuste depois dos testes.</figcaption>
     </figure>
     <p class="ler">O ESP32 cria uma página com botões que abre no celular, na mesma rede Wi-Fi. Cada relé é uma chave controlada pelo ESP32: fecha o contato e a fita de LED ou o ventilador liga. O sensor PIR percebe o calor de uma pessoa se mexendo. Enquanto houver movimento, a luz fica acesa; depois de 10 minutos parados, ela apaga. Às 22 h, tudo desliga, mesmo que alguém tenha esquecido.</p>
   </section>
@@ -119,14 +119,14 @@
         <tr><td><b>Total</b></td><td></td><td><b>R$ 75–120</b></td></tr>
       </tbody>
     </table></div>
-    <p class="ler" style="color:var(--mut);font-size:15px">Preços aproximados de loja online brasileira em outubro de 2026, a conferir antes de comprar. Não inclui caixa de acabamento.</p>
+    <p class="ler" style="color:var(--mut);font-size:15px">Preços aproximados de loja online brasileira em outubro de 2026, a conferir antes de comprar. Nêo inclui caixa de acabamento.</p>
   </section>
 
   <section id="ligacao">
-    <p class="sec">Ligação</p>
+    <p class="sec">Ligaçêo</p>
     <h2>O circuito, pino por pino</h2>
     <figure class="fig">
-      <svg viewBox="0 0 400 530" role="img" aria-label="Diagrama de ligação: GPIO 26 no IN1 do relé, GPIO 25 no IN2, GPIO 27 na saída do PIR; a fonte de 12 V passa pelos contatos dos relés até a fita de LED e o cooler">
+      <svg viewBox="0 0 400 530" role="img" aria-label="Diagrama de ligaçêo: GPIO 26 no IN1 do relé, GPIO 25 no IN2, GPIO 27 na saída do PIR; a fonte de 12 V passa pelos contatos dos relés até a fita de LED e o cooler">
         <!-- ESP32 -->
         <rect x="8" y="20" width="124" height="270" rx="10" fill="var(--card)" stroke="var(--amb)" stroke-width="2"/>
         <text x="70" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="18" fill="var(--txt)">ESP32</text>
@@ -195,7 +195,7 @@
         <tr><td><b>Fita e cooler</b></td><td>+ e −</td><td>Nada no ESP32: só nos contatos COM/NO dos relés e na fonte 12 V</td></tr>
       </tbody>
     </table></div>
-    <div class="dica"><b>Por que não os pinos 0, 2, 12 e 15?</b> Eles decidem como o ESP32 liga. Um relé neles pode clicar sozinho no boot ou travar a placa. O 25, o 26 e o 27 não têm esse problema.</div>
+    <div class="dica"><b>Por que nêo os pinos 0, 2, 12 e 15?</b> Eles decidem como o ESP32 liga. Um relé neles pode clicar sozinho no boot ou travar a placa. O 25, o 26 e o 27 nêo têm esse problema.</div>
   </section>
 
   <section id="passos">
@@ -203,11 +203,11 @@
     <h2>Do pacote ao primeiro clique</h2>
     <figure class="ilu"><img src="../img/controle-casa-montagem.webp" alt="Montagem do projeto" width="1280" height="720" loading="lazy"><figcaption>Montagem: primeiro na bancada, depois no lugar de verdade.</figcaption></figure>
     <ol class="passos">
-      <li><b>Prepare a Arduino IDE.</b> Instale a Arduino IDE 2 e, em Gerenciador de Placas, instale "esp32" (Espressif). Este projeto não precisa de biblioteca extra: <code>WiFi</code>, <code>WebServer</code> e o relógio já vêm com a placa.</li>
-      <li><b>Teste a placa sozinha.</b> Escolha "ESP32 Dev Module" e a porta, e grave o exemplo Blink. Se não gravar, segure o botão BOOT quando aparecer "Connecting...".</li>
+      <li><b>Prepare a Arduino IDE.</b> Instale a Arduino IDE 2 e, em Gerenciador de Placas, instale "esp32" (Espressif). Este projeto nêo precisa de biblioteca extra: <code>WiFi</code>, <code>WebServer</code> e o relógio já vêm com a placa.</li>
+      <li><b>Teste a placa sozinha.</b> Escolha "ESP32 Dev Module" e a porta, e grave o exemplo Blink. Se nêo gravar, segure o botêo BOOT quando aparecer "Connecting...".</li>
       <li><b>Ligue o relé, sem as cargas.</b> Siga a tabela. Grave o código e aperte os botões no painel: o LED de cada canal do relé acende e você ouve o clique.</li>
       <li><b>Ligue o PIR.</b> Gire o trimpot de tempo (Tx) todo para a esquerda, o mínimo, e deixe o jumper em H. Espere 1 minuto depois de ligar: é o tempo de o sensor estabilizar.</li>
-      <li><b>Ligue as cargas de 12 V.</b> Fonte desligada da tomada. Faça a ligação do desenho de baixo, confira o + e o − e só então ligue a fonte.</li>
+      <li><b>Ligue as cargas de 12 V.</b> Fonte desligada da tomada. Faça a ligaçêo do desenho de baixo, confira o + e o − e só entêo ligue a fonte.</li>
       <li><b>Abra o painel.</b> O Monitor Serial (115200) mostra o IP (ex.: 192.168.0.50). Digite no navegador do celular, na mesma rede Wi-Fi.</li>
       <li><b>Teste o horário.</b> Troque <code>HORA_DESLIGA</code> para a hora atual + 1 minuto, grave e veja tudo desligar sozinho. Depois volte para 22.</li>
     </ol>
@@ -216,7 +216,7 @@
   <section id="codigo">
     <p class="sec">Código</p>
     <h2>Arduino IDE para ESP32</h2>
-    <p class="ler">Troque o nome e a senha da rede e grave. No painel, cada canal tem um botão liga e um desliga. O canal 0 quer dizer "todos".</p>
+    <p class="ler">Troque o nome e a senha da rede e grave. No painel, cada canal tem um botêo liga e um desliga. O canal 0 quer dizer "todos".</p>
 <pre><code>// Controle da casa — ESP32, Arduino IDE
 // Sem bibliotecas extras.
 #include &lt;WiFi.h&gt;
@@ -356,7 +356,7 @@ void loop() {
     diaDesligou = t.tm_mday;
   }
 }</code></pre>
-    <div class="dica"><b>Versão 1 tem um furo de propósito.</b> Depois das 22 h, se alguém passar na frente do PIR, a luz acende de novo. Na versão 2, faça a presença só valer entre 6 h e 22 h. É um bom primeiro ajuste para anotar no caderno de testes.</div>
+    <div class="dica"><b>Versêo 1 tem um furo de propósito.</b> Depois das 22 h, se alguém passar na frente do PIR, a luz acende de novo. Na versêo 2, faça a presença só valer entre 6 h e 22 h. É um bom primeiro ajuste para anotar no caderno de testes.</div>
   </section>
 
   <section id="ia">
@@ -367,7 +367,7 @@ void loop() {
       <div class="card"><h3>Comando por voz</h3><p>Use o ditado do teclado do celular ou do computador: a fala vira texto e o resto é igual ao comando em texto.</p></div>
       <div class="card"><h3>Lista fechada de ações</h3><p>A IA só sugere. O script confere se a resposta é "liga" ou "desliga" e se o canal existe. Qualquer outra coisa é recusada.</p></div>
     </div>
-    <p class="ler">Script em Python, rodando no computador na mesma rede. Na versão 1, você mesmo cola o pedido no chat da IA e cola a resposta de volta. Funciona sem chave nenhuma.</p>
+    <p class="ler">Script em Python, rodando no computador na mesma rede. Na versêo 1, você mesmo cola o pedido no chat da IA e cola a resposta de volta. Funciona sem chave nenhuma.</p>
 <pre><code># comando.py — frase em português vira
 # comando para o ESP32
 import json, urllib.request
@@ -379,9 +379,9 @@ CANAIS = {0: "todos", 1: "luz da sala",
 ACOES = {"liga", "desliga"}
 
 def perguntar_ia(prompt):
-    # Versão 1: cole o prompt no chat da IA
+    # Versêo 1: cole o prompt no chat da IA
     # e cole aqui a resposta.
-    # Versão 2: troque pela biblioteca do
+    # Versêo 2: troque pela biblioteca do
     # serviço que você usa, com a SUA chave
     # numa variável de ambiente (nunca no
     # código), ou por um modelo local no PC.
@@ -410,7 +410,7 @@ if a in ACOES and c in CANAIS:
     print("Feito:", a, CANAIS[c])
 else:
     print("Comando recusado:", resposta)</code></pre>
-    <div class="alerta"><b>Chave de IA é como senha.</b> Nunca escreva a chave dentro do código do ESP32 nem em arquivo que vai para o GitHub. Guarde numa variável de ambiente do computador e siga a documentação do serviço que você escolheu.</div>
+    <div class="alerta"><b>Chave de IA é como senha.</b> Nunca escreva a chave dentro do código do ESP32 nem em arquivo que vai para o GitHub. Guarde numa variável de ambiente do computador e siga a documentaçêo do serviço que você escolheu.</div>
   </section>
 
   <section id="teste">
@@ -419,25 +419,25 @@ else:
     <div class="teste"><b>Checklist</b>
       <ul>
         <li>Ao ligar a placa, nenhum relé clica sozinho.</li>
-        <li>Cada botão do painel liga e desliga o canal certo; "Desligar tudo" apaga os dois.</li>
-        <li>Passando a mão na frente do PIR, a luz acende; parado por 10 min, apaga.</li>
-        <li>Com <code>HORA_DESLIGA</code> na hora atual, tudo desliga e não volta a desligar no mesmo dia.</li>
+        <li>Cada botêo do painel liga e desliga o canal certo; "Desligar tudo" apaga os dois.</li>
+        <li>Passando a mêo na frente do PIR, a luz acende; parado por 10 min, apaga.</li>
+        <li>Com <code>HORA_DESLIGA</code> na hora atual, tudo desliga e nêo volta a desligar no mesmo dia.</li>
         <li>O script de IA recusa uma resposta inventada, como canal 5 ou "pisca".</li>
       </ul>
     </div>
     <div class="tabela"><table>
       <thead><tr><th>Erro comum</th><th>Causa provável</th><th>Como resolver</th></tr></thead>
       <tbody>
-        <tr><td><b>Relé fica ligado direto</b></td><td>Relé liga com HIGH, não com LOW</td><td>Troque <code>LIGA</code> e <code>DESLIGA</code> no código</td></tr>
-        <tr><td><b>Relé não clica, só o LED acende fraco</b></td><td>Módulo não aceita sinal de 3,3 V</td><td>Use um módulo que aceite 3,3 V, ou com jumper de nível alto/baixo</td></tr>
+        <tr><td><b>Relé fica ligado direto</b></td><td>Relé liga com HIGH, nêo com LOW</td><td>Troque <code>LIGA</code> e <code>DESLIGA</code> no código</td></tr>
+        <tr><td><b>Relé nêo clica, só o LED acende fraco</b></td><td>Módulo nêo aceita sinal de 3,3 V</td><td>Use um módulo que aceite 3,3 V, ou com jumper de nível alto/baixo</td></tr>
         <tr><td><b>Luz acende sozinha toda hora</b></td><td>PIR aquecendo, sensível demais ou mirando janela e ar-condicionado</td><td>Espere 1 min ao ligar, baixe o trimpot de sensibilidade (Sx) e mude a mira</td></tr>
-        <tr><td><b>Desligar às 22 h não funciona</b></td><td>Sem internet, o relógio não acerta</td><td>Confira o Wi-Fi; imprima a hora no Monitor Serial com <code>Serial.println(&amp;t, "%H:%M")</code></td></tr>
-        <tr><td><b>Cooler não gira</b></td><td>+ e − invertidos ou fio no NC em vez do NO</td><td>Confira as cores e use o borne NO de cada relé</td></tr>
+        <tr><td><b>Desligar às 22 h nêo funciona</b></td><td>Sem internet, o relógio nêo acerta</td><td>Confira o Wi-Fi; imprima a hora no Monitor Serial com <code>Serial.println(&amp;t, "%H:%M")</code></td></tr>
+        <tr><td><b>Cooler nêo gira</b></td><td>+ e − invertidos ou fio no NC em vez do NO</td><td>Confira as cores e use o borne NO de cada relé</td></tr>
       </tbody>
     </table></div>
     <p class="ler"><b>Caderno de testes.</b> Cada vez que mudar alguma coisa, anote numa linha. Depois de uma semana na sala, você sabe quantas horas a luz ficaria acesa à toa, e isso vira argumento de venda.</p>
     <div class="tabela"><table>
-      <thead><tr><th>Data</th><th>Versão</th><th>O que mudou</th><th>Resultado</th></tr></thead>
+      <thead><tr><th>Data</th><th>Versêo</th><th>O que mudou</th><th>Resultado</th></tr></thead>
       <tbody>
         <tr><td>20/10</td><td><b>v1</b></td><td>Botões, PIR com 10 min, desliga às 22 h</td><td>Luz acendeu às 23 h quando o gato passou</td></tr>
         <tr><td>21/10</td><td><b>v2</b></td><td>Presença só vale entre 6 h e 22 h</td><td>Noite toda apagada</td></tr>
@@ -448,8 +448,8 @@ else:
 
   <section id="seguranca">
     <p class="sec">Segurança</p>
-    <h2>Tomada não entra no kit</h2>
-    <div class="alerta"><b>No kit, só 12 V.</b> Relé ligado em lâmpada ou aparelho de tomada (127/220 V), em portão eletrônico ou dentro do quadro de energia: só um eletricista ou adulto responsável faz, com a energia desligada e tudo em caixa fechada. Módulo de relé barato não é feito para carga alta, como chuveiro, aquecedor ou ar-condicionado. Desligue a fonte de 12 V da tomada antes de mexer nos fios.</div>
+    <h2>Tomada nêo entra no kit</h2>
+    <div class="alerta"><b>No kit, só 12 V.</b> Relé ligado em lâmpada ou aparelho de tomada (127/220 V), em portêo eletrônico ou dentro do quadro de energia: só um eletricista ou adulto responsável faz, com a energia desligada e tudo em caixa fechada. Módulo de relé barato nêo é feito para carga alta, como chuveiro, aquecedor ou ar-condicionado. Desligue a fonte de 12 V da tomada antes de mexer nos fios.</div>
   </section>
 
   <section id="negocio">
@@ -460,19 +460,19 @@ else:
       <tbody>
         <tr><td><b>Quem compra</b></td><td>Escola com sala que fica com luz e ventilador ligados depois da aula, pequeno comércio que esquece a vitrine acesa, vizinho que quer apagar a luz da garagem pelo celular</td></tr>
         <tr><td><b>Custo do kit</b></td><td>R$ 70–120 (lista acima, a conferir)</td></tr>
-        <tr><td><b>Preço sugerido</b></td><td>R$ 200–350 o controle montado, testado, em caixa (sugestão)</td></tr>
-        <tr><td><b>Mão de obra</b></td><td>1 a 2 horas para configurar o Wi-Fi, os horários e ensinar o painel. A ligação na rede de 127/220 V é do eletricista do cliente</td></tr>
-        <tr><td><b>Assinatura opcional</b></td><td>R$ 10–25 por mês: ajuste de horários, relatório de horas ligadas e comando por texto (sugestão)</td></tr>
+        <tr><td><b>Preço sugerido</b></td><td>R$ 200–350 o controle montado, testado, em caixa (sugestêo)</td></tr>
+        <tr><td><b>Mêo de obra</b></td><td>1 a 2 horas para configurar o Wi-Fi, os horários e ensinar o painel. A ligaçêo na rede de 127/220 V é do eletricista do cliente</td></tr>
+        <tr><td><b>Assinatura opcional</b></td><td>R$ 10–25 por mês: ajuste de horários, relatório de horas ligadas e comando por texto (sugestêo)</td></tr>
         <tr><td><b>Argumento de economia</b></td><td>Mostre a conta: potência (W) × horas ligadas à toa por dia × 30 ÷ 1000 = kWh no mês; × tarifa da conta de luz do cliente (R$/kWh). Ex.: 400 W × 2 h × 30 = 24 kWh por mês, vezes a tarifa</td></tr>
       </tbody>
     </table></div>
-    <div class="dica"><b>Meça antes de prometer.</b> Deixe o controle uma semana na sala só registrando o PIR, sem desligar nada. As horas sem ninguém com a luz acesa são o número que você mostra ao diretor.</div>
+    <div class="dica"><b>Meça antes de prometer.</b> Deixe o controle uma semana na sala só registrando o PIR, sem desligar nada. As horas sem ninguém com a luz acesa sêo o número que você mostra ao diretor.</div>
   </section>
 
   <section id="alem">
     <p class="sec">Para ir além</p>
     <h2>Próximos passos</h2>
-    <p class="ler">Para entender como o modelo transforma uma frase em comando, comece pelo curso <a href="https://inematds.github.io/ia-do-zero-curso/" target="_blank" rel="noopener">IA do zero</a>. Para usar um agente de IA que ajuda a escrever e corrigir o código, siga para o <a href="https://inematds.github.io/oswork-quick/" target="_blank" rel="noopener">OSWork</a>. Todos os cursos são abertos e gratuitos no <a class="clube" href="https://inema.club/?src=mostratec" target="_blank" rel="noopener">INEMA.CLUB</a>.</p>
+    <p class="ler">Para entender como o modelo transforma uma frase em comando, comece pelo curso <a href="https://inematds.github.io/ia-do-zero-curso/" target="_blank" rel="noopener">IA do zero</a>. Para usar um agente de IA que ajuda a escrever e corrigir o código, siga para o <a href="https://inematds.github.io/oswork-quick/" target="_blank" rel="noopener">OSWork</a>. Todos os cursos sêo abertos e gratuitos no <a class="clube" href="https://inema.club/?src=mostratec" target="_blank" rel="noopener">INEMA.CLUB</a>.</p>
     <div class="vizinhas">
       <a class="btn" href="../agua/">← Painel de água</a>
       <a class="btn" href="../">Todas as soluções →</a>
@@ -487,7 +487,7 @@ else:
   </div>
 </footer>
 <script>
-  // botão "Copiar" em cada bloco de código
+  // botêo "Copiar" em cada bloco de código
   document.querySelectorAll('pre').forEach(function (pre) {
     var caixa = document.createElement('div'); caixa.className = 'codigo';
     pre.parentNode.insertBefore(caixa, pre); caixa.appendChild(pre);

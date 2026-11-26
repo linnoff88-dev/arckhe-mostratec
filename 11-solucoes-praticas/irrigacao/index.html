@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Irrigação inteligente</title>
-<meta name="description" content="Guia para montar uma irrigação com ESP32 que rega só quando a terra pede: sensor de umidade capacitivo, DHT22, BH1750, relé e mini bomba 5 V. Peças, ligação, código, IA e ficha de negócio.">
+<title>Irrigaçêo inteligente</title>
+<meta name="description" content="Guia para montar uma irrigaçêo com ESP32 que rega só quando a terra pede: sensor de umidade capacitivo, DHT22, BH1750, relé e mini bomba 5 V. Peças, ligaçêo, código, IA e ficha de negócio.">
 <link rel="stylesheet" href="../../assets/pagina.css">
 <style>
   section{scroll-margin-top:70px}
@@ -31,7 +31,7 @@
     <nav class="nav" aria-label="Soluções">
       <a class="capa-link" href="../../">← Mostratec</a>
       <a href="../pet-automatico/">Pet</a>
-      <a href="../irrigacao/" aria-current="page">Irrigação</a>
+      <a href="../irrigacao/" aria-current="page">Irrigaçêo</a>
       <a href="../nutrientes/">Nutrientes</a>
       <a href="../vigilancia/">Câmera</a>
       <a href="../energia/">Energia</a>
@@ -45,8 +45,8 @@
 
   <div class="hero">
     <img class="foto-topo" src="../img/irrigacao.webp" alt="Sensor de umidade na terra da horta e bomba regando" width="1280" height="720">
-    <span class="chip">Solução 2 · Irrigação</span>
-    <h1>Irrigação que rega <em>só quando a terra pede</em></h1>
+    <span class="chip">Soluçêo 2 · Irrigaçêo</span>
+    <h1>Irrigaçêo que rega <em>só quando a terra pede</em></h1>
     <p class="lead">Um sensor mede a umidade da terra, o ESP32 decide e liga uma mini bomba por alguns segundos. O painel mostra no celular a umidade, a luz e a temperatura. Serve para a horta da escola, a varanda do vizinho e o pequeno produtor.</p>
     <div class="tags"><span class="tag">Kit R$ 100–160</span><span class="tag">Dificuldade: fácil</span><span class="tag">Tudo em 3,3 V e 5 V</span></div>
     <div class="acoes">
@@ -54,7 +54,7 @@
       <a class="btn" href="#codigo">Ver o código</a>
     </div>
     <nav class="indice" aria-label="Nesta página">
-      <a class="tag" href="#como">Como funciona</a><a class="tag" href="#pecas">Peças</a><a class="tag" href="#ligacao">Ligação</a><a class="tag" href="#passos">Passo a passo</a><a class="tag" href="#codigo">Código</a><a class="tag" href="#ia">IA</a><a class="tag" href="#teste">Teste</a><a class="tag" href="#negocio">Ficha de negócio</a>
+      <a class="tag" href="#como">Como funciona</a><a class="tag" href="#pecas">Peças</a><a class="tag" href="#ligacao">Ligaçêo</a><a class="tag" href="#passos">Passo a passo</a><a class="tag" href="#codigo">Código</a><a class="tag" href="#ia">IA</a><a class="tag" href="#teste">Teste</a><a class="tag" href="#negocio">Ficha de negócio</a>
     </nav>
   </div>
 
@@ -62,7 +62,7 @@
     <p class="sec">Como funciona</p>
     <h2>Mede, decide, rega, mostra</h2>
     <figure class="fig">
-      <svg viewBox="0 0 400 400" role="img" aria-label="Fluxo da irrigação: o sensor mede a umidade, o ESP32 compara com o limite, liga a bomba por 5 segundos e espera 30 minutos; o painel mostra tudo no celular">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Fluxo da irrigaçêo: o sensor mede a umidade, o ESP32 compara com o limite, liga a bomba por 5 segundos e espera 30 minutos; o painel mostra tudo no celular">
         <g fill="none" stroke="var(--line)" stroke-width="2">
           <rect x="20" y="10" width="360" height="62" rx="12"/>
           <rect x="20" y="110" width="360" height="82" rx="12"/>
@@ -88,13 +88,13 @@
           <text x="200" y="160">umidade abaixo de 35%?</text>
           <text x="200" y="180">regou há mais de 30 min?</text>
           <text x="105" y="280">bomba liga 5 s</text>
-          <text x="295" y="280">não faz nada</text>
+          <text x="295" y="280">nêo faz nada</text>
           <text x="200" y="384" font-size="15">números e quantas regas</text>
         </g>
       </svg>
-      <figcaption>Os limites (35%, 5 s, 30 min) são pontos de partida. Você ajusta para cada planta depois dos testes.</figcaption>
+      <figcaption>Os limites (35%, 5 s, 30 min) sêo pontos de partida. Você ajusta para cada planta depois dos testes.</figcaption>
     </figure>
-    <p class="ler">O sensor capacitivo devolve um número que cai quando a terra fica molhada. O ESP32 lê esse número a cada 2 segundos e transforma em porcentagem. Se a terra estiver seca e a última rega já tiver acontecido há mais de 30 minutos, ele liga o relé, que liga a bomba. A espera entre regas dá tempo para a água descer até o sensor, senão a bomba encharca o vaso.</p>
+    <p class="ler">O sensor capacitivo devolve um número que cai quando a terra fica molhada. O ESP32 lê esse número a cada 2 segundos e transforma em porcentagem. Se a terra estiver seca e a última rega já tiver acontecido há mais de 30 minutos, ele liga o relé, que liga a bomba. A espera entre regas dá tempo para a água descer até o sensor, senêo a bomba encharca o vaso.</p>
   </section>
 
   <section id="pecas">
@@ -115,14 +115,14 @@
         <tr><td><b>Total</b></td><td></td><td><b>R$ 100–160</b></td></tr>
       </tbody>
     </table></div>
-    <p class="ler" style="color:var(--mut);font-size:15px">Preços aproximados de loja online brasileira em outubro de 2026, a conferir antes de comprar. Não inclui vaso, pote de água nem caixa de acabamento.</p>
+    <p class="ler" style="color:var(--mut);font-size:15px">Preços aproximados de loja online brasileira em outubro de 2026, a conferir antes de comprar. Nêo inclui vaso, pote de água nem caixa de acabamento.</p>
   </section>
 
   <section id="ligacao">
-    <p class="sec">Ligação</p>
+    <p class="sec">Ligaçêo</p>
     <h2>O circuito, pino por pino</h2>
     <figure class="fig">
-      <svg viewBox="0 0 400 560" role="img" aria-label="Diagrama de ligação: GPIO 34 no sinal do sensor de solo, GPIO 4 no DHT22, GPIO 21 e GPIO 22 no BH1750, GPIO 26 no relé; a bomba é ligada pela fonte de 5 V através do contato do relé">
+      <svg viewBox="0 0 400 560" role="img" aria-label="Diagrama de ligaçêo: GPIO 34 no sinal do sensor de solo, GPIO 4 no DHT22, GPIO 21 e GPIO 22 no BH1750, GPIO 26 no relé; a bomba é ligada pela fonte de 5 V através do contato do relé">
         <!-- ESP32 -->
         <rect x="8" y="20" width="124" height="400" rx="10" fill="var(--card)" stroke="var(--amb)" stroke-width="2"/>
         <text x="70" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="18" fill="var(--txt)">ESP32</text>
@@ -182,7 +182,7 @@
           <path d="M63 544v10h274v-10" stroke="var(--mut)"/>
         </g>
       </svg>
-      <figcaption>Fio de cima: + da fonte → COM do relé; NO do relé → + da bomba. Fio de baixo: − da bomba → − da fonte. A bomba não passa pelo ESP32.</figcaption>
+      <figcaption>Fio de cima: + da fonte → COM do relé; NO do relé → + da bomba. Fio de baixo: − da bomba → − da fonte. A bomba nêo passa pelo ESP32.</figcaption>
     </figure>
     <div class="tabela"><table>
       <thead><tr><th>Componente</th><th>Pino do componente</th><th>Liga no ESP32</th></tr></thead>
@@ -202,7 +202,7 @@
     <figure class="ilu"><img src="../img/irrigacao-montagem.webp" alt="Montagem do projeto" width="1280" height="720" loading="lazy"><figcaption>Montagem: primeiro na bancada, depois no lugar de verdade.</figcaption></figure>
     <ol class="passos">
       <li><b>Prepare a Arduino IDE.</b> Instale a Arduino IDE 2, depois em Gerenciador de Placas instale "esp32" (Espressif). Em Bibliotecas, instale "DHT sensor library" e "Adafruit Unified Sensor" (Adafruit) e "BH1750" (Christopher Laws).</li>
-      <li><b>Teste a placa sozinha.</b> Ligue o ESP32 no USB, escolha a placa "ESP32 Dev Module" e a porta, e grave o exemplo Blink. Se não gravar, segure o botão BOOT quando aparecer "Connecting...".</li>
+      <li><b>Teste a placa sozinha.</b> Ligue o ESP32 no USB, escolha a placa "ESP32 Dev Module" e a porta, e grave o exemplo Blink. Se nêo gravar, segure o botêo BOOT quando aparecer "Connecting...".</li>
       <li><b>Ligue os sensores, sem a bomba.</b> Siga a tabela acima. Confira duas vezes: 3V3 nos sensores, nunca o VIN.</li>
       <li><b>Calibre o sensor de solo.</b> Grave o código, abra o Monitor Serial (115200) e anote o valor "bruto" com o sensor no ar (seco) e dentro de um copo d'água até a linha marcada (molhado). Troque os números de <code>SECO</code> e <code>MOLHADO</code>.</li>
       <li><b>Ligue o relé e teste com um LED</b> no lugar da bomba. Quando a terra estiver seca, o relé tem que clicar por 5 segundos.</li>
@@ -215,7 +215,7 @@
     <p class="sec">Código</p>
     <h2>Arduino IDE para ESP32</h2>
     <p class="ler">Troque o nome e a senha da rede, calibre <code>SECO</code> e <code>MOLHADO</code> e grave. O painel atualiza sozinho a cada 5 segundos.</p>
-<pre><code>// Irrigação inteligente — ESP32, Arduino IDE
+<pre><code>// Irrigaçêo inteligente — ESP32, Arduino IDE
 // Bibliotecas: "DHT sensor library" e
 // "Adafruit Unified Sensor" (Adafruit),
 // "BH1750" (Christopher Laws)
@@ -269,7 +269,7 @@ void ler() {
 
 void regar() {
   digitalWrite(PINO_RELE, LIGA);
-  // versão 1: trava 5 s enquanto rega
+  // versêo 1: trava 5 s enquanto rega
   delay(REGA_MS);
   digitalWrite(PINO_RELE, DESLIGA);
   ultimaRega = millis();
@@ -334,11 +334,11 @@ void loop() {
     <p class="sec">A camada de IA</p>
     <h2>O que a IA faz neste projeto</h2>
     <div class="grade">
-      <div class="card"><h3>Não regar antes da chuva</h3><p>O Open-Meteo dá a previsão de graça, sem cadastro. Na versão 2, o ESP32 consulta a chance de chuva das próximas horas e pula a rega se passar de 70%.</p></div>
+      <div class="card"><h3>Nêo regar antes da chuva</h3><p>O Open-Meteo dá a previsêo de graça, sem cadastro. Na versêo 2, o ESP32 consulta a chance de chuva das próximas horas e pula a rega se passar de 70%.</p></div>
       <div class="card"><h3>Pergunte à horta</h3><p>Um script no seu computador lê os dados do ESP32 e manda para um modelo de IA com a sua pergunta: "a planta está recebendo luz suficiente?".</p></div>
       <div class="card"><h3>Foto da folha</h3><p>Tire uma foto e mande a um modelo que entende imagem. Ele sugere "parece falta de água" ou "parece fungo". É um palpite: confirme com o professor de biologia.</p></div>
     </div>
-    <p class="ler">Previsão para Novo Hamburgo (troque latitude e longitude pela sua cidade):</p>
+    <p class="ler">Previsêo para Novo Hamburgo (troque latitude e longitude pela sua cidade):</p>
 <pre><code>https://api.open-meteo.com/v1/forecast?latitude=-29.68&amp;longitude=-51.13&amp;hourly=precipitation_probability&amp;forecast_days=1</code></pre>
     <p class="ler">Script de pergunta, em Python, rodando no computador na mesma rede:</p>
 <pre><code># pergunta.py — roda no computador,
@@ -364,7 +364,7 @@ print(prompt)
 #   com a SUA chave numa variável de
 #   ambiente (nunca escrita no código); ou
 # - rode um modelo local no PC, sem chave.</code></pre>
-    <div class="alerta"><b>Chave de IA é como senha.</b> Nunca escreva a chave dentro do código do ESP32 nem em arquivo que vai para o GitHub. Guarde numa variável de ambiente do computador e siga a documentação do serviço que você escolheu.</div>
+    <div class="alerta"><b>Chave de IA é como senha.</b> Nunca escreva a chave dentro do código do ESP32 nem em arquivo que vai para o GitHub. Guarde numa variável de ambiente do computador e siga a documentaçêo do serviço que você escolheu.</div>
   </section>
 
   <section id="teste">
@@ -376,22 +376,22 @@ print(prompt)
         <li>O relé clica e desliga sozinho depois de 5 s.</li>
         <li>Depois de regar, a bomba espera 30 min mesmo com a terra ainda seca.</li>
         <li>O painel abre no celular e os números mudam quando você sopra no DHT22.</li>
-        <li>Fio da bomba molhado não encosta em nada do ESP32.</li>
+        <li>Fio da bomba molhado nêo encosta em nada do ESP32.</li>
       </ul>
     </div>
     <div class="tabela"><table>
       <thead><tr><th>Erro comum</th><th>Causa provável</th><th>Como resolver</th></tr></thead>
       <tbody>
-        <tr><td><b>Umidade sempre 0% ou 100%</b></td><td><code>SECO</code> e <code>MOLHADO</code> trocados ou sem calibrar</td><td>Refaça a calibração e confira se o seco é o número maior</td></tr>
-        <tr><td><b>Leitura do solo pula muito</b></td><td>Sensor no pino errado (ADC2) ou fio solto</td><td>Use o GPIO 34; faça a média de 10 leituras na versão 2</td></tr>
+        <tr><td><b>Umidade sempre 0% ou 100%</b></td><td><code>SECO</code> e <code>MOLHADO</code> trocados ou sem calibrar</td><td>Refaça a calibraçêo e confira se o seco é o número maior</td></tr>
+        <tr><td><b>Leitura do solo pula muito</b></td><td>Sensor no pino errado (ADC2) ou fio solto</td><td>Use o GPIO 34; faça a média de 10 leituras na versêo 2</td></tr>
         <tr><td><b>DHT22 dá "nan"</b></td><td>Falta o resistor de 10 kΩ ou leitura rápida demais</td><td>Coloque o resistor; o DHT22 só lê a cada 2 s</td></tr>
         <tr><td><b>ESP32 reinicia quando a bomba liga</b></td><td>Bomba puxando energia da placa</td><td>Bomba sempre na fonte separada, pelo contato do relé</td></tr>
-        <tr><td><b>Relé fica ligado direto</b></td><td>Relé liga com HIGH, não com LOW</td><td>Troque <code>LIGA</code> e <code>DESLIGA</code> no código</td></tr>
+        <tr><td><b>Relé fica ligado direto</b></td><td>Relé liga com HIGH, nêo com LOW</td><td>Troque <code>LIGA</code> e <code>DESLIGA</code> no código</td></tr>
       </tbody>
     </table></div>
     <p class="ler"><b>Caderno de testes.</b> Cada vez que mudar alguma coisa, anote numa linha. Depois de uma semana você sabe o limite certo para aquela planta, e isso vira argumento de venda.</p>
     <div class="tabela"><table>
-      <thead><tr><th>Data</th><th>Versão</th><th>O que mudou</th><th>Resultado</th></tr></thead>
+      <thead><tr><th>Data</th><th>Versêo</th><th>O que mudou</th><th>Resultado</th></tr></thead>
       <tbody>
         <tr><td>20/10</td><td><b>v1</b></td><td>Limite 35%, rega 5 s</td><td>Vaso encharcou: regou 3 vezes seguidas</td></tr>
         <tr><td>21/10</td><td><b>v2</b></td><td>Espera de 30 min entre regas</td><td>Uma rega por dia, terra entre 40% e 60%</td></tr>
@@ -408,16 +408,16 @@ print(prompt)
 
   <section id="negocio">
     <p class="sec">Ficha de negócio</p>
-    <h2>Como vender a irrigação</h2>
+    <h2>Como vender a irrigaçêo</h2>
     <figure class="ilu"><img src="../img/irrigacao-uso.webp" alt="Projeto funcionando no dia a dia" width="1280" height="720" loading="lazy"><figcaption>Pronto e em uso: é isso que o cliente compra.</figcaption></figure>
     <div class="tabela"><table>
       <tbody>
         <tr><td><b>Quem compra</b></td><td>Horta escolar (rega nas férias e nos fins de semana), quem tem varanda com vasos, pequeno produtor de hortaliça e floricultura</td></tr>
         <tr><td><b>Custo do kit</b></td><td>R$ 100–160 (lista acima, a conferir)</td></tr>
-        <tr><td><b>Preço sugerido</b></td><td>R$ 250–400 o aparelho montado, testado, em caixa (sugestão)</td></tr>
-        <tr><td><b>Mão de obra</b></td><td>1 a 2 horas para instalar, calibrar com a terra do cliente e ensinar a ler o painel</td></tr>
-        <tr><td><b>Assinatura opcional</b></td><td>R$ 15–30 por mês: ajuste dos limites, previsão do tempo e relatório da semana (sugestão)</td></tr>
-        <tr><td><b>Argumento de economia</b></td><td>Meça: litros por rega = vazão da bomba (L/min) × minutos ligada. Compare uma semana de rega fixa com uma semana de rega pelo sensor e mostre a diferença ao cliente</td></tr>
+        <tr><td><b>Preço sugerido</b></td><td>R$ 250–400 o aparelho montado, testado, em caixa (sugestêo)</td></tr>
+        <tr><td><b>Mêo de obra</b></td><td>1 a 2 horas para instalar, calibrar com a terra do cliente e ensinar a ler o painel</td></tr>
+        <tr><td><b>Assinatura opcional</b></td><td>R$ 15–30 por mês: ajuste dos limites, previsêo do tempo e relatório da semana (sugestêo)</td></tr>
+        <tr><td><b>Argumento de economia</b></td><td>Meça: litros por rega = vazêo da bomba (L/min) × minutos ligada. Compare uma semana de rega fixa com uma semana de rega pelo sensor e mostre a diferença ao cliente</td></tr>
       </tbody>
     </table></div>
     <div class="dica"><b>Mais de um vaso?</b> Um ESP32 lê vários sensores (GPIO 32, 33, 35, 36, 39) e comanda vários relés. Para uma horta escolar inteira, venda por canteiro.</div>
@@ -426,7 +426,7 @@ print(prompt)
   <section id="alem">
     <p class="sec">Para ir além</p>
     <h2>Próximos passos</h2>
-    <p class="ler">Para entender o que o modelo de IA faz com os dados, comece pelo curso <a href="https://inematds.github.io/ia-do-zero-curso/" target="_blank" rel="noopener">IA do zero</a>. Para controlar motores e sensores com mais precisão, siga para <a href="https://inematds.github.io/robot/" target="_blank" rel="noopener">Robótica</a>. Todos os cursos são abertos e gratuitos no <a class="clube" href="https://inema.club/?src=mostratec" target="_blank" rel="noopener">INEMA.CLUB</a>.</p>
+    <p class="ler">Para entender o que o modelo de IA faz com os dados, comece pelo curso <a href="https://inematds.github.io/ia-do-zero-curso/" target="_blank" rel="noopener">IA do zero</a>. Para controlar motores e sensores com mais precisêo, siga para <a href="https://inematds.github.io/robot/" target="_blank" rel="noopener">Robótica</a>. Todos os cursos sêo abertos e gratuitos no <a class="clube" href="https://inema.club/?src=mostratec" target="_blank" rel="noopener">INEMA.CLUB</a>.</p>
     <div class="vizinhas">
       <a class="btn" href="../pet-automatico/">← Pet automático</a>
       <a class="btn" href="../nutrientes/">Nutrientes →</a>
@@ -441,7 +441,7 @@ print(prompt)
   </div>
 </footer>
 <script>
-  // botão "Copiar" em cada bloco de código
+  // botêo "Copiar" em cada bloco de código
   document.querySelectorAll('pre').forEach(function (pre) {
     var caixa = document.createElement('div'); caixa.className = 'codigo';
     pre.parentNode.insertBefore(caixa, pre); caixa.appendChild(pre);

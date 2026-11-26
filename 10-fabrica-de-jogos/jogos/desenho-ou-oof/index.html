@@ -21,7 +21,7 @@
   #jogo::before { content:""; position:absolute; inset:0; pointer-events:none;
                   background-image:radial-gradient(#ffffff12 2px, transparent 2.6px); background-size:26px 26px }
 
-  /* ---------- HUD: moedas, nível e missão (sempre à vista) ---------- */
+  /* ---------- HUD: moedas, nível e missêo (sempre à vista) ---------- */
   #hud { position:relative; z-index:2; display:flex; gap:6px; padding:8px 8px 4px; align-items:stretch }
   .pilula { background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:14px;
             box-shadow:0 3px 0 var(--tinta); padding:3px 9px; font-weight:800; box-sizing:border-box }
@@ -119,7 +119,7 @@
     #final-cx { width:min(760px,100%) }
   }
 
-  /* ---------- galeria (votação e revelação) ---------- */
+  /* ---------- galeria (votaçêo e revelaçêo) ---------- */
   #t-galeria { flex-direction:column; padding:4px 8px 8px; gap:6px }
   #g-titulo { text-align:center; font-weight:900; font-size:clamp(18px,4.8vw,28px); color:#fff; -webkit-text-stroke:1px var(--tinta);
               text-shadow:0 3px 0 var(--tinta); line-height:1.15 }
@@ -171,7 +171,7 @@
   .grade-meus button { background:#fff; border:3px solid var(--tinta); border-radius:12px; padding:4px; cursor:pointer; font-size:12px; font-weight:700; color:var(--tinta) }
   .grade-meus img { width:100%; aspect-ratio:1/1; display:block; border-radius:8px }
 
-  /* aviso rápido, faixa de comemoração e confete */
+  /* aviso rápido, faixa de comemoraçêo e confete */
   #aviso { position:fixed; left:50%; bottom:64px; transform:translateX(-50%); background:#000d; padding:8px 14px; border-radius:10px; z-index:3;
            font-weight:700; pointer-events:none; opacity:0; transition:opacity .3s; max-width:calc(100% - 40px); text-align:center; font-size:15px }
   #festa { position:fixed; left:50%; top:40%; transform:translate(-50%,-50%); text-align:center; pointer-events:none; opacity:0; z-index:3; width:92% }
@@ -225,7 +225,7 @@
         </div>
       </div>
     </div>
-    <!-- galeria: votação e revelação dos votos -->
+    <!-- galeria: votaçêo e revelaçêo dos votos -->
     <div id="t-galeria" class="tela">
       <div id="g-titulo"></div><div id="g-sub"></div>
       <div id="g-grade"></div>
@@ -260,13 +260,13 @@
 
 <script>
 /* =====================================================================
-   DESENHO OU OOF! — Fábrica de Jogos INEMA (versão 0.1.0)
+   DESENHO OU OOF! — Fábrica de Jogos INEMA (versêo 0.1.0)
    ---------------------------------------------------------------------
    Cada rodada tem um TEMA e um tempo para desenhar. Depois todo mundo
    vota no MELHOR (⭐) e no PIOR (💥 Oof!). O pior cai fora. Quem ficar
-   por último é o campeão!
+   por último é o campeêo!
 
-   QUER CRIAR A SUA VERSÃO? Comece mudando os valores do CONFIG abaixo.
+   QUER CRIAR A SUA VERSêO? Comece mudando os valores do CONFIG abaixo.
    Salve o arquivo e abra de novo no navegador para ver o efeito.
    ===================================================================== */
 const CONFIG = {
@@ -277,10 +277,10 @@ const CONFIG = {
   avisoFinal: 10,                   // nos últimos X segundos o relógio fica vermelho e apita
   som: true,                        // false = jogo sem som
 
-  // ---------- PARTICIPANTES E ELIMINAÇÃO ----------
+  // ---------- PARTICIPANTES E ELIMINAÇêO ----------
   numRobos: 5,                      // quantos robôs desenham contra você (5 robôs + você = 6 desenhos)
   caemDoisSe: 5,                    // se a rodada tiver 5 desenhos ou mais, caem 2 (deixa a partida mais curta)
-  // escudo de iniciante: quem está até o nível "ateNivel" não cai nas primeiras "rodadas" rodadas
+  // escudo de iniciante: quem está até o nível "ateNivel" nêo cai nas primeiras "rodadas" rodadas
   escudoIniciante: { ateNivel: 1, rodadas: 2 },
 
   // ---------- DESENHO ----------
@@ -301,7 +301,7 @@ const CONFIG = {
     { nivel: 4, tipo: "pincel", id: "arcoiris", nome: "Pincel arco-íris 🌈" },
     { nivel: 5, tipo: "pincel", id: "carimbo",  nome: "Carimbos ⭐❤️😊" },
     { nivel: 6, tipo: "cor", cor: "#22d3ee", nome: "Ciano neon" },
-    { nivel: 6, tipo: "cor", cor: "#a3e635", nome: "Verde-limão" },
+    { nivel: 6, tipo: "cor", cor: "#a3e635", nome: "Verde-limêo" },
     { nivel: 7, tipo: "cor", cor: "#d4a017", nome: "Dourado" },
   ],
 
@@ -312,25 +312,25 @@ const CONFIG = {
     { nome: "Rabiscadora", cor: "#f472b6", talento: 0.65, olhos: "visor",   antena: "dupla" },
     { nome: "Tinta-Tron",  cor: "#34d399", talento: 0.55, olhos: "redondo", antena: "raio" },
     { nome: "Giz-Bot",     cor: "#fbbf24", talento: 0.45, olhos: "x",       antena: "bola" },
-    { nome: "Borrão 3000", cor: "#a78bfa", talento: 0.25, olhos: "visor",   antena: "raio" },
+    { nome: "Borrêo 3000", cor: "#a78bfa", talento: 0.25, olhos: "visor",   antena: "raio" },
     { nome: "Aquarela",    cor: "#fb923c", talento: 0.75, olhos: "redondo", antena: "dupla" },
     { nome: "Lápis-X",     cor: "#94a3b8", talento: 0.35, olhos: "x",       antena: "dupla" },
   ],
   frasesQueda: ["Meu pincel travou!", "Era arte moderna...", "Vou voltar mais forte!", "Faltou bateria na criatividade.",
-                "Eu juro que era um gato.", "Erro 404: talento não encontrado.", "Oof!"],
+                "Eu juro que era um gato.", "Erro 404: talento nêo encontrado.", "Oof!"],
 
   // ---------- TEMAS ----------
   // Use palavras que os robôs conhecem para eles desenharem algo parecido:
-  // bichos/coisas: gato, cachorro, pizza, robô, peixe, tubarão, casa, árvore, sol, foguete, dinossauro, bolo, carro,
+  // bichos/coisas: gato, cachorro, pizza, robô, peixe, tubarêo, casa, árvore, sol, foguete, dinossauro, bolo, carro,
   //   flor, monstro, sorvete, banana, pinguim, unicórnio · enfeites: astronauta, óculos, coroa, chapéu, cozinheiro,
   //   pernas, asas, voador(a), skate, super-herói, Mostratec · lugares: espaço, praia
   temas: [
-    "um gato astronauta", "pizza com pernas", "robô da Mostratec", "um tubarão de óculos", "um dinossauro de coroa",
+    "um gato astronauta", "pizza com pernas", "robô da Mostratec", "um tubarêo de óculos", "um dinossauro de coroa",
     "um foguete na praia", "uma casa voadora", "um sorvete com pernas", "um cachorro de chapéu", "um sol de óculos",
     "uma banana super-heroína", "um peixe no espaço", "um bolo de aniversário", "um unicórnio de skate", "um monstro fofo",
     "uma árvore de chapéu", "um carro com asas", "uma flor astronauta", "um robô cozinheiro", "um pinguim na praia",
     "um dinossauro astronauta", "uma pizza no espaço", "um gato de coroa", "um carro na praia", "um monstro de óculos",
-    "um foguete com pernas", "um cachorro super-herói", "uma casa no espaço", "um sorvete de coroa", "um tubarão com pernas",
+    "um foguete com pernas", "um cachorro super-herói", "uma casa no espaço", "um sorvete de coroa", "um tubarêo com pernas",
     "um pinguim de skate", "um peixe de chapéu", "um robô de skate", "um unicórnio com asas", "uma banana de óculos",
     "um gato cozinheiro", "uma flor com pernas", "um bolo no espaço", "um dinossauro de skate", "um monstro na praia",
   ],
@@ -372,7 +372,7 @@ const CONFIG = {
 /* ===================== daqui para baixo é o motor ===================== */
 
 const VERSAO = "0.1.0";
-// cópia do arquivo do jogo, guardada ANTES de qualquer mudança na página (é ela que o botão "Baixar o jogo" entrega)
+// cópia do arquivo do jogo, guardada ANTES de qualquer mudança na página (é ela que o botêo "Baixar o jogo" entrega)
 const FONTE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML;
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -419,7 +419,7 @@ function som(notas, tipo) {
 }
 addEventListener("pointerdown", () => { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {} });
 
-// ---------- progresso salvo no navegador: XP, moedas e missão ----------
+// ---------- progresso salvo no navegador: XP, moedas e missêo ----------
 let prog = { xp: 0, moedas: 0, idxMissao: 0 };
 if (!DEMO) try { const p = JSON.parse(localStorage.getItem(CHAVE)); if (p && p.xp >= 0) prog = { ...prog, ...p }; } catch (e) {}
 function salva() { if (!DEMO) try { localStorage.setItem(CHAVE, JSON.stringify(prog)); } catch (e) {} }
@@ -473,12 +473,12 @@ function eventoMissao(tipo, valor, absoluto) {
   if (missao.feito >= missao.def.n) {
     const d = missao.def;
     missao = null; missoesFeitas++; prog.idxMissao++;
-    festa("🎯 Missão cumprida!", `+${d.moedas} 🪙  +${d.xp} XP`);
+    festa("🎯 Missêo cumprida!", `+${d.moedas} 🪙  +${d.xp} XP`);
     som([660, 880, 1100]);
     const el = $("h-missao"); el.classList.remove("festa"); void el.offsetWidth; el.classList.add("festa");
     ganha(d.moedas, d.xp);
     novaMissao();
-    // missão de desenho nova já conta o que está no quadro agora
+    // missêo de desenho nova já conta o que está no quadro agora
     if (telaAtual === "desenho" && POR_DESENHO.includes(missao.def.tipo)) eventoDesenho();
   }
 }
@@ -489,11 +489,11 @@ function mostra(nome) {
   document.querySelectorAll(".tela").forEach(t => t.classList.remove("ativa"));
   $("t-" + nome).classList.add("ativa");
   telaAtual = nome;
-  if (nome !== "final") pararConfete();          // o confete só fica na tela do campeão
+  if (nome !== "final") pararConfete();          // o confete só fica na tela do campeêo
   clearTimeout(timerDemo);
   ajustaLayout();
 }
-// no modo vitrine, faz a ação sozinho depois de um tempinho
+// no modo vitrine, faz a açêo sozinho depois de um tempinho
 function autoDemo(fn, seg) { if (DEMO) { clearTimeout(timerDemo); timerDemo = setTimeout(fn, (seg || CONFIG.demo.pausa) * 1000); } }
 function ajustaLayout() {
   if (telaAtual === "desenho") {
@@ -577,7 +577,7 @@ function aplicaBalde(x, y) {
       px++; p++;
     }
   }
-  // engorda 1 pixel para não sobrar uma "aura" branca grudada no contorno
+  // engorda 1 pixel para nêo sobrar uma "aura" branca grudada no contorno
   const borda = [];
   for (let p = S; p < S * S - S; p++) if (!vis[p] && (vis[p - 1] || vis[p + 1] || vis[p - S] || vis[p + S]) && parecido(p, tol * 2.4)) borda.push(p);
   borda.forEach(pinta);
@@ -695,9 +695,9 @@ addEventListener("keydown", e => {
   montaFerramentas();
 });
 
-/* ---------- OS ROBÔS DESENHAM (tudo feito com formas simples e uma "mão tremida") ----------
+/* ---------- OS ROBÔS DESENHAM (tudo feito com formas simples e uma "mêo tremida") ----------
    q = qualidade do desenho, de 0 (oof total) a 1 (caprichado).
-   Quanto menor o q, mais a mão treme, mais a tinta escapa do contorno e mais cores erradas aparecem. */
+   Quanto menor o q, mais a mêo treme, mais a tinta escapa do contorno e mais cores erradas aparecem. */
 const CORES_LOUCAS = ["#ef4444", "#22c55e", "#3b82f6", "#a855f7", "#f97316", "#ec4899", "#14b8a6", "#facc15"];
 function mao(q) {
   const off = q < 0.45 ? rnd(8, 26) * (1 - q) : rnd(0, 3);
@@ -705,7 +705,7 @@ function mao(q) {
            lw: q > 0.6 ? 6 : rnd(4, 9), erra: q < 0.3 ? 0.55 : q < 0.5 ? 0.2 : 0, dupla: q > 0.3 && q < 0.75 };
 }
 const corDa = (h, c) => Math.random() < h.erra ? pick(CORES_LOUCAS) : c;
-// pontos de formas básicas (com vários pontos, para a mão tremida ficar natural)
+// pontos de formas básicas (com vários pontos, para a mêo tremida ficar natural)
 const elip = (x, y, rx, ry, n = 22) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return [x + Math.cos(a) * rx, y + Math.sin(a) * ry]; });
 function divide(pts, k = 4) {
   const r = [];
@@ -889,7 +889,7 @@ const SUJEITOS = {
     olhos(g, -105, -65, -105, -65, 9, h);
     return { cab: { x: -95, y: -60, r: 50 }, pe: { y: 140, x1: -50, x2: 50 } };
   },
-  bicho(g, h) {                                                     // quando o tema não é conhecido: um bichinho genérico
+  bicho(g, h) {                                                     // quando o tema nêo é conhecido: um bichinho genérico
     forma(g, elip(0, 20, 110, 100), pick(CORES_LOUCAS), h);
     olhos(g, -35, -10, 35, -10, 15, h); sorriso(g, 0, 30, 30, h);
     return { cab: { x: 0, y: -10, r: 90 }, pe: { y: 120, x1: -45, x2: 45 } };
@@ -899,7 +899,7 @@ const SUJEITOS = {
 const PALAVRAS_SUJEITO = [["gato", "gato"], ["cachorro", "cachorro"], ["pizza", "pizza"], ["robo", "robo"], ["tubarao", "tubarao"], ["peixe", "peixe"],
   ["casa", "casa"], ["arvore", "arvore"], ["sol", "sol"], ["foguete", "foguete"], ["dinossauro", "dinossauro"], ["bolo", "bolo"], ["carro", "carro"],
   ["flor", "flor"], ["monstro", "monstro"], ["sorvete", "sorvete"], ["banana", "banana"], ["pinguim", "pinguim"], ["unicornio", "unicornio"]];
-const NOME_SUJEITO = { gato: "gato", cachorro: "cachorro", pizza: "pizza", robo: "robô", tubarao: "tubarão", peixe: "peixe", casa: "casa", arvore: "árvore",
+const NOME_SUJEITO = { gato: "gato", cachorro: "cachorro", pizza: "pizza", robo: "robô", tubarao: "tubarêo", peixe: "peixe", casa: "casa", arvore: "árvore",
   sol: "sol", foguete: "foguete", dinossauro: "dinossauro", bolo: "bolo", carro: "carro", flor: "flor", monstro: "monstro", sorvete: "sorvete",
   banana: "banana", pinguim: "pinguim", unicornio: "unicórnio", bicho: "bicho" };
 
@@ -985,7 +985,7 @@ function piadaOof(g, nome) {
     bola(g, 420, 420, 12, pick(CORES_LOUCAS));
     g.lineWidth = 5; g.strokeStyle = TINTA; g.beginPath(); g.moveTo(180, 200); g.lineTo(400, 400); g.moveTo(400, 400); g.lineTo(370, 395); g.moveTo(400, 400); g.lineTo(392, 370); g.stroke();
     g.fillText(`o ${nome}`, 160, 180);
-  } else {                                                           // borrão gigante
+  } else {                                                           // borrêo gigante
     const pts = Array.from({ length: 18 }, (_, i) => { const a = i / 18 * Math.PI * 2, r = rnd(150, 230); return [256 + Math.cos(a) * r, 256 + Math.sin(a) * r]; });
     forma(g, pts, pick(CORES_LOUCAS), mao(0.2)); olhos(g, 220, 230, 300, 240, 14, mao(0.2));
     g.fillText("ops", 256, 330);
@@ -1070,10 +1070,10 @@ function iniciaRodada() {
   J.rodada++;
   const tema = J.temas[(J.rodada - 1) % J.temas.length];
   J.R = { tema, tempo: tempoDaRodada(), desenhos: {}, votos: [] };
-  // os robôs que ainda estão no jogo desenham "por trás"
+  // os robôs que ainda estêo no jogo desenham "por trás"
   ativos().filter(p => !p.humano).forEach(r => { const d = desenhoRobo(tema, r.talento); J.R.desenhos[r.id] = d; r.ultimo = d.url; });
   J.filaDesenho = ativos().filter(p => p.humano);
-  if (!J.filaDesenho.length) {                                    // você caiu e está só assistindo: vai direto para a votação
+  if (!J.filaDesenho.length) {                                    // você caiu e está só assistindo: vai direto para a votaçêo
     msg(`<h2>🎨 Rodada ${J.rodada}</h2><div class="tema-cx"><small>TEMA</small>${esc(tema)}</div><p>Os robôs desenharam. Você é jurado!</p>`,
         [["🗳️ Votar", comecaVotacao]]);
     autoDemo(comecaVotacao);
@@ -1094,7 +1094,7 @@ function proximoDesenhista() {
         [["🎨 Começar", () => comecaDesenho(p), "verde grande"]]);
   autoDemo(() => comecaDesenho(p));
 }
-// mensagem simples no meio da tela, com botões [texto, função, classe]
+// mensagem simples no meio da tela, com botões [texto, funçêo, classe]
 function msg(html, botoes) {
   $("msg-cx").innerHTML = html + `<div class="linha">${botoes.map((b, i) => `<button class="btn ${b[2] || ""}" id="msg-b${i}">${b[0]}</button>`).join("")}</div>`;
   botoes.forEach((b, i) => $("msg-b" + i).onclick = b[1]);
@@ -1137,7 +1137,7 @@ function notaHumano() {
   return 0.3 * sArea + 0.2 * sCores + 0.2 * sTracos + 0.1 * sTempo + 0.2 * Math.random();
 }
 
-// ---------- votação ----------
+// ---------- votaçêo ----------
 function comecaVotacao() {
   const at = ativos();
   J.R.soEstrela = at.length <= 2;                                   // na final só se vota no melhor
@@ -1156,7 +1156,7 @@ function proximoEleitor() {
   const p = J.filaVoto.shift();
   if (!p) return revelar();
   if (J.modo === "amigos") {
-    msg(`<h2>🗳️ Hora de votar</h2><p>Passe o celular para</p><div class="nome-grande">${esc(p.nome)}</div><p>Não vale votar em você!</p>`,
+    msg(`<h2>🗳️ Hora de votar</h2><p>Passe o celular para</p><div class="nome-grande">${esc(p.nome)}</div><p>Nêo vale votar em você!</p>`,
         [["✋ Sou eu! Votar", () => telaVoto(p), "verde grande"]]);
     autoDemo(() => telaVoto(p));
   } else telaVoto(p);
@@ -1225,7 +1225,7 @@ function ajustaGrade() {
   el.style.setProperty("--img", melhor + "px");
 }
 
-// ---------- revelação dos votos e eliminação ----------
+// ---------- revelaçêo dos votos e eliminaçêo ----------
 function revelar() {
   $("g-titulo").textContent = "🥁 Contando os votos…";
   $("g-sub").textContent = `Tema: ${J.R.tema}`;
@@ -1263,7 +1263,7 @@ function decide() {
   let escudoUsado = false;
   for (const p of ordem) { if (fora.length >= caem) break; if (protegido(p)) { escudoUsado = true; continue; } fora.push(p); }
   if (escudoUsado && !fora.includes(voce()) && ordem.indexOf(voce()) >= caem) escudoUsado = false;   // só avisa se o escudo salvou mesmo
-  // colocação de quem caiu: os que ficaram + posição dentro do grupo que caiu
+  // colocaçêo de quem caiu: os que ficaram + posiçêo dentro do grupo que caiu
   const ficam = at.length - fora.length;
   fora.forEach((p, i) => { p.ativo = false; p.colocacao = ficam + fora.length - i; });
   J.pessoas.forEach(p => { if (est[p.id]) p.estrelas += est[p.id]; });
@@ -1275,7 +1275,7 @@ function decide() {
   if (estHumanas) { ganha(estHumanas * CONFIG.premios.estrela.moedas, estHumanas * CONFIG.premios.estrela.xp); eventoMissao("estrelas", estHumanas); }
   if (humanosNaRodada.some(p => p.ativo)) { ganha(CONFIG.premios.sobreviver.moedas, CONFIG.premios.sobreviver.xp); eventoMissao("sobreviver", 1); }
 
-  // animação: as cartas que caem tremem e despencam; as outras ganham "Fica!"
+  // animaçêo: as cartas que caem tremem e despencam; as outras ganham "Fica!"
   document.querySelectorAll("#g-grade .carta").forEach(c => {
     const p = J.pessoas.find(x => x.id === c.dataset.id);
     if (fora.includes(p)) { c.classList.add("treme"); setTimeout(() => { c.classList.remove("treme"); c.insertAdjacentHTML("beforeend", `<div class="selo">💥 OOF!</div>`); c.classList.add("cai"); }, 600); }
@@ -1290,8 +1290,8 @@ function decide() {
   const voceCaiu = J.modo === "robos" && fora.includes(voce());
   setTimeout(() => {
     let b;
-    if (ativos().length <= 1) b = [["🏆 Ver o campeão", final]];
-    else if (voceCaiu) b = [["Ver a minha colocação", telaCaiu]];
+    if (ativos().length <= 1) b = [["🏆 Ver o campeêo", final]];
+    else if (voceCaiu) b = [["Ver a minha colocaçêo", telaCaiu]];
     else b = [["Próxima rodada ▶", iniciaRodada]];
     $("g-rodape").innerHTML = `<button class="btn grande" id="b-seguir">${b[0][0]}</button>`;
     $("b-seguir").onclick = b[0][1];
@@ -1311,7 +1311,7 @@ function final() {
   if (J.modo === "amigos") ganha(CONFIG.premios.campeao.moedas, CONFIG.premios.campeao.xp);
   const rank = J.pessoas.slice().sort((a, b) => a.colocacao - b.colocacao);
   const top = [rank[1], rank[0], rank[2]].filter(Boolean);
-  const titulo = c.id === "voce" ? "🏆 Você venceu! Campeão!" : `🏆 ${esc(c.nome)} venceu!`;
+  const titulo = c.id === "voce" ? "🏆 Você venceu! Campeêo!" : `🏆 ${esc(c.nome)} venceu!`;
   $("final-cx").innerHTML = `<h2>${titulo}</h2>
     <div class="podio">${top.map(p => { const pos = p.colocacao, alt = pos === 1 ? 70 : pos === 2 ? 46 : 30, cor = pos === 1 ? "#facc15" : pos === 2 ? "#e5e7eb" : "#fdba74";
       return `<div class="degrau">${pos === 1 ? `<div class="coroa">👑</div>` : ""}<img class="des" src="${p.ultimo}" alt=""><div class="nm">${esc(p.nome)}</div>
@@ -1319,7 +1319,7 @@ function final() {
     <table class="ranking">${rank.map(p => `<tr class="${p.id === "voce" ? "voce" : ""}"><td>${p.colocacao}º</td><td>${esc(p.nome)}</td><td>⭐ ${p.estrelas}</td></tr>`).join("")}</table>
     <span class="nv">⭐ Nível ${nivel} · 🪙 ${prog.moedas} · 🎯 ${missoesFeitas} missões</span>
     <div class="linha"><button class="btn grande" id="f-denovo">↻ Jogar de novo</button><button class="btn sec" id="f-png">⬇ Baixar meu desenho</button>
-      <button class="btn sec" id="f-meus">🖼️ Meus desenhos</button><button class="btn sec" id="f-criar">🛠️ Criar a minha versão</button><button class="btn sec" id="f-inicio">⌂ Início</button></div>`;
+      <button class="btn sec" id="f-meus">🖼️ Meus desenhos</button><button class="btn sec" id="f-criar">🛠️ Criar a minha versêo</button><button class="btn sec" id="f-inicio">⌂ Início</button></div>`;
   $("f-denovo").onclick = () => J.modo === "robos" ? novaPartida("robos") : novaPartida("amigos", J.pessoas.map(p => p.nome));
   $("f-png").onclick = baixaMeuDesenho; $("f-meus").onclick = telaMeus; $("f-criar").onclick = telaCriar; $("f-inicio").onclick = telaInicio;
   mostra("final");
@@ -1337,13 +1337,13 @@ function telaInicio() {
     <div class="logo"><span class="a">Desenho</span> <span class="b">ou</span> <span class="c">Oof!</span></div>
     <div class="polaroids">${amostras.map(u => `<img src="${u}" alt="">`).join("")}</div>
     <p>Desenhe o <b>tema</b> antes do tempo acabar. Todo mundo vota no <b>melhor ⭐</b> e no <b>pior 💥</b>.<br>
-    O pior <b>cai fora</b>, quem sobrar no fim é o <b>campeão</b>!</p>
+    O pior <b>cai fora</b>, quem sobrar no fim é o <b>campeêo</b>!</p>
     <span class="nv">⭐ Nível ${nivel} · ${prog.xp - de}/${ate - de} XP · 🪙 ${prog.moedas}</span>
     <div class="botoes-inicio">
       <button class="btn grande" id="i-jogar">▶ Jogar</button>
       <button class="btn sec" id="i-amigos">👫 Com amigos (passa o celular)</button>
       <div class="linha" style="margin-top:0"><button class="btn sec" id="i-meus">🖼️ Meus desenhos</button>
-      <button class="btn sec" id="i-criar">🛠️ Criar a minha versão</button></div>
+      <button class="btn sec" id="i-criar">🛠️ Criar a minha versêo</button></div>
     </div>
     <p class="rodape-cx">Fábrica de Jogos INEMA · v${VERSAO}</p>`;
   $("i-jogar").onclick = () => novaPartida("robos");
@@ -1388,7 +1388,7 @@ function telaMeus() {
   $("meus-cx").innerHTML = `<h2>🖼️ Meus desenhos</h2>
     ${lista.length ? `<p>Toque num desenho para baixar.</p><div class="grade-meus">${lista.map((d, i) =>
       `<button data-i="${i}"><img src="${d.img}" alt=""><div>${esc(d.tema)}</div><div style="color:#6b6280">${esc(d.quem)} · ${esc(d.data)}</div></button>`).join("")}</div>`
-      : `<p>Ainda não tem nenhum desenho aqui. Jogue uma rodada!</p>`}
+      : `<p>Ainda nêo tem nenhum desenho aqui. Jogue uma rodada!</p>`}
     <div class="linha"><button class="btn" id="m-jogar">▶ Jogar</button><button class="btn sec" id="m-voltar">Voltar</button></div>`;
   $("meus-cx").querySelectorAll("button[data-i]").forEach(b => b.onclick = () => {
     // converte o JPEG guardado em PNG para baixar
@@ -1399,11 +1399,11 @@ function telaMeus() {
   mostra("meus");
 }
 function telaCriar() {
-  $("criar-cx").innerHTML = `<h2>🛠️ Crie a sua versão</h2>
+  $("criar-cx").innerHTML = `<h2>🛠️ Crie a sua versêo</h2>
     <p style="text-align:left"><b>1.</b> Baixe este jogo (é um arquivo só).<br>
     <b>2.</b> Abra o arquivo num editor de texto e mude o <b>CONFIG</b> no topo: <b>temas</b>, tempo de cada rodada, robôs, cores, prêmios, <b>missões</b> e <b>desbloqueios</b>.<br>
     <b>3.</b> Quer mais? Cole o arquivo numa IA (ChatGPT, Gemini, Claude) e peça, por exemplo:</p>
-    <pre>Neste jogo "Desenho ou Oof!", crie um modo novo "Desenho às cegas": o quadro fica coberto enquanto a pessoa desenha e só aparece na votação.
+    <pre>Neste jogo "Desenho ou Oof!", crie um modo novo "Desenho às cegas": o quadro fica coberto enquanto a pessoa desenha e só aparece na votaçêo.
 Adicione também 10 temas sobre ciência e um pincel "neon" que brilha, liberado no nível 8. Explique o que você mudou.</pre>
     <div class="linha"><button class="btn" id="c-baixar">⬇ Baixar o jogo</button><button class="btn sec" id="c-voltar">Voltar</button></div>
     <p style="font-size:14px">Aprenda a criar jogos com IA, de graça, no <b>INEMA.CLUB</b>.</p>`;

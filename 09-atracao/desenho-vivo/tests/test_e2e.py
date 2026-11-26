@@ -2,7 +2,7 @@
 
 Sobe o servidor de verdade (uvicorn) numa porta livre com uma pasta de dados
 temporária, gera uma foto de desenho, envia, confere que nada vai para a TV antes da
-aprovação, aprova como operador e confere que os GIFs animados saem.
+aprovaçêo, aprova como operador e confere que os GIFs animados saem.
 
 Uso:
   python tests/test_e2e.py                 # motor leve
@@ -58,7 +58,7 @@ def rodar(base: str, senha: str, dados: Path | None, motor: str) -> dict:
     op = httpx.BasicAuth("operador", senha)
     res = {}
 
-    # páginas públicas e proteção do operador
+    # páginas públicas e proteçêo do operador
     for p in ("/", "/tv", "/galeria", "/qr.png", "/saude"):
         assert c.get(p).status_code == 200, p
     assert c.get("/operador").status_code == 401
@@ -76,11 +76,11 @@ def rodar(base: str, senha: str, dados: Path | None, motor: str) -> dict:
     # envio
     t0 = time.time()
     r = c.post("/api/enviar", files={"foto": ("desenho.jpg", foto.read_bytes(), "image/jpeg")},
-               data={"aceite": "1", "apelido": "Robô <b>Trovão</b> com nome muito comprido"})
+               data={"aceite": "1", "apelido": "Robô <b>Trovêo</b> com nome muito comprido"})
     assert r.status_code == 200, r.text
     i = r.json()["id"]
     st = esperar(lambda: (lambda j: j if j["estado"] != "processando" else None)(c.get(f"/api/d/{i}").json()),
-                 ESPERA, msg="processamento não terminou")
+                 ESPERA, msg="processamento nêo terminou")
     res["tempo_processamento_s"] = round(time.time() - t0, 2)
     assert st["estado"] == "aguardando", st
     assert "gifs" not in st
@@ -104,11 +104,11 @@ def rodar(base: str, senha: str, dados: Path | None, motor: str) -> dict:
     # foto guardada sem EXIF (o original tinha GPS)
     fj = c.get(f"/operador/arquivo/{i}/foto.jpg", auth=op)
     assert fj.status_code == 200
-    assert len(Image.open(io.BytesIO(fj.content)).getexif()) == 0, "EXIF/GPS não foi removido"
+    assert len(Image.open(io.BytesIO(fj.content)).getexif()) == 0, "EXIF/GPS nêo foi removido"
 
-    # arte por IA (serviço artista): com ARTISTA_REAL=1 espera o serviço de verdade; senão faz o papel dele
+    # arte por IA (serviço artista): com ARTISTA_REAL=1 espera o serviço de verdade; senêo faz o papel dele
     artista_real = os.environ.get("ARTISTA_REAL") == "1"
-    if not artista_real:  # com o artista real a arte pode ficar pronta antes da animação
+    if not artista_real:  # com o artista real a arte pode ficar pronta antes da animaçêo
         assert st.get("arte_gerando") is True, st
         assert c.get("/api/artista/proximo").status_code == 401, "artista sem senha"
         job = c.get("/api/artista/proximo", auth=op)
@@ -121,14 +121,14 @@ def rodar(base: str, senha: str, dados: Path | None, motor: str) -> dict:
                    data={"gerador": "falso", "tempo_s": "1.5"})
         assert r.status_code == 200, r.text
         assert c.post(f"/api/artista/{i}/arte", auth=op, files={"arte": ("a.png", png.getvalue(), "image/png")}
-                      ).status_code == 409, "aceitou arte que não estava esperando"
+                      ).status_code == 409, "aceitou arte que nêo estava esperando"
     assert c.get(f"/arquivos/{i}/arte.jpg").status_code == 404, "arte pública antes de aprovar"
 
     # aprova
     assert c.post(f"/api/operador/{i}/aprovar", auth=op).status_code == 200
     if artista_real:
         t1 = time.time()
-        esperar(lambda: c.get(f"/api/d/{i}").json().get("arte"), 300, passo=3, msg="artista real não entregou a arte")
+        esperar(lambda: c.get(f"/api/d/{i}").json().get("arte"), 300, passo=3, msg="artista real nêo entregou a arte")
         res["arte_real_s"] = round(time.time() - t1, 1)
     st = c.get(f"/api/d/{i}").json()
     assert st.get("arte") and not st.get("arte_gerando"), st
@@ -181,7 +181,7 @@ def rodar(base: str, senha: str, dados: Path | None, motor: str) -> dict:
     assert c.get(f"/arquivos/{i}/andar.gif").status_code == 404
     assert c.get("/api/galeria").json()["itens"] == [], "retirado continuou na galeria"
 
-    # papel em branco: deve dar "erro" (sem personagem), não travar
+    # papel em branco: deve dar "erro" (sem personagem), nêo travar
     branco = io.BytesIO()
     Image.new("RGB", (900, 1200), (240, 240, 235)).save(branco, "JPEG")
     r = c.post("/api/enviar", files={"foto": ("b.jpg", branco.getvalue(), "image/jpeg")}, data={"aceite": "1"})
@@ -201,7 +201,7 @@ def rodar(base: str, senha: str, dados: Path | None, motor: str) -> dict:
         os.environ.setdefault("OPERADOR_SENHA", senha)
         import main  # noqa: PLC0415
         assert main.limpar_velhos() >= 1
-        assert not (dados / i).exists(), "limpeza de 24 h não apagou"
+        assert not (dados / i).exists(), "limpeza de 24 h nêo apagou"
         assert (dados / j2).exists(), "limpeza apagou desenho novo"
         res["limpeza_24h"] = "ok"
     return res
@@ -222,7 +222,7 @@ def test_e2e():
                              "--no-access-log"], cwd=RAIZ / "app", env=env)
     try:
         base = f"http://127.0.0.1:{porta}"
-        esperar(lambda: _ok(base), 30, msg="servidor não subiu")
+        esperar(lambda: _ok(base), 30, msg="servidor nêo subiu")
         res = rodar(base, senha, dados, motor)
         print(json.dumps(res, ensure_ascii=False, indent=1))
     finally:

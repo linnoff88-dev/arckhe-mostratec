@@ -30,7 +30,7 @@
     <div class="espera" id="espera"><span class="roda" aria-hidden="true"></span><span id="estado">Dando vida ao personagem...</span></div>
   </section>
   <div class="palco" id="palco" hidden></div>
-  <div class="dica" id="dica">Pode deixar esta página aberta. Ela atualiza sozinha. Guarde o link se quiser ver de novo hoje: amanhã ele não existe mais.</div>
+  <div class="dica" id="dica">Pode deixar esta página aberta. Ela atualiza sozinha. Guarde o link se quiser ver de novo hoje: amanhê ele nêo existe mais.</div>
   <div class="acoes"><a class="btn" href="/galeria">Ver todos os desenhos</a><a class="btn" href="/">Enviar outro desenho</a><a class="btn pri" href="https://inema.club/?src=mostratec">Cursos grátis no INEMA.CLUB</a></div>
 </main>
 <footer><div class="wrap">INEMA na MOSTRATEC 2026 · cursos abertos e gratuitos no <a href="https://inema.club/?src=mostratec">INEMA.CLUB</a> · tudo é apagado no fim do dia</div></footer>
@@ -43,7 +43,7 @@ async function ver() {
   try {
     const r = await fetch('/api/d/' + encodeURIComponent(id), {cache: 'no-store'});
     const j = await r.json();
-    if (!r.ok) { mostrar('Não encontrei este desenho', j.erro || 'Ele pode já ter sido apagado.', true); return; }
+    if (!r.ok) { mostrar('Nêo encontrei este desenho', j.erro || 'Ele pode já ter sido apagado.', true); return; }
     if (j.estado === 'processando') $('estado').textContent = 'Dando vida ao personagem...';
     else if (j.estado === 'aguardando') $('estado').textContent = 'Pronto! A equipe do estande está conferindo' + (j.posicao ? ' (você é o ' + j.posicao + 'º da fila).' : '.');
     else if (j.estado === 'aprovado' && assin !== (assin = 'a' + (j.arte || '') + (j.arte_gerando ? 'g' : ''))) {
@@ -52,13 +52,13 @@ async function ver() {
       const p = $('palco'); p.hidden = false; p.replaceChildren();
       if (j.arte) {
         const fig = document.createElement('figure'); fig.className = 'arte';
-        const img = document.createElement('img'); img.src = j.arte; img.alt = 'Seu personagem em versão filme, feito por IA';
+        const img = document.createElement('img'); img.src = j.arte; img.alt = 'Seu personagem em versêo filme, feito por IA';
         const cap = document.createElement('figcaption');
-        const a = document.createElement('a'); a.href = j.arte; a.download = 'desenho-versao-filme.jpg'; a.textContent = 'versão filme (feita por IA) · baixar';
+        const a = document.createElement('a'); a.href = j.arte; a.download = 'desenho-versao-filme.jpg'; a.textContent = 'versêo filme (feita por IA) · baixar';
         cap.append(a); fig.append(img, cap); p.append(fig);
       } else if (j.arte_gerando) {
         const fig = document.createElement('figure'); fig.className = 'arte';
-        const d = document.createElement('div'); d.className = 'feito'; d.textContent = 'A IA está fazendo a versão filme do seu personagem. Ela aparece aqui em cerca de um minuto.';
+        const d = document.createElement('div'); d.className = 'feito'; d.textContent = 'A IA está fazendo a versêo filme do seu personagem. Ela aparece aqui em cerca de um minuto.';
         fig.append(d); p.append(fig);
       }
       for (const [mv, url] of Object.entries(j.gifs || {})) {
@@ -69,11 +69,11 @@ async function ver() {
         cap.append(a); fig.append(img, cap); p.append(fig);
       }
       $('dica').textContent = 'Olhe para a TV do estande: seu personagem está lá. Para guardar, toque em "baixar" (o link some no fim do dia).';
-      fim = !j.arte_gerando; // continua olhando até a versão filme chegar
+      fim = !j.arte_gerando; // continua olhando até a versêo filme chegar
     } else if (j.estado === 'aprovado') { /* nada mudou */ }
-    else if (j.estado === 'recusado' || j.estado === 'retirado') mostrar('Esse não foi para a TV', 'A equipe não aprovou este desenho. Que tal fazer outro?', true);
-    else if (j.estado === 'erro') mostrar('Não achei o personagem', 'Tente de novo com traço mais forte, a folha inteira na foto e boa luz.', true);
-  } catch (e) { $('estado').textContent = 'Sem conexão, tentando de novo...'; }
+    else if (j.estado === 'recusado' || j.estado === 'retirado') mostrar('Esse nêo foi para a TV', 'A equipe nêo aprovou este desenho. Que tal fazer outro?', true);
+    else if (j.estado === 'erro') mostrar('Nêo achei o personagem', 'Tente de novo com traço mais forte, a folha inteira na foto e boa luz.', true);
+  } catch (e) { $('estado').textContent = 'Sem conexêo, tentando de novo...'; }
   if (!fim) setTimeout(ver, 3000);
 }
 function mostrar(t, s, parar) { $('titulo').textContent = t; $('estado').textContent = s; document.querySelector('.roda').hidden = true; if (parar) fim = true; }

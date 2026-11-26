@@ -19,7 +19,7 @@
 <section class="hero">
   <span class="chip">Desafio 1 · Lógica · ★★</span>
   <h1>O índice <em>traiçoeiro</em></h1>
-  <p class="lead">Um sensor manda oito leituras. O código soma só as que <b>subiram</b> em relação à anterior. Rode o código de cabeça, sem computador, e diga qual número ele imprime.</p>
+  <p class="lead">Um sensor manda oito leituras. O código soma só as que <b>subiram</b> em relaçêo à anterior. Rode o código de cabeça, sem computador, e diga qual número ele imprime.</p>
 </section>
 
 <section>
@@ -27,10 +27,10 @@
 <pre><code>v = [7, 1, 4, 1, 5, 9, 2, 6]   # leituras do sensor
 s = 0
 for i in range(len(v)):        # i vai de 0 a 7
-    if v[i] &gt; v[i - 1]:        # subiu em relação à anterior?
+    if v[i] &gt; v[i - 1]:        # subiu em relaçêo à anterior?
         s += v[i]
 print(s)</code></pre>
-  <p class="enun">É Python 3 comum. Não tem erro de digitação nem truque de formatação: o programa roda e imprime um número inteiro.</p>
+  <p class="enun">É Python 3 comum. Nêo tem erro de digitaçêo nem truque de formataçêo: o programa roda e imprime um número inteiro.</p>
 </section>
 
 <section id="resposta">
@@ -49,13 +49,13 @@ print(s)</code></pre>
   <ol class="dicas">
     <li hidden>Monte uma tabela com quatro colunas: <code>i</code>, <code>v[i]</code>, <code>v[i - 1]</code> e o valor de <code>s</code> depois da linha.</li>
     <li hidden>O laço começa em <code>i = 0</code>. Quanto vale <code>i - 1</code> nessa primeira volta?</li>
-    <li hidden>Em Python, <code>v[-1]</code> não dá erro. Teste no seu celular, num app de Python, ou procure "índice negativo em Python".</li>
+    <li hidden>Em Python, <code>v[-1]</code> nêo dá erro. Teste no seu celular, num app de Python, ou procure "índice negativo em Python".</li>
   </ol>
   <button class="btn mais-dica" type="button">Ver dica 1</button>
 </section>
 
 <section id="explicacao" hidden>
-  <p class="sec">Explicação</p>
+  <p class="sec">Explicaçêo</p>
   <h2>Por que dá esse número</h2>
   <div class="exp"></div>
 </section>

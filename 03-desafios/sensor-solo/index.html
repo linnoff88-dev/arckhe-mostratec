@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>O sensor que passou do limite · Desafios</title>
-<meta name="description" content="Desafio de eletrônica com ESP32: o código real da irrigação inteligente. O que o painel mostra quando o sensor passa da calibração? INEMA na MOSTRATEC 2026.">
+<meta name="description" content="Desafio de eletrônica com ESP32: o código real da irrigaçêo inteligente. O que o painel mostra quando o sensor passa da calibraçêo? INEMA na MOSTRATEC 2026.">
 <meta name="theme-color" content="#0c0c10">
 <link rel="stylesheet" href="../../assets/pagina.css">
 <link rel="stylesheet" href="../desafios.css">
@@ -19,13 +19,13 @@
 <section class="hero">
   <span class="chip">Desafio 3 · Eletrônica · ESP32 · ★★★</span>
   <h1>O sensor que <em>passou do limite</em></h1>
-  <p class="lead">Este é o código de verdade da <a href="../../11-solucoes-praticas/irrigacao/">irrigação inteligente</a>: um ESP32 lê um sensor capacitivo de umidade do solo e mostra a porcentagem num painel. O número do sensor <b>cai</b> quando a terra molha. Calcule o que o ESP32 guarda em cada variável.</p>
+  <p class="lead">Este é o código de verdade da <a href="../../11-solucoes-praticas/irrigacao/">irrigaçêo inteligente</a>: um ESP32 lê um sensor capacitivo de umidade do solo e mostra a porcentagem num painel. O número do sensor <b>cai</b> quando a terra molha. Calcule o que o ESP32 guarda em cada variável.</p>
 </section>
 
 <section>
   <p class="sec">Como o sensor é lido</p>
   <figure class="fig">
-    <svg class="dg" viewBox="0 0 400 150" role="img" aria-label="Escala do sensor: 1400 é molhado e vale 100 por cento, 3300 é seco e vale 0 por cento. As leituras 2350 e 3500 estão marcadas na escala; 3500 fica além do seco.">
+    <svg class="dg" viewBox="0 0 400 150" role="img" aria-label="Escala do sensor: 1400 é molhado e vale 100 por cento, 3300 é seco e vale 0 por cento. As leituras 2350 e 3500 estêo marcadas na escala; 3500 fica além do seco.">
       <path class="s" d="M30 70H360"/>
       <path class="l" d="M360 70H392"/>
       <circle class="j" cx="40" cy="70" r="6"/><text x="40" y="44" text-anchor="middle">1400</text><text class="m" x="40" y="100" text-anchor="middle">molhado</text><text class="m ac" x="40" y="120" text-anchor="middle">100%</text>
@@ -33,9 +33,9 @@
       <path class="s" d="M180 56v28"/><text class="t ac" x="180" y="44" text-anchor="middle">2350</text><text class="m" x="180" y="104" text-anchor="middle">leitura A</text>
       <path class="s" d="M354 56v28"/><text class="t ac" x="362" y="22" text-anchor="middle">3500</text><text class="m" x="364" y="140" text-anchor="middle">leitura B</text>
     </svg>
-    <figcaption>Valores de calibração do guia: sensor no ar dá 3300 (seco), no copo d'água dá 1400 (molhado). O ADC do ESP32 vai de 0 a 4095.</figcaption>
+    <figcaption>Valores de calibraçêo do guia: sensor no ar dá 3300 (seco), no copo d'água dá 1400 (molhado). O ADC do ESP32 vai de 0 a 4095.</figcaption>
   </figure>
-<pre><code>int SECO = 3300, MOLHADO = 1400;   // calibração
+<pre><code>int SECO = 3300, MOLHADO = 1400;   // calibraçêo
 
 void ler() {
   int bruto = analogRead(PINO_SOLO);           // 0 a 4095
@@ -71,21 +71,21 @@ void ler() {
   <p class="sec">Dicas</p>
   <ol class="dicas">
     <li hidden>Substitua na fórmula: <code>x</code> é o bruto, <code>in_min</code> é o SECO (3300), <code>in_max</code> é o MOLHADO (1400), <code>out_min</code> é 0 e <code>out_max</code> é 100. Repare que <code>in_max</code> é menor que <code>in_min</code>.</li>
-    <li hidden>Na divisão entre inteiros em C, a parte decimal é jogada fora, rumo ao zero: 7 / 2 dá 3 e −7 / 2 dá −3 (não −4).</li>
+    <li hidden>Na divisêo entre inteiros em C, a parte decimal é jogada fora, rumo ao zero: 7 / 2 dá 3 e −7 / 2 dá −3 (nêo −4).</li>
     <li hidden><code>constrain(valor, 0, 100)</code> devolve 0 se o valor for menor que 0, 100 se for maior que 100, e o próprio valor no resto.</li>
   </ol>
   <button class="btn mais-dica" type="button">Ver dica 1</button>
 </section>
 
 <section id="explicacao" hidden>
-  <p class="sec">Explicação</p>
-  <h2>A regra de três que não trava sozinha</h2>
+  <p class="sec">Explicaçêo</p>
+  <h2>A regra de três que nêo trava sozinha</h2>
   <div class="exp"></div>
 </section>
 
 <section>
   <p class="sec">Para ir além</p>
-  <p class="ler">Monte a irrigação completa (sensor, relé, bomba e painel no celular) com o guia <a href="../../11-solucoes-praticas/irrigacao/">Irrigação inteligente</a>. Para começar no ESP32 do zero, o curso <a href="https://inematds.github.io/robot/">Robótica do Zero ao Expert</a> vai do primeiro LED ao robô com sensores.</p>
+  <p class="ler">Monte a irrigaçêo completa (sensor, relé, bomba e painel no celular) com o guia <a href="../../11-solucoes-praticas/irrigacao/">Irrigaçêo inteligente</a>. Para começar no ESP32 do zero, o curso <a href="https://inematds.github.io/robot/">Robótica do Zero ao Expert</a> vai do primeiro LED ao robô com sensores.</p>
   <div class="acoes"><a class="btn pri" href="../no-estande/">Próximo desafio</a><a class="btn" href="../">Todos os desafios</a></div>
 </section>
 </main>

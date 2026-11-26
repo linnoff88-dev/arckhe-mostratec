@@ -12,7 +12,7 @@
               touch-action:pan-y; user-select:none; -webkit-user-select:none; font-family:system-ui,-apple-system,"Segoe UI",sans-serif }
   #c { display:block; position:fixed; inset:0; width:100vw; height:100vh; touch-action:none }  /* só o canvas trava o gesto */
 
-  /* HUD: faixa do topo com moedas, nível + XP, tempo, missão e loja */
+  /* HUD: faixa do topo com moedas, nível + XP, tempo, missêo e loja */
   #hud { position:fixed; top:0; left:0; right:0; padding:7px 10px 6px; display:flex; flex-direction:column; gap:6px;
          background:#0c0c10; border-bottom:2px solid #000; z-index:2; font-weight:800 }
   .l1 { display:flex; align-items:center; gap:10px; font-size:clamp(15px,2.4vw,21px) }
@@ -56,7 +56,7 @@
   .card .e { font-size:30px } .card .t { flex:1 } .card small { color:#a1a1aa; display:block; font-weight:400; margin-top:2px }
   #aviso { position:fixed; left:50%; bottom:72px; transform:translateX(-50%); background:#000d; padding:8px 14px; border-radius:10px;
            font-weight:700; pointer-events:none; opacity:0; transition:opacity .3s; max-width:calc(100% - 40px); text-align:center; font-size:clamp(13px,2vw,16px); z-index:3 }
-  /* faixa grande de comemoração (missão e nível) */
+  /* faixa grande de comemoraçêo (missêo e nível) */
   #festa { position:fixed; left:50%; top:40%; transform:translate(-50%,-50%); text-align:center; pointer-events:none; opacity:0; z-index:4; width:92% }
   #festa .g { font-size:clamp(32px,8vw,68px); font-weight:900; color:var(--amarelo); -webkit-text-stroke:2px #0c0c10; text-shadow:0 5px 0 #0c0c10 }
   #festa .p { font-size:clamp(15px,2.6vw,22px); font-weight:800; color:#fff; text-shadow:0 2px 4px #000, 0 0 8px #000; margin-top:6px }
@@ -94,7 +94,7 @@
   </div>
   <div class="l2">
     <div id="missao">
-      <div class="topo"><span id="m-txt">🎯 Missão</span><span id="m-prog">0/1</span></div>
+      <div class="topo"><span id="m-txt">🎯 Missêo</span><span id="m-prog">0/1</span></div>
       <div class="barra"><div id="m-barra"></div></div>
     </div>
     <button class="btn" id="b-loja">🛒 Loja</button>
@@ -123,9 +123,9 @@
 
 <script>
 /* =====================================================================
-   FAÇA SUA COMIDA — Fábrica de Jogos INEMA (versão 0.2.0)
+   FAÇA SUA COMIDA — Fábrica de Jogos INEMA (versêo 0.2.0)
    ---------------------------------------------------------------------
-   QUER CRIAR A SUA VERSÃO? Comece mudando os valores do CONFIG abaixo.
+   QUER CRIAR A SUA VERSêO? Comece mudando os valores do CONFIG abaixo.
    Salve o arquivo e abra de novo no navegador para ver o efeito.
    Depois, peça para uma IA: "neste jogo, adicione um cardápio de..."
    ===================================================================== */
@@ -140,7 +140,7 @@ const CONFIG = {
   pacienciaPorNivel: -1.5,     // a cada nível, ele espera um pouco menos
   pacienciaMinima: 24,         // nunca espera menos que isso
   pacienciaPorItem: 2,         // pedido grande = mais paciência
-  intervaloCliente: 0.7,       // segundos até chegar um cliente novo no balcão vazio
+  intervaloCliente: 0.7,       // segundos até chegar um cliente novo no balcêo vazio
   dicaAteNivel: 2,             // até esse nível, o próximo ingrediente certo pisca (ajuda de quem está começando)
 
   // ---------- DINHEIRO E RAPIDEZ ----------
@@ -150,14 +150,14 @@ const CONFIG = {
   segundosPorItem: 1.8,        // tempo "justo" por ingrediente; mais rápido que isso = gorjeta cheia
 
   // ---------- NÍVEIS ----------
-  // XP: 1 por cliente atendido (+1 se foi rápido) e +2 por missão.
+  // XP: 1 por cliente atendido (+1 se foi rápido) e +2 por missêo.
   xpParaSubir: [4, 6, 7, 8, 9, 10, 11, 12, 13, 14],  // XP para ir do nível 1→2, 2→3...; depois repete o último
   moedasPorNivel: 10,          // bônus ao subir de nível (vezes o número do nível)
 
   // ---------- INGREDIENTES ----------
   // nivel: a partir de qual nível ele aparece · cor: usada se você criar um ingrediente sem desenho próprio
   ingredientes: {
-    pao:         { nome: "Pão",         nivel: 1,  cor: "#e8a33d" },
+    pao:         { nome: "Pêo",         nivel: 1,  cor: "#e8a33d" },
     carne:       { nome: "Carne",       nivel: 1,  cor: "#6b3a1f" },
     queijo:      { nome: "Queijo",      nivel: 2,  cor: "#facc15" },
     alface:      { nome: "Alface",      nivel: 2,  cor: "#4ade80" },
@@ -168,7 +168,7 @@ const CONFIG = {
     mussarela:   { nome: "Mussarela",   nivel: 3,  cor: "#fde68a" },
     calabresa:   { nome: "Calabresa",   nivel: 4,  cor: "#b91c1c" },
     azeitona:    { nome: "Azeitona",    nivel: 6,  cor: "#1f2937" },
-    manjericao:  { nome: "Manjericão",  nivel: 8,  cor: "#16a34a" },
+    manjericao:  { nome: "Manjericêo",  nivel: 8,  cor: "#16a34a" },
     acai:        { nome: "Açaí",        nivel: 5,  cor: "#6b21a8" },
     banana:      { nome: "Banana",      nivel: 5,  cor: "#fde68a" },
     granola:     { nome: "Granola",     nivel: 5,  cor: "#a16207" },
@@ -179,7 +179,7 @@ const CONFIG = {
     milho:       { nome: "Milho",       nivel: 8,  cor: "#facc15" },
     alga:        { nome: "Alga",        nivel: 9,  cor: "#14532d" },
     arroz:       { nome: "Arroz",       nivel: 9,  cor: "#f8fafc" },
-    salmao:      { nome: "Salmão",      nivel: 9,  cor: "#fb923c" },
+    salmao:      { nome: "Salmêo",      nivel: 9,  cor: "#fb923c" },
     pepino:      { nome: "Pepino",      nivel: 10, cor: "#15803d" },
     gergelim:    { nome: "Gergelim",    nivel: 11, cor: "#fef3c7" },
   },
@@ -205,18 +205,18 @@ const CONFIG = {
   // precos: um preço por nível da melhoria (a lista acaba = nível máximo)
   melhorias: {
     chapa:     { nome: "Chapa mais rápida", emoji: "🔥", desc: "Ingredientes chegam mais rápido na bandeja", precos: [30, 70, 140, 250] },
-    balcao:    { nome: "Mais um balcão",    emoji: "🪑", desc: "Mais um cliente ao mesmo tempo",           precos: [45, 140] },
-    decoracao: { nome: "Decoração",         emoji: "🪴", desc: "Clientes esperam mais e dão mais gorjeta", precos: [35, 90, 200] },
+    balcao:    { nome: "Mais um balcêo",    emoji: "🪑", desc: "Mais um cliente ao mesmo tempo",           precos: [45, 140] },
+    decoracao: { nome: "Decoraçêo",         emoji: "🪴", desc: "Clientes esperam mais e dêo mais gorjeta", precos: [35, 90, 200] },
   },
   efeitoChapa: 0.25,           // cada nível da chapa corta 25% do tempo de preparo
-  decoracaoPaciencia: 6,       // +6 s de paciência por nível de decoração
-  decoracaoGorjeta: 0.15,      // +15% de gorjeta por nível de decoração
+  decoracaoPaciencia: 6,       // +6 s de paciência por nível de decoraçêo
+  decoracaoGorjeta: 0.15,      // +15% de gorjeta por nível de decoraçêo
 
   // ---------- MISSÕES ----------
-  // Sempre tem 1 missão na tela. Cumpriu? Comemoração, moedas, XP e a próxima na hora.
+  // Sempre tem 1 missêo na tela. Cumpriu? Comemoraçêo, moedas, XP e a próxima na hora.
   // tipo: "atender" (clientes) · "prato" (prato: id do cardápio) · "combo" (seguidos sem erro)
   //       "gorjeta" (moedas de gorjeta) · "rapido" (monte e entregue em até "segundos") · "melhoria" (compre na loja)
-  prazoMissao: 45,             // se demorar mais que isso, vem outra missão (sem castigo)
+  prazoMissao: 45,             // se demorar mais que isso, vem outra missêo (sem castigo)
   xpMissao: 2,
   missoes: [
     { tipo: "atender",  n: 2,  texto: "Atenda {n} clientes",          premio: 15 },
@@ -243,7 +243,7 @@ const CONFIG = {
     chegou:  ["Oi!", "Tô com fome!", "Capricha!", "Olá!"],
     feliz:   ["Delícia!", "Perfeito!", "Hmmm!", "Voltarei!", "Top!"],
     rapido:  ["Que rápido!", "Uau, voou!", "Relâmpago!"],
-    erro:    ["Não foi isso que pedi!", "Ordem errada!", "Hmm... tá diferente"],
+    erro:    ["Nêo foi isso que pedi!", "Ordem errada!", "Hmm... tá diferente"],
     demorou: ["Demorou demais!", "Vou embora..."],
   },
   cores: { parede: "#ffedd5", azulejo: "#fed7aa", balcao: "#92400e", balcaoTopo: "#c2650f", bandeja: "#292524", despensa: "#18181b" },
@@ -251,7 +251,7 @@ const CONFIG = {
 /* ===================== daqui para baixo é o motor ===================== */
 
 const VERSAO = "0.2.0";
-const FONTE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML;  // cópia do jogo para o botão "Baixar"
+const FONTE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML;  // cópia do jogo para o botêo "Baixar"
 const cv = document.getElementById("c"), ctx = cv.getContext("2d");
 const $ = id => document.getElementById(id);
 const QR_SVG = $("tpl-qr").innerHTML;     // o desenho do QR code (fica no <template> lá em cima)
@@ -295,7 +295,7 @@ const somAcerto = () => [660, 880, 1100].forEach((f, i) => som(f, 0.12, "triangl
 const somErro = () => som(170, 0.28, "sawtooth");
 const somFesta = () => [523, 659, 784, 1047].forEach((f, i) => som(f, 0.16, "triangle", i * 0.09));
 
-// ---------- avisos e comemoração ----------
+// ---------- avisos e comemoraçêo ----------
 let avisoTimer = 0;
 function aviso(txt) { const a = $("aviso"); a.textContent = txt; a.style.opacity = 1; avisoTimer = 1.8; }
 function festa(grande, pequeno) {
@@ -309,7 +309,7 @@ function redimensiona() { dpr = window.devicePixelRatio || 1; cv.width = innerWi
 addEventListener("resize", redimensiona); redimensiona();
 
 // ---------- regras de nível ----------
-let J = null;                 // estado da partida (null = ainda não começou)
+let J = null;                 // estado da partida (null = ainda nêo começou)
 let rodando = false, pausado = false;
 const nivelAtual = () => J ? J.nivel : (salvo.nivel || 1);
 const xpPrecisa = n => CONFIG.xpParaSubir[Math.min(n - 1, CONFIG.xpParaSubir.length - 1)];
@@ -494,7 +494,7 @@ function cumpreMissao() {
   const d = J.missao.def;
   J.feitas.add(J.missao.idx); J.missoesCumpridas++;
   ganhaMoedas(d.premio);
-  festa("✅ MISSÃO CUMPRIDA!", `+${d.premio} 🪙   +${CONFIG.xpMissao} XP`); somFesta();
+  festa("✅ MISSêO CUMPRIDA!", `+${d.premio} 🪙   +${CONFIG.xpMissao} XP`); somFesta();
   const r = $("missao").getBoundingClientRect();
   confete(r.left + r.width / 2, r.bottom + 10);
   novaMissao();
@@ -566,7 +566,7 @@ function demo(dt) {
   const k = c.montado.length + c.fila;
   if (k < c.pedido.length) {
     let id = c.pedido[k];
-    if (Math.random() < 0.04) { const outros = idsDespensa().filter(x => x !== id); if (outros.length) id = sorteia(outros); }  // às vezes erra, para mostrar a reclamação
+    if (Math.random() < 0.04) { const outros = idsDespensa().filter(x => x !== id); if (outros.length) id = sorteia(outros); }  // às vezes erra, para mostrar a reclamaçêo
     tocaIngrediente(id);
   } else if (!c.pendente) { J.acaoDemo = 0.5; entregar(c); }
 }
@@ -578,7 +578,7 @@ function passo(dt) {
   if (!J || !rodando || pausado) return;
   J.t += dt; J.tempo -= dt;
   if (J.tempo <= 0) { J.tempo = 0; fimDoDia(); return; }
-  // clientes chegam, esperam e vão embora
+  // clientes chegam, esperam e vêo embora
   for (let i = 0; i < MAX_BALCOES; i++) {
     const c = J.clientes[i];
     if (!c) { if (i < J.balcoes && (J.espera[i] -= dt) <= 0) J.clientes[i] = novoCliente(); continue; }
@@ -602,8 +602,8 @@ function passo(dt) {
     const c = v.cliente; c.montado.push(v.id); c.fila--;
     if (c.pendente && c.fila === 0) { c.pendente = false; entregar(c); }
   }
-  // missão que demora demais é trocada (sem castigo)
-  if (J.t - J.missao.inicio > CONFIG.prazoMissao) { aviso("⏳ Essa demorou. Bora outra missão!"); J.feitas.add(J.missao.idx); novaMissao(); }
+  // missêo que demora demais é trocada (sem castigo)
+  if (J.t - J.missao.inicio > CONFIG.prazoMissao) { aviso("⏳ Essa demorou. Bora outra missêo!"); J.feitas.add(J.missao.idx); novaMissao(); }
   if (DEMO) demo(dt);
   atualizaHUD();
 }
@@ -874,7 +874,7 @@ function desenhaMontagem(c, cx, cy, S) {
   }
 }
 
-// ---------- cena: parede, clientes, balões e balcão ----------
+// ---------- cena: parede, clientes, balões e balcêo ----------
 function desenhaCliente(cl, s, sel, t) {
   const sc = escalaCliente(s);
   let x = s.x;
@@ -969,7 +969,7 @@ function desenhaCena(t) {
   ctx.strokeStyle = CONFIG.cores.azulejo; ctx.lineWidth = 2;
   for (let x = c.x + 18; x < c.x + c.w; x += 36) { ctx.beginPath(); ctx.moveTo(x, c.y); ctx.lineTo(x, c.y + c.h); ctx.stroke(); }
   for (let y = c.y + 18; y < c.y + c.h; y += 36) { ctx.beginPath(); ctx.moveTo(c.x, y); ctx.lineTo(c.x + c.w, y); ctx.stroke(); }
-  // decoração nível 3: toldo listrado
+  // decoraçêo nível 3: toldo listrado
   if (dec >= 3) {
     ctx.lineWidth = 2; ctx.strokeStyle = CONTORNO;
     for (let i = 0, x = c.x; x < c.x + c.w; i++, x += 40) {
@@ -977,7 +977,7 @@ function desenhaCena(t) {
       fs(i % 2 ? "#fff" : "#ef4444");
     }
   }
-  // decoração nível 2: varal de luzes
+  // decoraçêo nível 2: varal de luzes
   if (dec >= 2) {
     ctx.strokeStyle = "#44403c"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(c.x, c.y + 8);
     for (let x = c.x; x <= c.x + c.w; x += 60) ctx.quadraticCurveTo(x + 30, c.y + 22, x + 60, c.y + 8);
@@ -989,23 +989,23 @@ function desenhaCena(t) {
       ctx.fillStyle = cores[i % 5]; ctx.beginPath(); ctx.arc(x, yy, 4.5, 0, 7); ctx.fill(); ctx.restore();
     }
   }
-  // decoração nível 1: plantas nas pontas do balcão (atrás dos clientes)
+  // decoraçêo nível 1: plantas nas pontas do balcêo (atrás dos clientes)
   if (dec >= 1) { const s = clamp(c.h / 320, 0.6, 1); desenhaPlanta(c.x + 20 * s, L.balcaoY - 4, s); desenhaPlanta(c.x + c.w - 20 * s, L.balcaoY - 4, s); }
   if (!J) return;
-  // clientes (atrás do balcão)
+  // clientes (atrás do balcêo)
   L.slots.forEach((s, i) => {
     const cl = J.clientes[i];
     if (cl) desenhaCliente(cl, s, i === J.sel, t);
     else { ctx.fillStyle = "#9a341288"; ctx.font = "700 13px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.fillText("próximo cliente…", s.x, L.balcaoY - 30); }
   });
-  // balcão de madeira
+  // balcêo de madeira
   const by = L.balcaoY;
   ctx.fillStyle = CONFIG.cores.balcao; ctx.fillRect(c.x, by, c.w, c.y + c.h - by);
   ctx.strokeStyle = "#78350f"; ctx.lineWidth = 2;
   for (let x = c.x + 30; x < c.x + c.w; x += 60) { ctx.beginPath(); ctx.moveTo(x, by + 6); ctx.lineTo(x, c.y + c.h); ctx.stroke(); }
   ctx.fillStyle = CONFIG.cores.balcaoTopo; ctx.fillRect(c.x, by - 5, c.w, 10);
   ctx.strokeStyle = CONTORNO; ctx.lineWidth = 2; ctx.strokeRect(c.x - 2, by - 5, c.w + 4, 10);
-  // barra de paciência de cada cliente (na frente do balcão)
+  // barra de paciência de cada cliente (na frente do balcêo)
   L.slots.forEach((s, i) => {
     const cl = J.clientes[i]; if (!valido(cl)) return;
     const f = clamp(cl.pac / cl.pacMax, 0, 1), bw = s.w * 0.6, bx = s.x - bw / 2, yy = by + 12;
@@ -1058,7 +1058,7 @@ function desenhaDespensa(t) {
   const d = L.despensa, prato = pratoAtual(), cl = J && J.clientes[J.sel];
   ctx.fillStyle = CONFIG.cores.despensa; ctx.fillRect(d.x, d.y, d.w, d.h);
   ctx.fillStyle = "#a1a1aa"; ctx.font = "700 13px system-ui,sans-serif"; ctx.textAlign = "left";
-  ctx.fillText(`Ingredientes · ${prato.nome} — toque na ordem do balão`, d.x + 10, d.y + 17, d.w - 20);
+  ctx.fillText(`Ingredientes · ${prato.nome} — toque na ordem do balêo`, d.x + 10, d.y + 17, d.w - 20);
   // dica para quem está começando: o próximo ingrediente certo brilha
   const proximo = J && J.nivel <= CONFIG.dicaAteNivel && valido(cl) ? cl.pedido[cl.montado.length + cl.fila] : null;
   for (const g of L.ingr) {
@@ -1109,13 +1109,13 @@ function telaInicio() {
   rodando = false;
   const nv = salvo.nivel || 1;
   tela(`<h1>🍔 ${CONFIG.titulo}</h1>
-    <p>Os clientes pedem no <b>balão</b>. Toque nos <b>ingredientes na ordem</b> para montar o prato na bandeja e toque em <b>ENTREGAR</b>.
+    <p>Os clientes pedem no <b>balêo</b>. Toque nos <b>ingredientes na ordem</b> para montar o prato na bandeja e toque em <b>ENTREGAR</b>.
     Quanto mais rápido, maior a <b>gorjeta</b>!</p>
     <p style="font-size:14px">Hambúrguer → pizza → açaí → pastel → sushi: cada nível traz ingrediente novo.<br>
     PC: teclas <b>1–9</b> = ingredientes · <b>Enter</b> = entregar · <b>Backspace</b> = limpar · <b>←/→</b> = trocar cliente · <b>U</b> = loja</p>
     <span class="nv">⭐ Nível ${nv}${salvo.recorde ? ` · Recorde 🪙 ${salvo.recorde}` : ""}</span>
     <div class="linha"><button class="btn" onclick="novaPartida()">▶ Jogar</button>
-    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versão</button></div>
+    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versêo</button></div>
     ${nv > 1 ? `<p style="font-size:12px;margin-top:10px"><a href="#" style="color:#a1a1aa" onclick="recomeca();return false">recomeçar do nível 1</a></p>` : ""}
     <p style="font-size:12px;color:#888;margin-top:10px">Fábrica de Jogos INEMA · v${VERSAO}</p>`);
 }
@@ -1147,18 +1147,18 @@ function fimDoDia() {
     <p><span class="nv">⭐ Nível ${J.nivel} · +${J.xpPartida} XP</span></p>
     <p>${novo ? "⭐ Novo recorde seu!" : `Seu recorde: 🪙 ${salvo.recorde || 0}`}</p>
     <div class="linha"><button class="btn" onclick="novaPartida()">↻ Jogar de novo</button>
-    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versão</button></div>`);
+    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versêo</button></div>`);
 }
 function telaCriar() {
   rodando = false; pausado = false;
-  tela(`<h1>🛠️ Crie a sua versão</h1>
+  tela(`<h1>🛠️ Crie a sua versêo</h1>
     <p><b>1.</b> Baixe este jogo (é um arquivo só).<br>
     <b>2.</b> Abra o arquivo num editor de texto e mude o <b>CONFIG</b> no topo: <b>ingredientes</b>, <b>cardápios</b>, preços, paciência dos clientes, <b>melhorias</b> e <b>missões</b>.<br>
     <b>3.</b> Quer mais? Cole o arquivo numa IA (ChatGPT, Gemini, Claude) e peça, por exemplo:</p>
     <pre>Neste jogo, crie o cardápio "Tapioca" no nível 4,
 com os ingredientes goma, coco, queijo e presunto,
 cada um desenhado no canvas como os outros.
-Crie também a missão "Faça 3 tapiocas".
+Crie também a missêo "Faça 3 tapiocas".
 Explique o que você mudou.</pre>
     <div class="linha"><button class="btn" onclick="baixar()">⬇ Baixar o jogo</button>
     <button class="btn sec" onclick="telaInicio()">Voltar</button></div>

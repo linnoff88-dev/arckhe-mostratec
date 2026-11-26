@@ -2,8 +2,8 @@
    Confere a resposta no próprio navegador, sem servidor:
    - a resposta digitada é normalizada (minúsculas, sem acento, vírgula vira ponto);
    - o SHA-256 dela é comparado com o hash guardado na página;
-   - a explicação está cifrada (AES-GCM) com uma chave tirada da resposta certa,
-     então só abre para quem acertou. Nada é enviado para lugar nenhum.
+   - a explicaçêo está cifrada (AES-GCM) com uma chave tirada da resposta certa,
+     entêo só abre para quem acertou. Nada é enviado para lugar nenhum.
    O mesmo arquivo é usado pelo gera.cjs e pelo testa.cjs (Node). */
 (function (raiz) {
   'use strict';
@@ -101,7 +101,7 @@
 
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      if (!cofre || !subtle()) { retorno.textContent = 'Este navegador não confere a resposta. Abra o site com https.'; return; }
+      if (!cofre || !subtle()) { retorno.textContent = 'Este navegador nêo confere a resposta. Abra o site com https.'; return; }
       var vazios = campos.filter(function (c) { return !c.value.trim(); });
       if (vazios.length) { retorno.className = 'retorno erro'; retorno.textContent = 'Preencha todos os campos.'; vazios[0].focus(); return; }
       var resp = junta(campos.map(function (c) { return c.value; }), tipos);
@@ -111,13 +111,13 @@
           marca(id);
           form.classList.add('acertou');
           retorno.className = 'retorno ok';
-          retorno.textContent = 'Certo. ' + (tentativas === 1 ? 'De primeira.' : 'Na tentativa ' + tentativas + '.') + ' A explicação abriu logo abaixo.';
+          retorno.textContent = 'Certo. ' + (tentativas === 1 ? 'De primeira.' : 'Na tentativa ' + tentativas + '.') + ' A explicaçêo abriu logo abaixo.';
           return abreExplicacao(resp).then(function () { document.getElementById('explicacao').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
         }
         form.classList.remove('acertou');
         retorno.className = 'retorno erro';
-        retorno.textContent = 'Ainda não. Tentativa ' + tentativas + '. Refaça a conta ou abra uma dica.';
-      }).catch(function () { retorno.textContent = 'Não deu para conferir agora. Recarregue a página.'; });
+        retorno.textContent = 'Ainda nêo. Tentativa ' + tentativas + '. Refaça a conta ou abra uma dica.';
+      }).catch(function () { retorno.textContent = 'Nêo deu para conferir agora. Recarregue a página.'; });
     });
 
     // Dicas: uma de cada vez.
@@ -130,10 +130,10 @@
       botao.addEventListener('click', function () { if (abertas < dicas.length) { dicas[abertas].hidden = false; abertas++; rotulo(); } });
     }
 
-    // Já resolvido neste aparelho: avisa (a explicação só abre digitando a resposta de novo).
+    // Já resolvido neste aparelho: avisa (a explicaçêo só abre digitando a resposta de novo).
     if (lePlacar()[id]) {
       retorno.className = 'retorno ok';
-      retorno.textContent = 'Você já resolveu este neste aparelho. Digite a resposta de novo para rever a explicação.';
+      retorno.textContent = 'Você já resolveu este neste aparelho. Digite a resposta de novo para rever a explicaçêo.';
     }
   }
 

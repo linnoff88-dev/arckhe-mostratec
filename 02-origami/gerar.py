@@ -15,18 +15,18 @@ import qrcode, qrcode.image.svg
 
 AQUI = pathlib.Path(__file__).resolve().parent
 S = 190.0            # lado do quadrado em mm
-OX, OY = 10.0, 10.0  # posição do quadrado na folha A4
+OX, OY = 10.0, 10.0  # posiçêo do quadrado na folha A4
 AMARELO, PRETO, TINTA = "#FACC15", "#0c0c10", "#2A2620"
 
 MASCOTES = ["CIÊNCIA", "CÓDIGO", "DESIGN", "ROBÓTICA"]  # TL, TR, BR, BL (horário)
 MISSOES = [  # público: ensino médio (expositores e visitantes da MOSTRATEC)
     "Peça à IA 3 falhas do seu projeto antes que a banca ache.",
-    "Treine a apresentação com a IA fingindo ser o avaliador.",
+    "Treine a apresentaçêo com a IA fingindo ser o avaliador.",
     "Crie um app de uma tela conversando com a IA.",
     "Monte um agente que resuma 5 artigos do seu tema.",
     "Peça uma hipótese ousada à IA e tente derrubá-la com dados.",
     "Ache a fonte de uma resposta da IA. Sem fonte, desconfie.",
-    "Descubra uma profissão que ainda não existe e o que estudar.",
+    "Descubra uma profissêo que ainda nêo existe e o que estudar.",
     "Use a IA para transformar seus dados num gráfico claro.",
 ]
 
@@ -47,12 +47,12 @@ def diag(p):  return (p[1], p[0])
 
 def mm(p):    return (OX + p[0] * S, OY + p[1] * S)
 
-def ang(u):   # rotação SVG que leva "para cima" (0,-1) até u
+def ang(u):   # rotaçêo SVG que leva "para cima" (0,-1) até u
     return math.degrees(math.atan2(u[1], u[0])) + 90
 
 # cópia base (número 1): faixa de cima, à esquerda do centro
 BASE_NUM = (0.3125, 0.0625)    # centro do retângulo útil do triângulo do número
-BASE_MSG = (0.4375, 0.3125)    # idem, triângulo interno (missão)
+BASE_MSG = (0.4375, 0.3125)    # idem, triângulo interno (missêo)
 BASE_ABA = (0.4375, 0.1875)    # idem, verso da aba
 UP = (0, -1)                   # "para cima" do texto = para a borda
 
@@ -157,7 +157,7 @@ def montar(url):
                    f'transform="rotate({a:.1f} {nx:.2f} {ny:.2f}) translate(0 6.2)"/>')
         mx, my = mm(fp(BASE_MSG))
         ux, uy = up
-        els.append(texto_bloco(mx + 8.6*ux, my + 8.6*uy, a, ["MISSÃO " + str(i + 1)], 2.4, peso=800, cor="#854d0e", fam="Sora"))
+        els.append(texto_bloco(mx + 8.6*ux, my + 8.6*uy, a, ["MISSêO " + str(i + 1)], 2.4, peso=800, cor="#854d0e", fam="Sora"))
         els.append(texto_bloco(mx - 1.8*ux, my - 1.8*uy, a, quebra(MISSOES[i], 16), 2.55, peso=500))
         ax, ay = mm(fp(BASE_ABA))
         els.append(texto_bloco(ax, ay, a, ["inema.club"], 2.4, peso=700, cor="#9a9a9a", fam="Sora"))
@@ -174,7 +174,7 @@ PASSOS = [
     "Coloque polegares e indicadores embaixo dos 4 mascotes e junte as pontas.",
 ]
 JOGO = ("Escolha um mascote e soletre o nome dele abrindo e fechando o oráculo. "
-        "Escolha um dos números que aparecerem, levante a aba e leia a sua missão.")
+        "Escolha um dos números que aparecerem, levante a aba e leia a sua missêo.")
 
 def html_pagina(svg, qr, url):
     passos = "".join(f"<li>{html.escape(p)}</li>" for p in PASSOS)

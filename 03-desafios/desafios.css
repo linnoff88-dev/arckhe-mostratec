@@ -46,7 +46,7 @@ section{scroll-margin-top:70px}
 .mais-dica{cursor:pointer}
 .mais-dica:disabled{opacity:.5;cursor:default}
 
-/* explicação, só depois de acertar */
+/* explicaçêo, só depois de acertar */
 #explicacao{border-top:1px solid var(--line);margin-top:30px}
 .exp{max-width:var(--ler)}
 .exp ul{padding-left:20px}

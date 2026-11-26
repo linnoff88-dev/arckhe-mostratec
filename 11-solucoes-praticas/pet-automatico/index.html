@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pet automático</title>
-<meta name="description" content="Guia para montar um comedouro com ESP32 que serve a ração na hora certa, pesa o pote e avisa se o pet não comeu: servo, célula de carga com HX711 e boia de água. Peças, ligação, código, IA e ficha de negócio.">
+<meta name="description" content="Guia para montar um comedouro com ESP32 que serve a raçêo na hora certa, pesa o pote e avisa se o pet nêo comeu: servo, célula de carga com HX711 e boia de água. Peças, ligaçêo, código, IA e ficha de negócio.">
 <link rel="stylesheet" href="../../assets/pagina.css">
 <style>
   section{scroll-margin-top:70px}
@@ -31,7 +31,7 @@
     <nav class="nav" aria-label="Soluções">
       <a class="capa-link" href="../../">← Mostratec</a>
       <a href="../pet-automatico/" aria-current="page">Pet</a>
-      <a href="../irrigacao/">Irrigação</a>
+      <a href="../irrigacao/">Irrigaçêo</a>
       <a href="../nutrientes/">Nutrientes</a>
       <a href="../vigilancia/">Câmera</a>
       <a href="../energia/">Energia</a>
@@ -45,16 +45,16 @@
 
   <div class="hero">
     <img class="foto-topo" src="../img/pet-automatico.webp" alt="Comedouro automático com balança e ESP32 ao lado de um gato" width="1280" height="720">
-    <span class="chip">Solução 1 · Pet automático</span>
-    <h1>Comedouro que serve na hora e <em>avisa se o pet não comeu</em></h1>
-    <p class="lead">Um servo abre a portinhola da ração nos horários que você escolhe. Uma balança embaixo do pote mede quanto o pet comeu, e uma boia avisa quando a água acaba. Serve para quem trabalha fora, viaja no feriado ou cuida de vários animais.</p>
+    <span class="chip">Soluçêo 1 · Pet automático</span>
+    <h1>Comedouro que serve na hora e <em>avisa se o pet nêo comeu</em></h1>
+    <p class="lead">Um servo abre a portinhola da raçêo nos horários que você escolhe. Uma balança embaixo do pote mede quanto o pet comeu, e uma boia avisa quando a água acaba. Serve para quem trabalha fora, viaja no feriado ou cuida de vários animais.</p>
     <div class="tags"><span class="tag">Kit R$ 120–200</span><span class="tag">Dificuldade: média</span><span class="tag">Tudo em 3,3 V e 5 V</span></div>
     <div class="acoes">
       <a class="btn pri" href="#pecas">Lista de compras</a>
       <a class="btn" href="#codigo">Ver o código</a>
     </div>
     <nav class="indice" aria-label="Nesta página">
-      <a class="tag" href="#como">Como funciona</a><a class="tag" href="#pecas">Peças</a><a class="tag" href="#ligacao">Ligação</a><a class="tag" href="#passos">Passo a passo</a><a class="tag" href="#codigo">Código</a><a class="tag" href="#ia">IA</a><a class="tag" href="#teste">Teste</a><a class="tag" href="#negocio">Ficha de negócio</a>
+      <a class="tag" href="#como">Como funciona</a><a class="tag" href="#pecas">Peças</a><a class="tag" href="#ligacao">Ligaçêo</a><a class="tag" href="#passos">Passo a passo</a><a class="tag" href="#codigo">Código</a><a class="tag" href="#ia">IA</a><a class="tag" href="#teste">Teste</a><a class="tag" href="#negocio">Ficha de negócio</a>
     </nav>
   </div>
 
@@ -62,7 +62,7 @@
     <p class="sec">Como funciona</p>
     <h2>Serve, pesa, confere, avisa</h2>
     <figure class="fig">
-      <svg viewBox="0 0 400 420" role="img" aria-label="Fluxo do comedouro: na hora da refeição o servo abre a portinhola, a balança pesa o pote, três horas depois o ESP32 confere quanto sumiu e avisa se o pet não comeu; o painel mostra tudo no celular">
+      <svg viewBox="0 0 400 420" role="img" aria-label="Fluxo do comedouro: na hora da refeiçêo o servo abre a portinhola, a balança pesa o pote, três horas depois o ESP32 confere quanto sumiu e avisa se o pet nêo comeu; o painel mostra tudo no celular">
         <g fill="none" stroke="var(--line)" stroke-width="2">
           <rect x="20" y="10" width="360" height="62" rx="12"/>
           <rect x="20" y="110" width="360" height="62" rx="12"/>
@@ -77,11 +77,11 @@
           <path d="M295 272v32"/><path d="M288 297l7 7 7-7"/>
         </g>
         <g font-family="Sora,Inter,sans-serif" font-weight="700" font-size="17" fill="var(--txt)" text-anchor="middle">
-          <text x="200" y="36">Hora da refeição</text>
+          <text x="200" y="36">Hora da refeiçêo</text>
           <text x="200" y="136">Servo abre a portinhola</text>
           <text x="200" y="236">3 horas depois</text>
           <text x="105" y="336">Comeu</text>
-          <text x="295" y="336">Não comeu</text>
+          <text x="295" y="336">Nêo comeu</text>
         </g>
         <g font-family="Inter,sans-serif" font-size="15" fill="var(--mut)" text-anchor="middle">
           <text x="200" y="58">7 h e 18 h, pelo relógio da internet</text>
@@ -92,9 +92,9 @@
           <text x="200" y="408">A boia avisa a qualquer hora se a água baixar.</text>
         </g>
       </svg>
-      <figcaption>Horários, tempo de abertura (0,6 s), espera (3 h) e mínimo (10 g) são pontos de partida. Ajuste depois dos testes com a ração e o pet de verdade.</figcaption>
+      <figcaption>Horários, tempo de abertura (0,6 s), espera (3 h) e mínimo (10 g) sêo pontos de partida. Ajuste depois dos testes com a raçêo e o pet de verdade.</figcaption>
     </figure>
-    <p class="ler">O ESP32 pega a hora certa da internet. Na hora da refeição, gira o servo, que abre a portinhola de um reservatório (uma garrafa PET de boca para baixo serve) e solta a ração no pote. O pote fica em cima de uma célula de carga, uma barrinha de metal que entorta um pouco com o peso; o módulo HX711 transforma essa deformação em gramas. Três horas depois, o ESP32 compara o peso: se quase nada sumiu, marca "não comeu".</p>
+    <p class="ler">O ESP32 pega a hora certa da internet. Na hora da refeiçêo, gira o servo, que abre a portinhola de um reservatório (uma garrafa PET de boca para baixo serve) e solta a raçêo no pote. O pote fica em cima de uma célula de carga, uma barrinha de metal que entorta um pouco com o peso; o módulo HX711 transforma essa deformaçêo em gramas. Três horas depois, o ESP32 compara o peso: se quase nada sumiu, marca "nêo comeu".</p>
   </section>
 
   <section id="pecas">
@@ -105,7 +105,7 @@
       <thead><tr><th>Peça</th><th>Para que serve</th><th>Preço aprox.</th></tr></thead>
       <tbody>
         <tr><td><b>ESP32 DevKit V1</b> (30 pinos)</td><td>O cérebro, com Wi-Fi e relógio pela internet</td><td>R$ 35–45</td></tr>
-        <tr><td><b>Servo MG90S</b> (engrenagem de metal)</td><td>Abre e fecha a portinhola. O SG90, de plástico, quebra com ração dura</td><td>R$ 18–25</td></tr>
+        <tr><td><b>Servo MG90S</b> (engrenagem de metal)</td><td>Abre e fecha a portinhola. O SG90, de plástico, quebra com raçêo dura</td><td>R$ 18–25</td></tr>
         <tr><td><b>Célula de carga 1 kg + módulo HX711</b></td><td>A balança embaixo do pote</td><td>R$ 18–28</td></tr>
         <tr><td><b>Sensor de nível tipo boia</b> (chave boia)</td><td>Avisa quando a água do bebedouro baixa</td><td>R$ 12–18</td></tr>
         <tr><td><b>Capacitor 470 µF</b> 16 V</td><td>Segura o pico de energia do servo</td><td>R$ 2–3</td></tr>
@@ -115,14 +115,14 @@
         <tr><td><b>Total</b></td><td></td><td><b>R$ 120–200</b></td></tr>
       </tbody>
     </table></div>
-    <p class="ler" style="color:var(--mut);font-size:15px">Preços aproximados de loja online brasileira em outubro de 2026, a conferir antes de comprar. A câmera opcional (ESP32-CAM, seção de IA) não entra nesse total.</p>
+    <p class="ler" style="color:var(--mut);font-size:15px">Preços aproximados de loja online brasileira em outubro de 2026, a conferir antes de comprar. A câmera opcional (ESP32-CAM, seçêo de IA) nêo entra nesse total.</p>
   </section>
 
   <section id="ligacao">
-    <p class="sec">Ligação</p>
+    <p class="sec">Ligaçêo</p>
     <h2>O circuito, pino por pino</h2>
     <figure class="fig">
-      <svg viewBox="0 0 400 600" role="img" aria-label="Diagrama de ligação: GPIO 16 no DT e GPIO 17 no SCK do HX711, GPIO 18 no sinal do servo, GPIO 27 na boia; a célula de carga liga no HX711 por quatro fios">
+      <svg viewBox="0 0 400 600" role="img" aria-label="Diagrama de ligaçêo: GPIO 16 no DT e GPIO 17 no SCK do HX711, GPIO 18 no sinal do servo, GPIO 27 na boia; a célula de carga liga no HX711 por quatro fios">
         <!-- ESP32 -->
         <rect x="8" y="20" width="124" height="400" rx="10" fill="var(--card)" stroke="var(--amb)" stroke-width="2"/>
         <text x="70" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="18" fill="var(--txt)">ESP32</text>
@@ -195,7 +195,7 @@
         <tr><td><b>Célula de carga</b></td><td>vermelho · preto · branco · verde</td><td>No HX711: E+ · E− · A− · A+</td></tr>
       </tbody>
     </table></div>
-    <div class="dica"><b>Por que a boia não precisa de resistor?</b> O código liga o resistor interno do GPIO 27 (<code>INPUT_PULLUP</code>). Com a boia fechada, o pino lê LOW; aberta, lê HIGH. Os pinos 34 a 39 não têm esse resistor, por isso a boia não vai neles.</div>
+    <div class="dica"><b>Por que a boia nêo precisa de resistor?</b> O código liga o resistor interno do GPIO 27 (<code>INPUT_PULLUP</code>). Com a boia fechada, o pino lê LOW; aberta, lê HIGH. Os pinos 34 a 39 nêo têm esse resistor, por isso a boia nêo vai neles.</div>
   </section>
 
   <section id="passos">
@@ -207,8 +207,8 @@
       <li><b>Monte a balança.</b> Parafuse a célula de carga entre duas tábuas: uma ponta presa na base, a outra presa no prato onde fica o pote. A seta gravada na célula aponta para baixo, no sentido do peso.</li>
       <li><b>Ligue o HX711 e calibre.</b> Grave o código com <code>FATOR = 1.0</code> e o pote vazio no prato. No Monitor Serial (115200) aparece um número grande. Ponha um objeto de peso conhecido (pese na balança de cozinha, por exemplo 200 g) e anote o número. <code>FATOR = número ÷ gramas</code>. Troque no código e grave de novo.</li>
       <li><b>Monte a portinhola.</b> Corte uma lâmina de plástico ou MDF que tampe a boca da garrafa e prenda no braço do servo. Em 0° fica fechada, em 90° abre.</li>
-      <li><b>Ligue o servo com o capacitor</b> e teste: o servo tem que girar só na hora da refeição. Para testar sem esperar, mude um horário de <code>REFEICOES</code> para a hora atual.</li>
-      <li><b>Ajuste a porção.</b> Encha o reservatório e veja quantos gramas caem em cada abertura. Aumente ou diminua <code>ABRE_MS</code> até chegar na porção que o veterinário indicou.</li>
+      <li><b>Ligue o servo com o capacitor</b> e teste: o servo tem que girar só na hora da refeiçêo. Para testar sem esperar, mude um horário de <code>REFEICOES</code> para a hora atual.</li>
+      <li><b>Ajuste a porçêo.</b> Encha o reservatório e veja quantos gramas caem em cada abertura. Aumente ou diminua <code>ABRE_MS</code> até chegar na porçêo que o veterinário indicou.</li>
       <li><b>Instale a boia</b> no bebedouro, na altura mínima de água, e confira no painel: água baixa aparece como "BAIXA".</li>
       <li><b>Abra o painel.</b> O Monitor Serial mostra o IP (ex.: 192.168.0.50). Digite no navegador do celular, na mesma rede Wi-Fi.</li>
     </ol>
@@ -239,7 +239,7 @@ const int PINO_SCK = 17;
 // GPIO 27: boia (outro fio no GND)
 const int PINO_BOIA = 27;
 
-// Calibração: comece com 1.0
+// Calibraçêo: comece com 1.0
 // FATOR = número lido / gramas do peso
 float FATOR = 1.0;
 
@@ -251,7 +251,7 @@ const int ABRE_MS = 600;
 // confere 3 h depois de servir
 const unsigned long CONFERE_MS =
   3UL * 3600 * 1000;
-// sumiu menos que isso = "não comeu"
+// sumiu menos que isso = "nêo comeu"
 const float MINIMO_G = 10;
 
 Servo porta;
@@ -277,7 +277,7 @@ void servir() {
   porta.write(90);
   delay(ABRE_MS);
   porta.write(0);
-  // ração assenta no pote
+  // raçêo assenta no pote
   delay(2000);
   servido = lerPeso();
   horaServiu = millis();
@@ -312,7 +312,7 @@ void painel() {
   h += String(comidoHoje, 0) + " g";
   h += "&lt;br&gt;Água: ";
   h += aguaOk ? "ok" : "BAIXA";
-  if (naoComeu) h += "&lt;br&gt;&lt;b&gt;NÃO COMEU&lt;/b&gt;";
+  if (naoComeu) h += "&lt;br&gt;&lt;b&gt;NêO COMEU&lt;/b&gt;";
   h += "&lt;/p&gt;";
   servidor.send(200, "text/html", h);
 }
@@ -384,9 +384,9 @@ void loop() {
     <p class="sec">A camada de IA</p>
     <h2>O que a IA faz neste projeto</h2>
     <div class="grade">
-      <div class="card"><h3>Aviso de "não comeu"</h3><p>A regra simples já está no código. Na versão 2, guarde os gramas de cada dia e peça à IA para comparar com a média: "hoje ele comeu 40% menos que na semana". Mudança de apetite é motivo para ir ao veterinário.</p></div>
+      <div class="card"><h3>Aviso de "nêo comeu"</h3><p>A regra simples já está no código. Na versêo 2, guarde os gramas de cada dia e peça à IA para comparar com a média: "hoje ele comeu 40% menos que na semana". Mudança de apetite é motivo para ir ao veterinário.</p></div>
       <div class="card"><h3>Resumo do dia</h3><p>Um script no computador lê os dados do ESP32 e pede a um modelo de IA um resumo curto para mandar ao dono que está viajando.</p></div>
-      <div class="card"><h3>Câmera que reconhece o pet</h3><p>Opcional: uma ESP32-CAM tira foto quando o peso muda. Um modelo de visão diz se foi o gato, o cachorro ou nenhum animal. Com dois pets, você descobre quem comeu.</p></div>
+      <div class="card"><h3>Câmera que reconhece o pet</h3><p>Opcional: uma ESP32-CAM tira foto quando o peso muda. Um modelo de visêo diz se foi o gato, o cachorro ou nenhum animal. Com dois pets, você descobre quem comeu.</p></div>
     </div>
     <p class="ler">Script de resumo, em Python, rodando no computador na mesma rede:</p>
 <pre><code># resumo.py — roda no computador,
@@ -414,8 +414,8 @@ print(prompt)
 #   com a SUA chave numa variável de
 #   ambiente (nunca escrita no código); ou
 # - rode um modelo local no PC, sem chave.</code></pre>
-    <div class="alerta"><b>Chave de IA é como senha.</b> Nunca escreva a chave dentro do código do ESP32 nem em arquivo que vai para o GitHub. Guarde numa variável de ambiente do computador e siga a documentação do serviço que você escolheu.</div>
-    <div class="alerta"><b>Câmera tem regra.</b> Aponte a câmera só para o comedouro, de cima para baixo, sem pegar o rosto de quem passa. Avise as pessoas da casa que há câmera, não publique as fotos e apague as que não precisar no fim do dia.</div>
+    <div class="alerta"><b>Chave de IA é como senha.</b> Nunca escreva a chave dentro do código do ESP32 nem em arquivo que vai para o GitHub. Guarde numa variável de ambiente do computador e siga a documentaçêo do serviço que você escolheu.</div>
+    <div class="alerta"><b>Câmera tem regra.</b> Aponte a câmera só para o comedouro, de cima para baixo, sem pegar o rosto de quem passa. Avise as pessoas da casa que há câmera, nêo publique as fotos e apague as que nêo precisar no fim do dia.</div>
   </section>
 
   <section id="teste">
@@ -424,9 +424,9 @@ print(prompt)
     <div class="teste"><b>Checklist</b>
       <ul>
         <li>Com o pote vazio, o painel marca perto de 0 g; com o peso conhecido, marca o peso certo (erro de até 5 g).</li>
-        <li>O servo abre e fecha só no horário, e a portinhola fecha de verdade (sem ração escorrendo).</li>
-        <li>Cada abertura solta sempre mais ou menos a mesma porção. Teste 5 vezes e anote.</li>
-        <li>Tirando a ração do pote com a mão, o painel não mostra "NÃO COMEU" na conferência.</li>
+        <li>O servo abre e fecha só no horário, e a portinhola fecha de verdade (sem raçêo escorrendo).</li>
+        <li>Cada abertura solta sempre mais ou menos a mesma porçêo. Teste 5 vezes e anote.</li>
+        <li>Tirando a raçêo do pote com a mêo, o painel nêo mostra "NêO COMEU" na conferência.</li>
         <li>Tirando a água, aparece "BAIXA" em até 2 segundos.</li>
         <li>Uma semana inteira com você em casa antes do primeiro feriado.</li>
       </ul>
@@ -437,14 +437,14 @@ print(prompt)
         <tr><td><b>Peso negativo ou que sobe sozinho</b></td><td>Balança zerada com o pote cheio, ou célula montada ao contrário</td><td>Ligue com o pote vazio; confira a seta da célula e os parafusos</td></tr>
         <tr><td><b>Peso sempre 0</b></td><td>DT e SCK trocados, ou fio da célula solto</td><td>DT no GPIO 16, SCK no GPIO 17; confira as 4 cores no HX711</td></tr>
         <tr><td><b>ESP32 reinicia quando o servo gira</b></td><td>Pico de energia do servo</td><td>Capacitor de 470 µF no servo e fonte de 2 A</td></tr>
-        <tr><td><b>Ração trava na portinhola</b></td><td>Grão grande, boca estreita ou abertura curta</td><td>Boca mais larga, rampa inclinada, aumente <code>ABRE_MS</code></td></tr>
+        <tr><td><b>Raçêo trava na portinhola</b></td><td>Grêo grande, boca estreita ou abertura curta</td><td>Boca mais larga, rampa inclinada, aumente <code>ABRE_MS</code></td></tr>
         <tr><td><b>Serve na hora errada</b></td><td>Fuso horário ou ESP32 sem internet ao ligar</td><td>Confira o <code>-3 * 3600</code>; o relógio só funciona depois de pegar a hora da internet</td></tr>
         <tr><td><b>Água "BAIXA" com o pote cheio</b></td><td>Boia montada ao contrário</td><td>Vire a boia ou troque <code>LOW</code> por <code>HIGH</code> na linha da boia</td></tr>
       </tbody>
     </table></div>
-    <p class="ler"><b>Caderno de testes.</b> Cada vez que mudar alguma coisa, anote numa linha. A tabela da porção certa para cada ração vira argumento de venda.</p>
+    <p class="ler"><b>Caderno de testes.</b> Cada vez que mudar alguma coisa, anote numa linha. A tabela da porçêo certa para cada raçêo vira argumento de venda.</p>
     <div class="tabela"><table>
-      <thead><tr><th>Data</th><th>Versão</th><th>O que mudou</th><th>Resultado</th></tr></thead>
+      <thead><tr><th>Data</th><th>Versêo</th><th>O que mudou</th><th>Resultado</th></tr></thead>
       <tbody>
         <tr><td>20/10</td><td><b>v1</b></td><td>Abertura de 0,6 s</td><td>Caíram 15 g, pouco para um gato adulto</td></tr>
         <tr><td>21/10</td><td><b>v2</b></td><td>Abertura de 1,2 s e rampa no funil</td><td>Caíram de 38 g a 44 g em 5 testes</td></tr>
@@ -456,8 +456,8 @@ print(prompt)
   <section id="seguranca">
     <p class="sec">Segurança</p>
     <h2>Pet, peça que mexe e fio</h2>
-    <div class="alerta"><b>O pet não pode alcançar fio nem peça móvel.</b> O servo e a portinhola ficam dentro da caixa, longe da pata e do focinho; o pet só alcança o pote. Passe os fios por dentro da caixa ou por um tubo espiral: cachorro e gato roem cabo. Use só a fonte de 5 V pronta, nunca fio de tomada emendado.</div>
-    <div class="alerta"><b>O aparelho não substitui uma pessoa.</b> Ração pode travar e Wi-Fi pode cair. Deixe sempre uma reserva de água, peça a alguém para passar a cada um ou dois dias e não use o comedouro como única fonte de comida em viagem longa.</div>
+    <div class="alerta"><b>O pet nêo pode alcançar fio nem peça móvel.</b> O servo e a portinhola ficam dentro da caixa, longe da pata e do focinho; o pet só alcança o pote. Passe os fios por dentro da caixa ou por um tubo espiral: cachorro e gato roem cabo. Use só a fonte de 5 V pronta, nunca fio de tomada emendado.</div>
+    <div class="alerta"><b>O aparelho nêo substitui uma pessoa.</b> Raçêo pode travar e Wi-Fi pode cair. Deixe sempre uma reserva de água, peça a alguém para passar a cada um ou dois dias e nêo use o comedouro como única fonte de comida em viagem longa.</div>
   </section>
 
   <section id="negocio">
@@ -468,10 +468,10 @@ print(prompt)
       <tbody>
         <tr><td><b>Quem compra</b></td><td>Dono de pet que trabalha fora ou viaja no feriado, pet shop que revende com a marca da loja, hotelzinho e creche de pet (vários comedouros num painel só)</td></tr>
         <tr><td><b>Custo do kit</b></td><td>R$ 120–200 (lista acima, a conferir)</td></tr>
-        <tr><td><b>Preço sugerido</b></td><td>R$ 300–450 o comedouro montado, calibrado e testado (sugestão)</td></tr>
-        <tr><td><b>Mão de obra</b></td><td>1 hora para instalar, calibrar a porção com a ração do cliente, programar os horários e ensinar o painel</td></tr>
-        <tr><td><b>Assinatura opcional</b></td><td>R$ 10–20 por mês: alertas, resumo da semana e ajuste da porção (sugestão)</td></tr>
-        <tr><td><b>Argumento de economia</b></td><td>Mostre o número: custo da ração por dia = gramas comidas × preço do quilo ÷ 1000. Compare com o preço de uma visita de cuidador no feriado (pergunte o valor na sua cidade)</td></tr>
+        <tr><td><b>Preço sugerido</b></td><td>R$ 300–450 o comedouro montado, calibrado e testado (sugestêo)</td></tr>
+        <tr><td><b>Mêo de obra</b></td><td>1 hora para instalar, calibrar a porçêo com a raçêo do cliente, programar os horários e ensinar o painel</td></tr>
+        <tr><td><b>Assinatura opcional</b></td><td>R$ 10–20 por mês: alertas, resumo da semana e ajuste da porçêo (sugestêo)</td></tr>
+        <tr><td><b>Argumento de economia</b></td><td>Mostre o número: custo da raçêo por dia = gramas comidas × preço do quilo ÷ 1000. Compare com o preço de uma visita de cuidador no feriado (pergunte o valor na sua cidade)</td></tr>
       </tbody>
     </table></div>
     <div class="dica"><b>Venda para o pet shop.</b> Um pet shop que revende ganha um produto com a marca dele, e você ganha vários clientes de uma vez. Leve um comedouro funcionando e o caderno de testes com as porções medidas.</div>
@@ -480,10 +480,10 @@ print(prompt)
   <section id="alem">
     <p class="sec">Para ir além</p>
     <h2>Próximos passos</h2>
-    <p class="ler">Para entender como um modelo reconhece o pet numa foto, siga o curso <a href="https://inematds.github.io/vla/" target="_blank" rel="noopener">Visão e ação (VLA)</a>. Para controlar servos e sensores com mais precisão, veja <a href="https://inematds.github.io/robot/" target="_blank" rel="noopener">Robótica</a>. Todos os cursos são abertos e gratuitos no <a class="clube" href="https://inema.club/?src=mostratec" target="_blank" rel="noopener">INEMA.CLUB</a>.</p>
+    <p class="ler">Para entender como um modelo reconhece o pet numa foto, siga o curso <a href="https://inematds.github.io/vla/" target="_blank" rel="noopener">Visêo e açêo (VLA)</a>. Para controlar servos e sensores com mais precisêo, veja <a href="https://inematds.github.io/robot/" target="_blank" rel="noopener">Robótica</a>. Todos os cursos sêo abertos e gratuitos no <a class="clube" href="https://inema.club/?src=mostratec" target="_blank" rel="noopener">INEMA.CLUB</a>.</p>
     <div class="vizinhas">
       <a class="btn" href="../">← Todas as soluções</a>
-      <a class="btn" href="../irrigacao/">Irrigação →</a>
+      <a class="btn" href="../irrigacao/">Irrigaçêo →</a>
     </div>
   </section>
 
@@ -495,7 +495,7 @@ print(prompt)
   </div>
 </footer>
 <script>
-  // botão "Copiar" em cada bloco de código
+  // botêo "Copiar" em cada bloco de código
   document.querySelectorAll('pre').forEach(function (pre) {
     var caixa = document.createElement('div'); caixa.className = 'codigo';
     pre.parentNode.insertBefore(caixa, pre); caixa.appendChild(pre);

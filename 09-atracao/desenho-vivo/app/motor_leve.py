@@ -16,7 +16,7 @@ FUNDO = (246, 241, 227)  # papel
 SOMBRA = (220, 212, 190)
 QUADROS = 24
 MS = 70
-CORTE_PERNAS = 0.64  # fração da altura onde começam as "pernas"
+CORTE_PERNAS = 0.64  # fraçêo da altura onde começam as "pernas"
 
 
 def _preparar(rec: Image.Image) -> Image.Image:
@@ -37,7 +37,7 @@ def _camada(peca: Image.Image, pos: tuple[int, int], angulo: float, pivo: tuple[
 def _pecas(rec: Image.Image):
     w, h = rec.size
     c = int(h * CORTE_PERNAS)
-    tronco = rec.crop((0, 0, w, c + 4))  # sobrepõe 4 px para não abrir fresta
+    tronco = rec.crop((0, 0, w, c + 4))  # sobrepõe 4 px para nêo abrir fresta
     perna_e = rec.crop((0, c, w // 2, h))
     perna_d = rec.crop((w // 2, c, w, h))
     return tronco, perna_e, perna_d, c

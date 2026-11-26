@@ -1,6 +1,6 @@
 {
  "jogo-da-memoria": {
-  "revisao": "cartas menores no celular (não rola de lado) (19/10)"
+  "revisao": "cartas menores no celular (nêo rola de lado) (19/10)"
  },
  "hextris-eai": {
   "revisao": "tabuleiro, botões e tela de níveis cabem no celular (19/10)"
@@ -21,13 +21,13 @@
   "revisao": "erro ao abrir corrigido (base) (19/10)"
  },
  "numeros-100": {
-  "revisao": "botões de navegação quebram linha no celular (19/10)"
+  "revisao": "botões de navegaçêo quebram linha no celular (19/10)"
  },
  "soletrando": {
   "revisao": "teclado virtual cabe no celular (19/10)"
  },
  "heroi-digitacao": {
-  "revisao": "texto da digitação quebra linha no celular (19/10)"
+  "revisao": "texto da digitaçêo quebra linha no celular (19/10)"
  },
  "laboratorio-ciencias": {
   "revisao": "menu em 1 coluna no celular (19/10)"

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jogos e Educação</title>
-<meta name="description" content="Os projetos antigos de jogos e educação do INEMA e os 119 jogos do EAI, reunidos para revisão um por um.">
+<title>Jogos e Educaçêo</title>
+<meta name="description" content="Os projetos antigos de jogos e educaçêo do INEMA e os 119 jogos do EAI, reunidos para revisêo um por um.">
 <link rel="stylesheet" href="../assets/pagina.css">
 <style>
   .hero{padding:34px 0 10px}
@@ -36,7 +36,7 @@
   .grupo h3 span{font:500 13px Inter,sans-serif;color:var(--mut)}
   .grade{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 
-  /* cartão compacto, todo clicável */
+  /* cartêo compacto, todo clicável */
   .jogo{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--txt);transition:border-color .15s,transform .15s}
   .jogo:hover{border-color:var(--amb);transform:translateY(-2px);color:var(--txt)}
   .capa{position:relative;aspect-ratio:4/3;background:var(--bg2);overflow:hidden}
@@ -75,7 +75,7 @@
 <body>
 <header class="topo">
   <div class="wrap">
-    <a class="marca" href="./">INEMA<b>.</b>JOGOS E EDUCAÇÃO</a>
+    <a class="marca" href="./">INEMA<b>.</b>JOGOS E EDUCAÇêO</a>
     <nav class="nav" aria-label="MOSTRATEC">
       <a class="capa-link" href="../">← Mostratec</a>
       <a href="../10-fabrica-de-jogos/">Fábrica de Jogos</a>
@@ -85,9 +85,9 @@
 
 <main class="wrap">
   <section class="hero">
-    <span class="chip">Revisão · projetos antigos</span>
-    <h1>Jogos e <em>educação</em>, um por um</h1>
-    <p class="lead">Os projetos de jogos e educação do INEMA (dezembro de 2025 a março de 2026) e os jogos do EAI, agrupados por tipo. Toque num cartão para abrir. Para falar de um item, use o <b>código</b>: <b>P1</b> a <b>P9</b> para os projetos, <b>#1</b> a <b>#119</b> para os jogos.</p>
+    <span class="chip">Revisêo · projetos antigos</span>
+    <h1>Jogos e <em>educaçêo</em>, um por um</h1>
+    <p class="lead">Os projetos de jogos e educaçêo do INEMA (dezembro de 2025 a março de 2026) e os jogos do EAI, agrupados por tipo. Toque num cartêo para abrir. Para falar de um item, use o <b>código</b>: <b>P1</b> a <b>P9</b> para os projetos, <b>#1</b> a <b>#119</b> para os jogos.</p>
     <div class="resumo" id="resumo"></div>
     <p class="antigo">Os jogos do EAI ficavam em <b>eai.inema.club</b> (hoje esse endereço abre o INEMA Aventura).</p>
   </section>
@@ -101,8 +101,8 @@
         <button data-area="Arcade" aria-pressed="false">Arcade</button>
         <button data-area="Educacional" aria-pressed="false">Educacionais</button>
       </div>
-      <select id="fSit" aria-label="Situação">
-        <option value="">Qualquer situação</option>
+      <select id="fSit" aria-label="Situaçêo">
+        <option value="">Qualquer situaçêo</option>
         <option value="a avaliar">A avaliar</option>
         <option value="aprovado">Aprovados</option>
         <option value="ajustar">A ajustar</option>
@@ -118,7 +118,7 @@
 
 <footer>
   <div class="wrap">
-    INEMA na MOSTRATEC 2026 · cursos abertos e gratuitos no <a class="clube" href="https://inema.club/?src=mostratec" target="_blank" rel="noopener">INEMA.CLUB</a> · <a href="./">Jogos e educação</a> · <a href="../">Capa da MOSTRATEC</a>
+    INEMA na MOSTRATEC 2026 · cursos abertos e gratuitos no <a class="clube" href="https://inema.club/?src=mostratec" target="_blank" rel="noopener">INEMA.CLUB</a> · <a href="./">Jogos e educaçêo</a> · <a href="../">Capa da MOSTRATEC</a>
   </div>
 </footer>
 
@@ -148,7 +148,7 @@ $("resumo").innerHTML = [
 function cartao(j) {
   const [cls, rot] = SIT[j.avaliacao] || ["", ""];
   const teste = j.teste === "ok" ? `<span class="selo ok">teste ok</span>`
-    : `<span class="selo at" title="${esc(j.problemas.join("; "))}">atenção</span>`;
+    : `<span class="selo at" title="${esc(j.problemas.join("; "))}">atençêo</span>`;
   const rev = j.revisao ? `<span class="selo rv" title="${esc(j.revisao)}">revisado</span>` : "";
   const idade = j.idade ? `<span class="selo">${esc(j.idade)} anos</span>` : "";
   return `<a class="jogo" id="j${j.n}" href="${esc(j.arquivo)}" title="${esc(j.descricao)}">
@@ -175,7 +175,7 @@ function cartaoProj(p) {
       <p>${esc(p.descricao)}</p>
       <div class="obs">${esc(p.nota)}</div>
       ${p.obs ? `<div class="obs">${esc(p.obs)}</div>` : ""}
-      ${p.revisao ? `<div class="obs">Revisão: ${esc(p.revisao)}</div>` : ""}
+      ${p.revisao ? `<div class="obs">Revisêo: ${esc(p.revisao)}</div>` : ""}
       <div class="selos"><span class="selo">${esc(p.datas)}</span>${p.revisao ? `<span class="selo rv">revisado</span>` : ""}${ra ? `<span class="selo rv">${ra}</span>` : ""}</div>
     </div>
   </a>`;

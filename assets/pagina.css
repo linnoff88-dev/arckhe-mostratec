@@ -1,5 +1,5 @@
-/* Estilo comum das páginas de orientação da MOSTRATEC (INEMA, linha guia "dark âmbar").
-   Tokens do ~/projetos/inema-design/DESIGN.md §2. Não usar cor solta: só as variáveis. */
+/* Estilo comum das páginas de orientaçêo da MOSTRATEC (INEMA, linha guia "dark âmbar").
+   Tokens do ~/projetos/inema-design/DESIGN.md §2. Nêo usar cor solta: só as variáveis. */
 @import url("https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
 
 :root{

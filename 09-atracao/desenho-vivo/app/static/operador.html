@@ -28,7 +28,7 @@
 <main class="wrap">
   <section class="hero" style="padding-bottom:6px">
     <span class="chip">Desenho que ganha vida</span>
-    <h1>Fila de aprovação</h1>
+    <h1>Fila de aprovaçêo</h1>
     <p class="lead" id="resumo">Carregando...</p>
   </section>
   <div class="barra filtro">
@@ -38,7 +38,7 @@
     <span style="flex:1"></span>
     <button class="btn" id="tudo">Apagar tudo agora</button>
   </div>
-  <div class="dica">Aprove só desenhos de personagem. Recuse foto de pessoa, nome escrito, palavrão ou qualquer coisa que não deva ir para a TV. Na dúvida, recuse.</div>
+  <div class="dica">Aprove só desenhos de personagem. Recuse foto de pessoa, nome escrito, palavrêo ou qualquer coisa que nêo deva ir para a TV. Na dúvida, recuse.</div>
   <div class="lista" id="lista"></div>
 </main>
 <script>
@@ -60,8 +60,8 @@ async function carregar() {
     const c = document.createElement('article'); c.className = 'item ' + i.estado;
     const vis = document.createElement('div'); vis.className = 'vis';
     const f = document.createElement('img'); f.src = i.foto; f.alt = 'foto enviada'; f.loading = 'lazy'; vis.append(f);
-    const g = document.createElement('img'); g.alt = 'animação'; g.src = i.gifs.andar || Object.values(i.gifs)[0] || ''; if (g.src) vis.append(g);
-    if (i.arte_url) { const a = document.createElement('img'); a.alt = 'versão filme (IA)'; a.src = i.arte_url; a.loading = 'lazy'; vis.append(a); }
+    const g = document.createElement('img'); g.alt = 'animaçêo'; g.src = i.gifs.andar || Object.values(i.gifs)[0] || ''; if (g.src) vis.append(g);
+    if (i.arte_url) { const a = document.createElement('img'); a.alt = 'versêo filme (IA)'; a.src = i.arte_url; a.loading = 'lazy'; vis.append(a); }
     const m = document.createElement('div'); m.className = 'meta';
     const est = document.createElement('div'); est.className = 'estado ' + i.estado; est.textContent = i.estado;
     const ap = document.createElement('div'); ap.append('Apelido: ', Object.assign(document.createElement('b'), {textContent: i.apelido || '(sem)'}));
@@ -85,7 +85,7 @@ async function carregar() {
 document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
   filtro = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); carregar();
 });
-$('tudo').onclick = async () => { if (confirm('Apagar TODOS os desenhos agora? Não tem volta.')) { await fetch('/api/operador/apagar-tudo', {method: 'POST'}); carregar(); } };
+$('tudo').onclick = async () => { if (confirm('Apagar TODOS os desenhos agora? Nêo tem volta.')) { await fetch('/api/operador/apagar-tudo', {method: 'POST'}); carregar(); } };
 carregar(); setInterval(carregar, 4000);
 </script>
 </body>

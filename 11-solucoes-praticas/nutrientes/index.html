@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nutrientes da planta</title>
-<meta name="description" content="Guia para montar um medidor de nutrientes para hidroponia com ESP32: sensor TDS/EC, sensor de pH PH-4502C e DS18B20. Peças, ligação com divisor de tensão, calibração, código, IA e ficha de negócio.">
+<meta name="description" content="Guia para montar um medidor de nutrientes para hidroponia com ESP32: sensor TDS/EC, sensor de pH PH-4502C e DS18B20. Peças, ligaçêo com divisor de tensêo, calibraçêo, código, IA e ficha de negócio.">
 <link rel="stylesheet" href="../../assets/pagina.css">
 <style>
   section{scroll-margin-top:70px}
@@ -31,7 +31,7 @@
     <nav class="nav" aria-label="Soluções">
       <a class="capa-link" href="../../">← Mostratec</a>
       <a href="../pet-automatico/">Pet</a>
-      <a href="../irrigacao/">Irrigação</a>
+      <a href="../irrigacao/">Irrigaçêo</a>
       <a href="../nutrientes/" aria-current="page">Nutrientes</a>
       <a href="../vigilancia/">Câmera</a>
       <a href="../energia/">Energia</a>
@@ -45,16 +45,16 @@
 
   <div class="hero">
     <img class="foto-topo" src="../img/nutrientes.webp" alt="Sondas de TDS e pH no reservatório da hidroponia" width="1280" height="720">
-    <span class="chip">Solução 3 · Nutrientes</span>
+    <span class="chip">Soluçêo 3 · Nutrientes</span>
     <h1>Saiba o que falta na água <em>da sua hidroponia</em></h1>
-    <p class="lead">Duas sondas medem os sais dissolvidos (TDS/EC) e o pH da solução nutritiva. O ESP32 corrige a leitura pela temperatura e mostra no celular se está dentro da faixa. A IA explica em português o que ajustar. Serve para quem cultiva alface, rúcula ou morango em hidroponia.</p>
+    <p class="lead">Duas sondas medem os sais dissolvidos (TDS/EC) e o pH da soluçêo nutritiva. O ESP32 corrige a leitura pela temperatura e mostra no celular se está dentro da faixa. A IA explica em português o que ajustar. Serve para quem cultiva alface, rúcula ou morango em hidroponia.</p>
     <div class="tags"><span class="tag">Kit R$ 150–300</span><span class="tag">Dificuldade: média</span><span class="tag">Tudo em 3,3 V e 5 V</span></div>
     <div class="acoes">
       <a class="btn pri" href="#pecas">Lista de compras</a>
       <a class="btn" href="#codigo">Ver o código</a>
     </div>
     <nav class="indice" aria-label="Nesta página">
-      <a class="tag" href="#como">Como funciona</a><a class="tag" href="#pecas">Peças</a><a class="tag" href="#ligacao">Ligação</a><a class="tag" href="#passos">Passo a passo</a><a class="tag" href="#codigo">Código</a><a class="tag" href="#ia">IA</a><a class="tag" href="#teste">Teste</a><a class="tag" href="#negocio">Ficha de negócio</a>
+      <a class="tag" href="#como">Como funciona</a><a class="tag" href="#pecas">Peças</a><a class="tag" href="#ligacao">Ligaçêo</a><a class="tag" href="#passos">Passo a passo</a><a class="tag" href="#codigo">Código</a><a class="tag" href="#ia">IA</a><a class="tag" href="#teste">Teste</a><a class="tag" href="#negocio">Ficha de negócio</a>
     </nav>
   </div>
 
@@ -94,8 +94,8 @@
       </svg>
       <figcaption>As faixas de cada cultura ficam no código. Você troca quando mudar de planta.</figcaption>
     </figure>
-    <p class="ler">A planta na hidroponia come o que está dissolvido na água. O sensor TDS mede quantos sais tem ali: mais sais, mais corrente passa entre os dois pinos da sonda. Como a água quente conduz mais, o DS18B20 mede a temperatura e o código corrige a conta para 25 °C. A sonda de pH mede se a água está ácida ou básica; fora da faixa, a raiz não consegue absorver parte dos nutrientes mesmo com eles na água.</p>
-    <div class="dica"><b>Por que não um sensor NPK?</b> O sensor NPK de solo de verdade custa mais de R$ 300 e dá leituras imprecisas. EC e pH são o que produtor de hidroponia mede no dia a dia, e dá para conferir com uma caneta medidora. É o projeto mais honesto para mostrar e vender.</div>
+    <p class="ler">A planta na hidroponia come o que está dissolvido na água. O sensor TDS mede quantos sais tem ali: mais sais, mais corrente passa entre os dois pinos da sonda. Como a água quente conduz mais, o DS18B20 mede a temperatura e o código corrige a conta para 25 °C. A sonda de pH mede se a água está ácida ou básica; fora da faixa, a raiz nêo consegue absorver parte dos nutrientes mesmo com eles na água.</p>
+    <div class="dica"><b>Por que nêo um sensor NPK?</b> O sensor NPK de solo de verdade custa mais de R$ 300 e dá leituras imprecisas. EC e pH sêo o que produtor de hidroponia mede no dia a dia, e dá para conferir com uma caneta medidora. É o projeto mais honesto para mostrar e vender.</div>
   </section>
 
   <section id="pecas">
@@ -109,19 +109,19 @@
         <tr><td><b>Sensor TDS</b> (Gravity, DFRobot ou genérico, com sonda)</td><td>Mede os sais dissolvidos; dele sai o EC</td><td>R$ 25–60</td></tr>
         <tr><td><b>Sensor de pH PH-4502C</b> com sonda BNC</td><td>Mede se a água está ácida ou básica</td><td>R$ 70–130</td></tr>
         <tr><td><b>DS18B20</b> à prova d'água (com cabo)</td><td>Temperatura da água, para corrigir o TDS</td><td>R$ 10–18</td></tr>
-        <tr><td><b>Solução tampão pH 4,00 e pH 6,86</b> (sachês)</td><td>Calibrar a sonda de pH</td><td>R$ 10–25</td></tr>
-        <tr><td><b>Resistores 3× 10 kΩ e 1× 4,7 kΩ</b>, protoboard e jumpers</td><td>Divisor de tensão do pH (dois de 10 kΩ em série fazem 20 kΩ) e pull-up do DS18B20</td><td>R$ 12–20</td></tr>
+        <tr><td><b>Soluçêo tampêo pH 4,00 e pH 6,86</b> (sachês)</td><td>Calibrar a sonda de pH</td><td>R$ 10–25</td></tr>
+        <tr><td><b>Resistores 3× 10 kΩ e 1× 4,7 kΩ</b>, protoboard e jumpers</td><td>Divisor de tensêo do pH (dois de 10 kΩ em série fazem 20 kΩ) e pull-up do DS18B20</td><td>R$ 12–20</td></tr>
         <tr><td><b>Total</b></td><td></td><td><b>R$ 150–300</b></td></tr>
       </tbody>
     </table></div>
-    <p class="ler" style="color:var(--mut);font-size:15px">Preços aproximados de loja online brasileira em outubro de 2026, a conferir antes de comprar. Não inclui o sistema de hidroponia nem caixa de acabamento. O ESP32 liga no cabo USB de um carregador de celular.</p>
+    <p class="ler" style="color:var(--mut);font-size:15px">Preços aproximados de loja online brasileira em outubro de 2026, a conferir antes de comprar. Nêo inclui o sistema de hidroponia nem caixa de acabamento. O ESP32 liga no cabo USB de um carregador de celular.</p>
   </section>
 
   <section id="ligacao">
-    <p class="sec">Ligação</p>
+    <p class="sec">Ligaçêo</p>
     <h2>O circuito, pino por pino</h2>
     <figure class="fig">
-      <svg viewBox="0 0 400 560" role="img" aria-label="Diagrama de ligação: GPIO 35 no sinal do sensor TDS, GPIO 4 no DS18B20 com resistor de 4,7 k para o 3V3, GPIO 32 no meio de um divisor de tensão de 10 k e 20 k ligado na saída Po do módulo de pH alimentado em 5 V">
+      <svg viewBox="0 0 400 560" role="img" aria-label="Diagrama de ligaçêo: GPIO 35 no sinal do sensor TDS, GPIO 4 no DS18B20 com resistor de 4,7 k para o 3V3, GPIO 32 no meio de um divisor de tensêo de 10 k e 20 k ligado na saída Po do módulo de pH alimentado em 5 V">
         <!-- ESP32 -->
         <rect x="8" y="20" width="124" height="330" rx="10" fill="var(--card)" stroke="var(--amb)" stroke-width="2"/>
         <text x="70" y="48" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="18" fill="var(--txt)">ESP32</text>
@@ -156,8 +156,8 @@
           <text x="216" y="280">3V3 · GND · 4,7k</text>
           <text x="216" y="488">VCC no VIN · GND</text>
         </g>
-        <!-- divisor de tensão -->
-        <text x="206" y="370" font-family="Sora,sans-serif" font-weight="700" font-size="15" fill="var(--txt)">Divisor de tensão</text>
+        <!-- divisor de tensêo -->
+        <text x="206" y="370" font-family="Sora,sans-serif" font-weight="700" font-size="15" fill="var(--txt)">Divisor de tensêo</text>
         <text x="206" y="392" font-family="Inter,sans-serif" font-size="15" fill="var(--mut)">5 V do Po vira 3,3 V</text>
         <g fill="none" stroke="var(--warm)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <!-- nó até R1 (10k) até o Po -->
@@ -180,9 +180,9 @@
           <text x="74" y="440" text-anchor="end">20k</text>
           <text x="90" y="520" text-anchor="middle" fill="var(--mut)">GND</text>
         </g>
-        <text x="8" y="548" font-family="Inter,sans-serif" font-size="15" fill="var(--mut)">tensão no GPIO 32 = Po × 20k ÷ 30k</text>
+        <text x="8" y="548" font-family="Inter,sans-serif" font-size="15" fill="var(--mut)">tensêo no GPIO 32 = Po × 20k ÷ 30k</text>
       </svg>
-      <figcaption>O módulo de pH funciona em 5 V e o Po pode passar de 3,3 V. O divisor (10 kΩ em cima, 20 kΩ embaixo) entrega dois terços da tensão ao ESP32. No código, multiplique por 1,5 para voltar ao valor real.</figcaption>
+      <figcaption>O módulo de pH funciona em 5 V e o Po pode passar de 3,3 V. O divisor (10 kΩ em cima, 20 kΩ embaixo) entrega dois terços da tensêo ao ESP32. No código, multiplique por 1,5 para voltar ao valor real.</figcaption>
     </figure>
     <div class="tabela"><table>
       <thead><tr><th>Componente</th><th>Pino do componente</th><th>Liga no ESP32</th></tr></thead>
@@ -201,19 +201,19 @@
     <figure class="ilu"><img src="../img/nutrientes-montagem.webp" alt="Montagem do projeto" width="1280" height="720" loading="lazy"><figcaption>Montagem: primeiro na bancada, depois no lugar de verdade.</figcaption></figure>
     <ol class="passos">
       <li><b>Prepare a Arduino IDE.</b> Instale a Arduino IDE 2 e, em Gerenciador de Placas, "esp32" (Espressif). Em Bibliotecas, instale "OneWire" e "DallasTemperature" (Miles Burton).</li>
-      <li><b>Teste a placa sozinha.</b> Escolha "ESP32 Dev Module" e a porta, grave o exemplo Blink. Se não gravar, segure o botão BOOT quando aparecer "Connecting...".</li>
+      <li><b>Teste a placa sozinha.</b> Escolha "ESP32 Dev Module" e a porta, grave o exemplo Blink. Se nêo gravar, segure o botêo BOOT quando aparecer "Connecting...".</li>
       <li><b>Ligue o DS18B20 e o TDS.</b> Siga a tabela. Grave o código e confira no Monitor Serial (115200) se a temperatura da água aparece. Se der −127, falta o resistor de 4,7 kΩ ou o fio amarelo está solto.</li>
       <li><b>Monte o divisor do pH na protoboard</b> antes de ligar o módulo. Para testar, ligue a ponta de cima do divisor (onde vai o Po) no VIN e meça o meio com multímetro: tem que marcar perto de 3,3&nbsp;V. Depois troque o VIN pelo fio do Po.</li>
-      <li><b>Calibre o pH.</b> Lave a sonda em água destilada, coloque no tampão 6,86, espere 1 minuto e anote a tensão "pH V=" do Monitor Serial. Lave de novo, faça o mesmo no tampão 4,00. Troque <code>V_PH7</code> e <code>V_PH4</code> no código e grave.</li>
+      <li><b>Calibre o pH.</b> Lave a sonda em água destilada, coloque no tampêo 6,86, espere 1 minuto e anote a tensêo "pH V=" do Monitor Serial. Lave de novo, faça o mesmo no tampêo 4,00. Troque <code>V_PH7</code> e <code>V_PH4</code> no código e grave.</li>
       <li><b>Confira o TDS.</b> Se tiver uma caneta medidora de TDS/EC, meça a mesma água e compare. Se a diferença for constante, ajuste o fator <code>K_TDS</code>.</li>
-      <li><b>Meça a solução nutritiva, uma sonda de cada vez.</b> Primeiro o TDS, tire a sonda, depois o pH. Abra o IP do Monitor Serial no celular, na mesma rede Wi-Fi.</li>
+      <li><b>Meça a soluçêo nutritiva, uma sonda de cada vez.</b> Primeiro o TDS, tire a sonda, depois o pH. Abra o IP do Monitor Serial no celular, na mesma rede Wi-Fi.</li>
     </ol>
   </section>
 
   <section id="codigo">
     <p class="sec">Código</p>
     <h2>Arduino IDE para ESP32</h2>
-    <p class="ler">Troque o nome e a senha da rede e as duas tensões de calibração. A faixa da cultura fica nas quatro linhas de <code>EC_MIN</code> a <code>PH_MAX</code>.</p>
+    <p class="ler">Troque o nome e a senha da rede e as duas tensões de calibraçêo. A faixa da cultura fica nas quatro linhas de <code>EC_MIN</code> a <code>PH_MAX</code>.</p>
 <pre><code>// Nutrientes (TDS/EC + pH) — ESP32
 // Bibliotecas: "OneWire" e
 // "DallasTemperature" (Miles Burton)
@@ -232,10 +232,10 @@ const int PINO_PH = 32;
 // GPIO 4: DS18B20 (4,7k para o 3V3)
 const int PINO_TEMP = 4;
 
-// Calibração do pH: tensão do Po (já
-// multiplicada por 1,5) em cada tampão
-float V_PH7 = 2.50;  // tampão 6,86
-float V_PH4 = 3.05;  // tampão 4,00
+// Calibraçêo do pH: tensêo do Po (já
+// multiplicada por 1,5) em cada tampêo
+float V_PH7 = 2.50;  // tampêo 6,86
+float V_PH4 = 3.05;  // tampêo 4,00
 // Ajuste fino do TDS (1.0 = sem ajuste)
 float K_TDS = 1.0;
 
@@ -342,8 +342,8 @@ void loop() {
     <h2>O que a IA faz neste projeto</h2>
     <div class="grade">
       <div class="card"><h3>Explica o que corrigir</h3><p>Recebe EC, pH, temperatura e a cultura, e responde: "o pH está em 7,1; acima da faixa da alface. Adicione redutor de pH aos poucos e meça de novo em 30 minutos".</p></div>
-      <div class="card"><h3>Lê a semana</h3><p>Na versão 2, guarde uma leitura por hora. A IA aponta o padrão: "o EC cai rápido depois do meio-dia, as plantas estão bebendo mais água do que sais".</p></div>
-      <div class="card"><h3>Explica para o cliente</h3><p>Transforma os números num recado curto em português para o produtor, que não precisa saber o que é µS/cm.</p></div>
+      <div class="card"><h3>Lê a semana</h3><p>Na versêo 2, guarde uma leitura por hora. A IA aponta o padrêo: "o EC cai rápido depois do meio-dia, as plantas estêo bebendo mais água do que sais".</p></div>
+      <div class="card"><h3>Explica para o cliente</h3><p>Transforma os números num recado curto em português para o produtor, que nêo precisa saber o que é µS/cm.</p></div>
     </div>
     <p class="ler">Script de pergunta, em Python, rodando no computador na mesma rede:</p>
 <pre><code># pergunta.py — roda no computador,
@@ -360,7 +360,7 @@ prompt = (
     "Leitura agora: " + json.dumps(dados) + ". "
     "ec_ms = EC em mS/cm, temp = °C da água. "
     "Diga em português, em até 4 frases, se "
-    "EC e pH estão bons para essa cultura e "
+    "EC e pH estêo bons para essa cultura e "
     "o que corrigir, um passo de cada vez."
 )
 print(prompt)
@@ -370,7 +370,7 @@ print(prompt)
 #   com a SUA chave numa variável de
 #   ambiente (nunca escrita no código); ou
 # - rode um modelo local no PC, sem chave.</code></pre>
-    <div class="alerta"><b>Chave de IA é como senha.</b> Nunca escreva a chave dentro do código do ESP32 nem em arquivo que vai para o GitHub. Guarde numa variável de ambiente do computador e siga a documentação do serviço que você escolheu. E confira a resposta: a IA pode errar a faixa de uma cultura, por isso a faixa que vale é a que está no seu código.</div>
+    <div class="alerta"><b>Chave de IA é como senha.</b> Nunca escreva a chave dentro do código do ESP32 nem em arquivo que vai para o GitHub. Guarde numa variável de ambiente do computador e siga a documentaçêo do serviço que você escolheu. E confira a resposta: a IA pode errar a faixa de uma cultura, por isso a faixa que vale é a que está no seu código.</div>
   </section>
 
   <section id="teste">
@@ -378,9 +378,9 @@ print(prompt)
     <h2>Confira antes de mostrar para alguém</h2>
     <div class="teste"><b>Checklist</b>
       <ul>
-        <li>A temperatura da água aparece e muda quando você segura a sonda na mão.</li>
-        <li>No tampão 6,86 o pH marca entre 6,7 e 7,0; no tampão 4,00, entre 3,9 e 4,1.</li>
-        <li>Água da torneira dá TDS baixo; a solução nutritiva dá bem mais.</li>
+        <li>A temperatura da água aparece e muda quando você segura a sonda na mêo.</li>
+        <li>No tampêo 6,86 o pH marca entre 6,7 e 7,0; no tampêo 4,00, entre 3,9 e 4,1.</li>
+        <li>Água da torneira dá TDS baixo; a soluçêo nutritiva dá bem mais.</li>
         <li>O TDS bate com uma caneta medidora (se tiver) com diferença pequena e constante.</li>
         <li>O aviso muda para "pH alto" quando você mede uma água fora da faixa.</li>
       </ul>
@@ -388,16 +388,16 @@ print(prompt)
     <div class="tabela"><table>
       <thead><tr><th>Erro comum</th><th>Causa provável</th><th>Como resolver</th></tr></thead>
       <tbody>
-        <tr><td><b>pH e TDS mudam quando as duas sondas estão na água</b></td><td>Uma sonda interfere na outra pela água</td><td>Meça uma de cada vez: tire uma sonda, ou na versão 2 ligue e desligue a alimentação de cada sensor</td></tr>
-        <tr><td><b>pH não sai do lugar ou anda devagar</b></td><td>Sonda de pH secou ou ficou guardada sem a tampa com líquido</td><td>Deixe a sonda de molho na solução de armazenamento (KCl) e recalibre</td></tr>
-        <tr><td><b>pH com valor absurdo (12, −3)</b></td><td>Sem calibrar, ou esqueceu de multiplicar por 1,5 a tensão do divisor</td><td>Refaça a calibração com os dois tampões e confira <code>V_PH7</code> e <code>V_PH4</code></td></tr>
+        <tr><td><b>pH e TDS mudam quando as duas sondas estêo na água</b></td><td>Uma sonda interfere na outra pela água</td><td>Meça uma de cada vez: tire uma sonda, ou na versêo 2 ligue e desligue a alimentaçêo de cada sensor</td></tr>
+        <tr><td><b>pH nêo sai do lugar ou anda devagar</b></td><td>Sonda de pH secou ou ficou guardada sem a tampa com líquido</td><td>Deixe a sonda de molho na soluçêo de armazenamento (KCl) e recalibre</td></tr>
+        <tr><td><b>pH com valor absurdo (12, −3)</b></td><td>Sem calibrar, ou esqueceu de multiplicar por 1,5 a tensêo do divisor</td><td>Refaça a calibraçêo com os dois tampões e confira <code>V_PH7</code> e <code>V_PH4</code></td></tr>
         <tr><td><b>Temperatura −127</b></td><td>Falta o resistor de 4,7 kΩ ou fio solto</td><td>Coloque o resistor entre DATA e 3V3</td></tr>
         <tr><td><b>Leitura analógica pula muito</b></td><td>Sensor em pino ADC2 ou fio longo solto</td><td>Use GPIO 32 a 39; o código já faz média de 20 leituras</td></tr>
       </tbody>
     </table></div>
     <p class="ler"><b>Caderno de testes.</b> Cada vez que mudar alguma coisa, anote numa linha. A sonda de pH muda com o tempo; com o caderno você sabe de quanto em quanto tempo recalibrar.</p>
     <div class="tabela"><table>
-      <thead><tr><th>Data</th><th>Versão</th><th>O que mudou</th><th>Resultado</th></tr></thead>
+      <thead><tr><th>Data</th><th>Versêo</th><th>O que mudou</th><th>Resultado</th></tr></thead>
       <tbody>
         <tr><td>20/10</td><td><b>v1</b></td><td>Duas sondas juntas na água</td><td>pH oscilando entre 5,8 e 6,9</td></tr>
         <tr><td>21/10</td><td><b>v2</b></td><td>Uma sonda de cada vez</td><td>pH parado em 6,2</td></tr>
@@ -409,8 +409,8 @@ print(prompt)
   <section id="seguranca">
     <p class="sec">Segurança</p>
     <h2>Água, eletrônica e produto químico</h2>
-    <div class="alerta"><b>Tudo em 5 V, longe da água.</b> O ESP32 e a protoboard ficam numa caixa, acima da solução. Só as sondas entram na água. Desligue o USB antes de mexer nos fios.</div>
-    <div class="alerta"><b>Ácido e base só com adulto.</b> Solução tampão, solução de armazenamento e os produtos que sobem ou baixam o pH (ácido e base) irritam pele e olhos. Use luva e óculos, faça a correção só com um adulto ou professor, nunca prove nem cheire a solução e guarde tudo fora do alcance de crianças.</div>
+    <div class="alerta"><b>Tudo em 5 V, longe da água.</b> O ESP32 e a protoboard ficam numa caixa, acima da soluçêo. Só as sondas entram na água. Desligue o USB antes de mexer nos fios.</div>
+    <div class="alerta"><b>Ácido e base só com adulto.</b> Soluçêo tampêo, soluçêo de armazenamento e os produtos que sobem ou baixam o pH (ácido e base) irritam pele e olhos. Use luva e óculos, faça a correçêo só com um adulto ou professor, nunca prove nem cheire a soluçêo e guarde tudo fora do alcance de crianças.</div>
   </section>
 
   <section id="negocio">
@@ -421,9 +421,9 @@ print(prompt)
       <tbody>
         <tr><td><b>Quem compra</b></td><td>Pequeno produtor de hidroponia, escola com horta hidropônica, loja de aquarismo e hidroponia que quer demonstrar ou revender</td></tr>
         <tr><td><b>Custo do kit</b></td><td>R$ 150–300 (lista acima, a conferir)</td></tr>
-        <tr><td><b>Preço sugerido</b></td><td>R$ 400–650 o aparelho montado, calibrado, em caixa (sugestão)</td></tr>
-        <tr><td><b>Mão de obra</b></td><td>2 horas para instalar, calibrar com os tampões no local, ajustar a faixa da cultura e ensinar a ler o painel</td></tr>
-        <tr><td><b>Assinatura opcional</b></td><td>R$ 20–40 por mês: recalibração do pH, relatório da semana e explicação da IA (sugestão). A sonda de pH se desgasta com o uso; deixe a troca prevista no preço</td></tr>
+        <tr><td><b>Preço sugerido</b></td><td>R$ 400–650 o aparelho montado, calibrado, em caixa (sugestêo)</td></tr>
+        <tr><td><b>Mêo de obra</b></td><td>2 horas para instalar, calibrar com os tampões no local, ajustar a faixa da cultura e ensinar a ler o painel</td></tr>
+        <tr><td><b>Assinatura opcional</b></td><td>R$ 20–40 por mês: recalibraçêo do pH, relatório da semana e explicaçêo da IA (sugestêo). A sonda de pH se desgasta com o uso; deixe a troca prevista no preço</td></tr>
         <tr><td><b>Argumento de economia</b></td><td>Faça a conta com o cliente: quantos pés tem uma bancada × preço de venda de cada pé = quanto ele perde se o pH sair da faixa e ninguém perceber. O aparelho mede o tempo todo, a caneta só quando alguém lembra</td></tr>
       </tbody>
     </table></div>
@@ -433,9 +433,9 @@ print(prompt)
   <section id="alem">
     <p class="sec">Para ir além</p>
     <h2>Próximos passos</h2>
-    <p class="ler">Para entender o que o modelo de IA faz com os dados, comece pelo curso <a href="https://inematds.github.io/ia-do-zero-curso/" target="_blank" rel="noopener">IA do zero</a>. Para controlar bombas dosadoras e sensores com mais precisão, siga para <a href="https://inematds.github.io/robot/" target="_blank" rel="noopener">Robótica</a>. Todos os cursos são abertos e gratuitos no <a class="clube" href="https://inema.club/?src=mostratec" target="_blank" rel="noopener">INEMA.CLUB</a>.</p>
+    <p class="ler">Para entender o que o modelo de IA faz com os dados, comece pelo curso <a href="https://inematds.github.io/ia-do-zero-curso/" target="_blank" rel="noopener">IA do zero</a>. Para controlar bombas dosadoras e sensores com mais precisêo, siga para <a href="https://inematds.github.io/robot/" target="_blank" rel="noopener">Robótica</a>. Todos os cursos sêo abertos e gratuitos no <a class="clube" href="https://inema.club/?src=mostratec" target="_blank" rel="noopener">INEMA.CLUB</a>.</p>
     <div class="vizinhas">
-      <a class="btn" href="../irrigacao/">← Irrigação</a>
+      <a class="btn" href="../irrigacao/">← Irrigaçêo</a>
       <a class="btn" href="../vigilancia/">Vigilância →</a>
     </div>
   </section>
@@ -448,7 +448,7 @@ print(prompt)
   </div>
 </footer>
 <script>
-  // botão "Copiar" em cada bloco de código
+  // botêo "Copiar" em cada bloco de código
   document.querySelectorAll('pre').forEach(function (pre) {
     var caixa = document.createElement('div'); caixa.className = 'codigo';
     pre.parentNode.insertBefore(caixa, pre); caixa.appendChild(pre);

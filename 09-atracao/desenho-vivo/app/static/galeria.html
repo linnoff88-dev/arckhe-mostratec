@@ -36,7 +36,7 @@
   <section class="hero">
     <span class="chip">Desenho que ganha vida</span>
     <h1>Os desenhos que <em>ganharam vida</em></h1>
-    <p class="lead">Todos os personagens aprovados hoje no estande. Toque no coração para curtir os que você mais gostou.</p>
+    <p class="lead">Todos os personagens aprovados hoje no estande. Toque no coraçêo para curtir os que você mais gostou.</p>
   </section>
 
   <div id="meus"></div>
@@ -46,7 +46,7 @@
     <button class="aba" role="tab" id="aba-curtidos" data-ordem="curtidos" aria-selected="false">Mais curtidos</button>
   </div>
   <div class="lista" id="lista" role="tabpanel" aria-live="polite"></div>
-  <p class="vazio" id="vazio" hidden>Ainda não tem desenho aprovado. Que tal ser o primeiro?</p>
+  <p class="vazio" id="vazio" hidden>Ainda nêo tem desenho aprovado. Que tal ser o primeiro?</p>
 
   <div class="acoes"><a class="btn pri" href="/">Enviar um desenho</a><a class="btn" href="https://inema.club/?src=mostratec">Cursos grátis no INEMA.CLUB</a></div>
 </main>
@@ -87,8 +87,8 @@ async function verMeus() {
     if (j.estado === 'processando') { titulo = recente ? 'Desenho enviado!' : 'Seu desenho'; texto = 'Dando vida ao personagem... Ele aparece nesta lista quando a equipe aprovar.'; }
     else if (j.estado === 'aguardando') { titulo = recente ? 'Desenho enviado!' : 'Seu desenho está pronto'; texto = 'A equipe do estande está conferindo' + (j.posicao ? ' (você é o ' + j.posicao + 'º da fila).' : '.') + ' Depois ele entra nesta lista.'; }
     else if (j.estado === 'aprovado') { titulo = 'Seu desenho está na lista'; texto = 'Aprovado e na TV do estande. Peça para os amigos curtirem.'; icone = OK; }
-    else if (j.estado === 'erro') { titulo = 'Não achei o personagem'; texto = 'Tente de novo com traço mais forte, a folha inteira na foto e boa luz.'; icone = OK; }
-    else continue; // recusado ou retirado: não mostra
+    else if (j.estado === 'erro') { titulo = 'Nêo achei o personagem'; texto = 'Tente de novo com traço mais forte, a folha inteira na foto e boa luz.'; icone = OK; }
+    else continue; // recusado ou retirado: nêo mostra
     const a = '<a href="/d/' + encodeURIComponent(x.id) + '">' + (j.estado === 'aprovado' ? 'ver e baixar' : 'acompanhar') + '</a>';
     partes.push('<div class="aviso" role="status">' + icone + '<div><b></b><span></span> ' + a + '</div></div>');
     partes.push({titulo, texto});
