@@ -18,7 +18,7 @@ Usamos **só a foto do próprio Nei Maldaner, dono do projeto**: `~/projetos/exp
 ## Como rodar
 
 ```bash
-cd ~/projetos/mostratec/06-avatar-foto-demo
+cd ~/projetos/arckhe-mostratec/06-avatar-foto-demo
 python3 gerar.py                       # os 4 temas, um de cada vez
 python3 gerar.py cientista             # um tema só
 python3 gerar.py --foto outra.jpg      # outra foto (só com autorizaçêo de quem aparece nela)
