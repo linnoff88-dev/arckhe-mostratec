@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Evolua a Capivara — Fábrica de Jogos ARCKHÉ</title>
 <style>
-  :root { --amarelo:#FACC15; --preto:#0c0c10; --texto:#f5f5f5 }
+  :root { --amarelo:#6C67BD; --preto:#0a0a14; --texto:#f5f5f5 }
   html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
   html,body { margin:0; background:var(--preto); color:var(--texto);
               touch-action:pan-y; user-select:none; -webkit-user-select:none;
@@ -32,7 +33,7 @@
   #missao .barra-m { grid-column:1 / 3 }
   #m-prog { color:var(--amarelo) }
   #missao.ok { animation:missaoOk .7s }
-  @keyframes missaoOk { 0% { transform:scale(1) } 30% { transform:scale(1.07); background:#FACC15; color:#0c0c10 } 100% { transform:scale(1) } }
+  @keyframes missaoOk { 0% { transform:scale(1) } 30% { transform:scale(1.07); background:#6C67BD; color:#0a0a14 } 100% { transform:scale(1) } }
   .pulo { animation:pulo .35s }
   @keyframes pulo { 50% { transform:scale(1.12) } }
   .btn-icone { pointer-events:auto; background:rgba(12,12,16,.84); color:#fff; border:2px solid #000; border-radius:14px;
@@ -40,9 +41,9 @@
 
   /* ---------- barra de baixo ---------- */
   #barra { position:fixed; left:0; right:0; bottom:68px; display:flex; justify-content:center; gap:10px; z-index:2; padding:0 10px }
-  .btn { background:var(--amarelo); color:#1a1206; border:0; border-radius:14px; font-weight:800; font-family:inherit;
-         padding:14px 20px; font-size:clamp(16px,4.4vw,21px); cursor:pointer; box-shadow:0 5px 0 #a16207 }
-  .btn:active { transform:translateY(3px); box-shadow:0 2px 0 #a16207 }
+  .btn { background:var(--amarelo); color:#0a0a14; border:0; border-radius:14px; font-weight:800; font-family:inherit;
+         padding:14px 20px; font-size:clamp(16px,4.4vw,21px); cursor:pointer; box-shadow:0 5px 0 #6C67BD }
+  .btn:active { transform:translateY(3px); box-shadow:0 2px 0 #6C67BD }
   .btn.sec { background:#1f2937; color:#fff; box-shadow:0 5px 0 #000 }
   .btn.apagado { filter:saturate(.35) brightness(.85) }
   #b-comprar { flex:0 1 340px; white-space:nowrap; padding:8px 14px; line-height:1.1 }
@@ -65,21 +66,21 @@
   /* ---------- telas (início, criar) ---------- */
   #tela { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; background:rgba(12,12,16,.86); z-index:5 }
   #tela .caixa { max-width:560px; width:calc(100% - 32px); margin:auto; flex:0 1 auto; min-height:0; overflow:auto; text-align:center;
-                 padding:16px; border:2px solid #333; border-radius:18px; background:#14141b; box-sizing:border-box }
+                 padding:16px; border:2px solid #333; border-radius:18px; background:#14141f; box-sizing:border-box }
   #tela.larga .caixa { max-width:940px }
   #tela .caixa.duas { display:grid; grid-template-columns:1fr; gap:6px 18px; align-items:center }
   @media (min-width:760px) { #tela .caixa.duas { grid-template-columns:1fr 230px } }
   @media (min-width:1000px) and (min-height:700px) { #tela .caixa.duas { grid-template-columns:1fr 270px } #tela .qr svg { width:240px; height:240px } }
 
   /* ---------- faixa ARCKHÉ AI (tela inicial e tela de fim) ---------- */
-  #faixa { flex:0 0 auto; width:100%; box-sizing:border-box; background:var(--amarelo); color:#1a1206; text-align:center;
+  #faixa { flex:0 0 auto; width:100%; box-sizing:border-box; background:var(--amarelo); color:#0a0a14; text-align:center;
            padding:12px 14px; border-bottom:4px solid var(--preto); font-family:Sora,"Segoe UI",Arial,sans-serif;
            font-weight:800; font-size:clamp(19px,5.2vw,34px); line-height:1.2; letter-spacing:-.01em }
   #faixa .nw { white-space:nowrap }
   #faixa b { display:inline-block; background:var(--preto); color:var(--amarelo); padding:1px 10px; border-radius:8px; margin-top:4px }
 
   /* ---------- QR code "Jogue no seu celular" ---------- */
-  .qr { background:#fff; color:#0c0c10; border-radius:14px; padding:10px 10px 6px; display:inline-block; margin:6px auto 0;
+  .qr { background:#fff; color:#0a0a14; border-radius:14px; padding:10px 10px 6px; display:inline-block; margin:6px auto 0;
         font-weight:800; font-size:16px; line-height:1.2 }
   .qr svg { width:180px; height:180px; display:block; margin:0 auto 4px }
   .lado { display:flex; flex-direction:column; align-items:center; gap:4px }
@@ -89,13 +90,13 @@
   .abas { display:flex; gap:6px; justify-content:center; margin:8px 0 }
   .abas button { flex:1; max-width:220px; font:inherit; font-weight:800; font-size:15px; padding:9px; border-radius:12px; cursor:pointer;
                  border:2px solid #333; background:#1f2937; color:#fff }
-  .abas button.on { background:var(--amarelo); color:#1a1206; border-color:var(--amarelo) }
+  .abas button.on { background:var(--amarelo); color:#0a0a14; border-color:var(--amarelo) }
   table.top { width:100%; border-collapse:collapse; font-size:16px; margin:4px 0 }
   table.top td { padding:6px 8px; border-bottom:1px solid #2a2a33; text-align:left }
   table.top td:first-child { width:2.2em; color:#a1a1aa; font-weight:800 }
   table.top td:last-child { text-align:right; font-weight:800; color:var(--amarelo) }
-  table.top tr.novo td { background:var(--amarelo); color:#1a1206 }
-  table.top tr.novo td:last-child { color:#1a1206 }
+  table.top tr.novo td { background:var(--amarelo); color:#0a0a14 }
+  table.top tr.novo td:last-child { color:#0a0a14 }
   .apelido { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:8px }
   .apelido input { font:inherit; font-size:18px; font-weight:800; padding:10px 12px; border-radius:12px; border:2px solid var(--amarelo);
                    background:#0b0b0f; color:#fff; width:10.5ch; text-align:center; user-select:text; -webkit-user-select:text; touch-action:auto }
@@ -111,7 +112,7 @@
   .item canvas { width:100%; height:92px }
   .item b { font-size:14px }
   .item small { font-size:12px; font-weight:800 }
-  .item .btn { padding:7px 10px; font-size:14px; width:100%; box-shadow:0 3px 0 #a16207 }
+  .item .btn { padding:7px 10px; font-size:14px; width:100%; box-shadow:0 3px 0 #6C67BD }
   .evos { display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:6px; margin:6px 0 }
   .evos div { background:#0b0b0f; border-radius:12px; padding:4px; font-size:12px; font-weight:800 }
   .evos canvas { width:100%; height:70px; display:block }
@@ -128,9 +129,9 @@
   #rolagem { position:relative; z-index:4; pointer-events:none }
   #espaco { height:calc(100vh - 46px); height:calc(100dvh - 46px) }
   #painel { pointer-events:auto; background:var(--preto); touch-action:pan-y; text-align:center; padding-bottom:28px }
-  #puxador { display:block; width:100%; height:46px; border:0; background:var(--amarelo); color:#1a1206; cursor:pointer;
+  #puxador { display:block; width:100%; height:46px; border:0; background:var(--amarelo); color:#0a0a14; cursor:pointer;
              font:800 clamp(14px,3.8vw,18px)/46px Sora,system-ui,sans-serif; box-shadow:0 -4px 14px #0008 }
-  #painel .faixa-g { background:var(--amarelo); color:#1a1206; font:800 clamp(24px,7vw,44px)/1.15 Sora,system-ui,sans-serif;
+  #painel .faixa-g { background:var(--amarelo); color:#0a0a14; font:800 clamp(24px,7vw,44px)/1.15 Sora,system-ui,sans-serif;
                      padding:22px 16px 26px; border-top:4px solid var(--preto) }
   #painel .faixa-g b { display:inline-block; background:var(--preto); color:var(--amarelo); padding:2px 14px; border-radius:10px; margin-top:8px }
   #painel .qr-g { display:inline-block; background:#fff; color:#111; border-radius:16px; padding:14px 14px 10px; margin:22px 16px 10px }
@@ -210,7 +211,7 @@ const CONFIG = {
     { nome: "Capivara cientista",  moedasPorSegundo: 20,  corpo: "#93603a", barriga: "#d29d6c", cor: "#60a5fa", acessorio: "cientista" },
     { nome: "Capivara astronauta", moedasPorSegundo: 55,  corpo: "#8f5e36", barriga: "#d29d6c", cor: "#a78bfa", acessorio: "astronauta" },
     { nome: "Capivara robô",       moedasPorSegundo: 140, corpo: "#8f9bad", barriga: "#cfd8e3", cor: "#f472b6", acessorio: "robo" },
-    { nome: "CAPIVARA LENDÁRIA",   moedasPorSegundo: 400, corpo: "#f2b51b", barriga: "#ffe28a", cor: "#FACC15", acessorio: "lendaria" },
+    { nome: "CAPIVARA LENDÁRIA",   moedasPorSegundo: 400, corpo: "#f2b51b", barriga: "#ffe28a", cor: "#6C67BD", acessorio: "lendaria" },
   ],
 
   // ECONOMIA
@@ -469,8 +470,8 @@ function explode(x, y, n, cores, forca = 260, tipo = "circ") {
                       cor: cores[i % cores.length], tam: rnd(3, 7), tipo, giro: rnd(0, 6) });
   }
 }
-function flutua(x, y, txt, cor = "#FACC15", tam = 20, vida = 1.1) { textos.push({ x, y, txt, cor, tam, vida, v0: vida }); }
-function banner(titulo, sub, cor = "#FACC15") { banners.push({ titulo, sub, cor, vida: 2.4, v0: 2.4 }); }
+function flutua(x, y, txt, cor = "#6C67BD", tam = 20, vida = 1.1) { textos.push({ x, y, txt, cor, tam, vida, v0: vida }); }
+function banner(titulo, sub, cor = "#6C67BD") { banners.push({ titulo, sub, cor, vida: 2.4, v0: 2.4 }); }
 
 // ---------- ações do jogador ----------
 function poe(e, i, caindo = false) {
@@ -492,8 +493,8 @@ function toca(i) {               // toque rápido numa capivara: moedas na hora
   E.moedas += ganho; E.ganho += ganho; E.total += ganho; E.toques++;
   c.anim = 0.6;
   const p = vagaPos[i];
-  flutua(p.x, p.y - tamVaga * 0.35, "+" + fmt(ganho), "#FACC15", 24);
-  explode(p.x, p.y - tamVaga * 0.2, 6, ["#FACC15", "#fde68a"], 180, "moeda");
+  flutua(p.x, p.y - tamVaga * 0.35, "+" + fmt(ganho), "#6C67BD", 24);
+  explode(p.x, p.y - tamVaga * 0.2, 6, ["#6C67BD", "#AA85B1"], 180, "moeda");
   som("moeda", 1 + c.e * 0.08);
 }
 function soltaEm(destino) {      // largou a capivara arrastada em cima de um lugar
@@ -510,7 +511,7 @@ function funde(de, para) {       // FUSêO! duas iguais viram o próximo estági
   const alvo = E.vagas[para]; E.vagas[de] = null;
   alvo.e++; alvo.anim = 1; E.fusoes++;
   const est = CONFIG.estagios[alvo.e], p = vagaPos[para];
-  explode(p.x, p.y, 18 + alvo.e * 6, [est.cor, "#ffffff", "#FACC15", est.corpo], 300 + alvo.e * 30, "estrela");
+  explode(p.x, p.y, 18 + alvo.e * 6, [est.cor, "#ffffff", "#6C67BD", est.corpo], 300 + alvo.e * 30, "estrela");
   aneis.push({ x: p.x, y: p.y, r: tamVaga * 0.2, vida: 0.5, cor: est.cor });
   flutua(p.x, p.y - tamVaga * 0.5, est.nome + "!", "#ffffff", 18 + Math.min(alvo.e, 4) * 2, 1.4);
   tremor = Math.max(tremor, 0.25 + alvo.e * 0.08);
@@ -543,7 +544,7 @@ function ganhaXP(n) {
       transicao = { de: cenIdx, t: 0 }; cenIdx = novo;
       banner("NÍVEL " + E.nivel + "!", "Novo cenário: " + CONFIG.cenarios[novo].nome + "  ·  +" + fmt(premio) + " moedas", "#22d3ee");
     } else banner("NÍVEL " + E.nivel + "!", "+" + fmt(premio) + " moedas de prêmio", "#22d3ee");
-    explode(innerWidth / 2, innerHeight * 0.3, 40, ["#22d3ee", "#FACC15", "#f472b6", "#4ade80"], 420, "confete");
+    explode(innerWidth / 2, innerHeight * 0.3, 40, ["#22d3ee", "#6C67BD", "#f472b6", "#4ade80"], 420, "confete");
     som("fanfarra", 1.25);
   }
 }
@@ -585,8 +586,8 @@ function checaMissao() {
   const premio = Math.max(def.moedas || 0, Math.round(renda() * 6));
   E.moedas += premio; E.total += premio;
   const r = $("missao").getBoundingClientRect();
-  explode(r.left + r.width / 2, r.top + r.height / 2, 30, ["#FACC15", "#ffffff", "#4ade80"], 320, "estrela");
-  flutua(r.left + r.width / 2, r.bottom + 24, "MISSêO CUMPRIDA! +" + fmt(premio), "#FACC15", 22, 1.6);
+  explode(r.left + r.width / 2, r.top + r.height / 2, 30, ["#6C67BD", "#ffffff", "#4ade80"], 320, "estrela");
+  flutua(r.left + r.width / 2, r.bottom + 24, "MISSêO CUMPRIDA! +" + fmt(premio), "#6C67BD", 22, 1.6);
   anima($("missao"), "ok"); anima($("h-moedas"), "pulo");
   som("fanfarra", 1.5);
   E.missaoIdx++;
@@ -678,7 +679,7 @@ function passo(dt) {
   if (celebra) {
     celebra.t += dt;
     if (Math.random() < 0.6) particulas.push({ x: rnd(0, innerWidth), y: -10, vx: rnd(-40, 40), vy: rnd(60, 160), vida: 2.4, v0: 2.4,
-      cor: ["#FACC15", "#f472b6", "#22d3ee", "#4ade80", "#ffffff"][Math.floor(rnd(0, 5))], tam: rnd(5, 9), tipo: "confete", giro: rnd(0, 6) });
+      cor: ["#6C67BD", "#f472b6", "#22d3ee", "#4ade80", "#ffffff"][Math.floor(rnd(0, 5))], tam: rnd(5, 9), tipo: "confete", giro: rnd(0, 6) });
   }
   // vitrine (?demo=1): a tela de fim fica uns segundos no telêo e o jogo recomeça sozinho
   if (DEMO && !rodando && demoReinicia > 0 && (demoReinicia -= dt) <= 0) { fechaTela(); novoJogo(); rodando = true; }
@@ -769,7 +770,7 @@ function desenhaCapivara(g, x, y, tam, e, t, o = {}) {
   const contorno = "#2a1a10", lw = 3.5;
   g.strokeStyle = contorno; g.lineWidth = lw;
   let corpo = est.corpo, barriga = est.barriga;
-  if (skin === "dourada") { corpo = "#e0a526"; barriga = "#fde68a"; }
+  if (skin === "dourada") { corpo = "#e0a526"; barriga = "#AA85B1"; }
   if (skin === "arcoiris") {                        // a cor vai passando por todas as do arco-íris
     const hue = Math.round(t * 70 + (o.fase || 0) * 40) % 360;
     corpo = hsl2hex(hue, 75, 55); barriga = hsl2hex((hue + 40) % 360, 85, 80);
@@ -803,7 +804,7 @@ function desenhaCapivara(g, x, y, tam, e, t, o = {}) {
   }
   if (ac === "astronauta" || ac === "robo") {       // painel no peito com luzinhas
     g.fillStyle = ac === "robo" ? "#64748b" : "#334155"; ret(g, -15, 10, 30, 19, 5); pinta(g);
-    ["#ef4444", "#facc15", "#22c55e"].forEach((c, i) => {
+    ["#ef4444", "#6c67bd", "#22c55e"].forEach((c, i) => {
       g.fillStyle = Math.sin(t * 5 + i * 2) > 0 ? c : "#1e293b"; circ(g, -8 + i * 8, 19.5, 3.2); g.fill();
     });
   }
@@ -848,7 +849,7 @@ function desenhaCapivara(g, x, y, tam, e, t, o = {}) {
   if (ac === "flor" && !chapeu) {
     g.save(); g.translate(-21, -63); g.lineWidth = 2;
     for (let i = 0; i < 5; i++) { g.rotate(Math.PI * 2 / 5); g.fillStyle = "#f472b6"; elipse(g, 0, -6.5, 4.2, 6); pinta(g); }
-    g.fillStyle = "#facc15"; circ(g, 0, 0, 3.6); pinta(g); g.restore();
+    g.fillStyle = "#6c67bd"; circ(g, 0, 0, 3.6); pinta(g); g.restore();
   }
   if (ac === "cientista" && !chapeu) {              // cabelo maluco de cientista
     g.fillStyle = "#f1f5f9"; [[-14, -64], [-4, -69], [6, -68], [15, -63]].forEach(([a, b]) => { circ(g, a, b, 7); pinta(g); });
@@ -873,7 +874,7 @@ function desenhaCapivara(g, x, y, tam, e, t, o = {}) {
   }
   if (ac === "lendaria") {                          // coroa e brilhinhos
     if (!chapeu) {
-      g.fillStyle = "#FACC15";
+      g.fillStyle = "#6C67BD";
       g.beginPath(); g.moveTo(-20, -60); g.lineTo(-23, -84); g.lineTo(-10, -71); g.lineTo(0, -90); g.lineTo(10, -71); g.lineTo(23, -84); g.lineTo(20, -60); g.closePath(); pinta(g);
       g.fillStyle = "#ef4444"; circ(g, 0, -70, 3.5); pinta(g);
       g.fillStyle = "#3b82f6"; circ(g, -12, -66, 2.8); pinta(g); circ(g, 12, -66, 2.8); pinta(g);
@@ -900,19 +901,19 @@ function desenhaSkin(g, skin, ac, t, contorno) {
   g.strokeStyle = contorno; g.lineWidth = 3;
   if (skin === "palha") {                           // chapéu de palha com fita vermelha
     g.save(); g.translate(0, sobe);
-    g.fillStyle = "#eab308"; elipse(g, 0, -62, 46, 10); pinta(g);
-    g.fillStyle = "#facc15"; ret(g, -24, -90, 48, 30, 12); pinta(g);
+    g.fillStyle = "#6c67bd"; elipse(g, 0, -62, 46, 10); pinta(g);
+    g.fillStyle = "#6c67bd"; ret(g, -24, -90, 48, 30, 12); pinta(g);
     g.fillStyle = "#dc2626"; g.fillRect(-23, -70, 46, 7);
-    g.strokeStyle = "#a16207"; g.lineWidth = 1.5;   // trancinhas da palha
+    g.strokeStyle = "#6C67BD"; g.lineWidth = 1.5;   // trancinhas da palha
     for (let i = -16; i <= 16; i += 8) { g.beginPath(); g.moveTo(i, -88); g.lineTo(i + 3, -72); g.stroke(); }
     g.restore();
   }
   if (skin === "bone") {                            // boné amarelo da ARCKHÉ com aba preta
     g.save(); g.translate(0, sobe);
-    g.fillStyle = "#FACC15"; g.beginPath(); g.moveTo(-30, -60); g.bezierCurveTo(-30, -96, 30, -96, 30, -60); g.closePath(); pinta(g);
-    g.fillStyle = "#0c0c10"; g.beginPath(); g.moveTo(-32, -61); g.quadraticCurveTo(0, -50, 32, -61);   // aba preta na frente
+    g.fillStyle = "#6C67BD"; g.beginPath(); g.moveTo(-30, -60); g.bezierCurveTo(-30, -96, 30, -96, 30, -60); g.closePath(); pinta(g);
+    g.fillStyle = "#0a0a14"; g.beginPath(); g.moveTo(-32, -61); g.quadraticCurveTo(0, -50, 32, -61);   // aba preta na frente
     g.quadraticCurveTo(0, -66, -32, -61); g.closePath(); pinta(g);
-    g.fillStyle = "#0c0c10"; circ(g, 0, -88, 3.5); g.fill();
+    g.fillStyle = "#0a0a14"; circ(g, 0, -88, 3.5); g.fill();
     g.font = "900 11px Sora, system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
     g.fillText("ARCKHÉ", 0, -70);
     g.restore();
@@ -925,7 +926,7 @@ function desenhaSkin(g, skin, ac, t, contorno) {
   }
   if (skin === "dourada") {                         // capacete de astronauta dourado + estrela no peito
     g.fillStyle = "rgba(253,224,71,.2)"; circ(g, 0, -38, 47); g.fill();
-    g.strokeStyle = "#facc15"; g.lineWidth = 6; g.stroke();
+    g.strokeStyle = "#6c67bd"; g.lineWidth = 6; g.stroke();
     g.strokeStyle = contorno; g.lineWidth = 2; circ(g, 0, -38, 50); g.stroke();
     g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 5; g.beginPath(); g.arc(0, -38, 38, -2.7, -1.9); g.stroke();
     g.fillStyle = "#fff7c2"; estrela(g, 0, 18, 9 + Math.sin(t * 5) * 1.5);
@@ -968,7 +969,7 @@ function desenhaCenario(i, t) {
     });
     DECO.slice(45, 60).forEach(d => {              // florzinhas
       g.fillStyle = d.s > 0.5 ? "#fff" : "#f9a8d4"; circ(g, d.x * w, d.y * h, 4); g.fill();
-      g.fillStyle = "#facc15"; circ(g, d.x * w, d.y * h, 1.6); g.fill();
+      g.fillStyle = "#6c67bd"; circ(g, d.x * w, d.y * h, 1.6); g.fill();
     });
   } else if (tipo === "cidade") {
     const hc = h * 0.42;
@@ -978,7 +979,7 @@ function desenhaCenario(i, t) {
     for (let k = 0; k < 16; k++) {                 // prédios
       const d = DECO[k], bw = w / 11 + d.s * w / 18, bh = h * (0.12 + d.s * 0.2), bx = k / 15 * w - bw / 2;
       g.fillStyle = k % 2 ? "#3b3361" : "#4a3f78"; g.fillRect(bx, hc - bh, bw, bh);
-      g.fillStyle = "#fde68a";
+      g.fillStyle = "#AA85B1";
       for (let yy = hc - bh + 10; yy < hc - 12; yy += 18) for (let xx = bx + 7; xx < bx + bw - 10; xx += 15)
         if ((xx * 7 + yy * 3 + k) % 5 > 1) g.fillRect(xx, yy, 7, 9);
     }
@@ -994,8 +995,8 @@ function desenhaCenario(i, t) {
     for (let x = 0; x < w; x += 48) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, hc); g.stroke(); }
     g.fillStyle = "#94a3b8"; g.fillRect(0, hc * 0.72, w, 8);   // prateleira
     for (let k = 0; k < 12; k++) {                 // frascos com bolhas
-      const d = DECO[k], fx = (k + 0.5) / 12 * w, fy = hc * 0.72, cor = ["#4ade80", "#f472b6", "#22d3ee", "#facc15"][k % 4];
-      g.fillStyle = "#e0f2fe"; g.strokeStyle = "#0c0c10"; g.lineWidth = 2.5;
+      const d = DECO[k], fx = (k + 0.5) / 12 * w, fy = hc * 0.72, cor = ["#4ade80", "#f472b6", "#22d3ee", "#6c67bd"][k % 4];
+      g.fillStyle = "#e0f2fe"; g.strokeStyle = "#0a0a14"; g.lineWidth = 2.5;
       g.beginPath(); g.moveTo(fx - 5, fy - 34); g.lineTo(fx - 5, fy - 20); g.lineTo(fx - 15, fy); g.lineTo(fx + 15, fy); g.lineTo(fx + 5, fy - 20); g.lineTo(fx + 5, fy - 34); g.closePath(); pinta(g);
       g.fillStyle = cor; g.beginPath(); g.moveTo(fx - 10, fy - 7); g.lineTo(fx - 14, fy - 1); g.lineTo(fx + 14, fy - 1); g.lineTo(fx + 10, fy - 7); g.closePath(); g.fill();
       g.fillStyle = cor; circ(g, fx + Math.sin(t * 2 + k) * 3, fy - 38 - ((t * 20 + d.s * 30) % 30), 2.5); g.fill();
@@ -1008,9 +1009,9 @@ function desenhaCenario(i, t) {
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
     DECO.forEach((d, k) => { g.fillStyle = `rgba(255,255,255,${0.4 + 0.6 * Math.abs(Math.sin(t * 1.5 + k))})`; circ(g, d.x * w, d.y * h * 0.8, 1 + d.s * 1.8); g.fill(); });
     const pr = Math.min(w, h) * 0.09;
-    g.fillStyle = "#fb923c"; g.strokeStyle = "#0c0c10"; g.lineWidth = 3; circ(g, w * 0.84, h * 0.2, pr); pinta(g);
-    g.strokeStyle = "#fde68a"; g.lineWidth = 5; elipse(g, w * 0.84, h * 0.2, pr * 1.7, pr * 0.45, -0.3); g.stroke();
-    g.fillStyle = "#6b7280"; g.strokeStyle = "#0c0c10"; elipse(g, w / 2, h * 1.2, w * 0.95, h * 0.5); pinta(g);
+    g.fillStyle = "#fb923c"; g.strokeStyle = "#0a0a14"; g.lineWidth = 3; circ(g, w * 0.84, h * 0.2, pr); pinta(g);
+    g.strokeStyle = "#AA85B1"; g.lineWidth = 5; elipse(g, w * 0.84, h * 0.2, pr * 1.7, pr * 0.45, -0.3); g.stroke();
+    g.fillStyle = "#6b7280"; g.strokeStyle = "#0a0a14"; elipse(g, w / 2, h * 1.2, w * 0.95, h * 0.5); pinta(g);
     g.fillStyle = "#4b5563";
     [[0.2, 0.86, 30], [0.55, 0.92, 22], [0.8, 0.84, 18], [0.4, 0.8, 12]].forEach(([a, b, r]) => { elipse(g, a * w, b * h, r, r * 0.4); g.fill(); });
   }
@@ -1021,26 +1022,26 @@ function desenhaVaga(p, t, destaque) {
   g.globalAlpha = 0.6; g.fillStyle = cen.vaga; g.strokeStyle = cen.borda; g.lineWidth = 3;
   ret(g, p.x - r, p.y - r, r * 2, r * 2, r * 0.45); pinta(g); g.globalAlpha = 1;
   if (destaque) {
-    g.strokeStyle = destaque === "par" ? "#FACC15" : "#ffffff"; g.lineWidth = 5 + Math.sin(t * 10) * 2;
+    g.strokeStyle = destaque === "par" ? "#6C67BD" : "#ffffff"; g.lineWidth = 5 + Math.sin(t * 10) * 2;
     ret(g, p.x - r, p.y - r, r * 2, r * 2, r * 0.45); g.stroke();
   }
 }
 function desenhaMarca(x, y, e) {                   // bolinha com o número do estágio
   const r = Math.max(9, tamVaga * 0.1), g = ctx;
-  g.fillStyle = CONFIG.estagios[e].cor; g.strokeStyle = "#0c0c10"; g.lineWidth = 2.5; circ(g, x, y, r); pinta(g);
-  g.fillStyle = "#0c0c10"; g.font = `800 ${Math.round(r * 1.25)}px system-ui`; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillStyle = CONFIG.estagios[e].cor; g.strokeStyle = "#0a0a14"; g.lineWidth = 2.5; circ(g, x, y, r); pinta(g);
+  g.fillStyle = "#0a0a14"; g.font = `800 ${Math.round(r * 1.25)}px system-ui`; g.textAlign = "center"; g.textBaseline = "middle";
   g.fillText(e + 1, x, y + 1);
 }
 function dedo(x, y, t) {                           // "mêozinha" da dica e da demonstraçêo
   const g = ctx;
   g.strokeStyle = "rgba(255,255,255,.8)"; g.lineWidth = 3; circ(g, x, y, 18 + (t * 40 % 16)); g.stroke();
-  g.fillStyle = "#fff"; g.strokeStyle = "#0c0c10"; g.lineWidth = 3; circ(g, x, y, 13); pinta(g);
-  g.fillStyle = "#FACC15"; circ(g, x, y, 5); g.fill();
+  g.fillStyle = "#fff"; g.strokeStyle = "#0a0a14"; g.lineWidth = 3; circ(g, x, y, 13); pinta(g);
+  g.fillStyle = "#6C67BD"; circ(g, x, y, 5); g.fill();
 }
 function texto(txt, x, y, tam, cor, peso = 900) {
   const g = ctx;
   g.font = `${peso} ${tam}px Sora, system-ui, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
-  g.lineWidth = Math.max(3, tam / 6); g.strokeStyle = "#0c0c10"; g.lineJoin = "round"; g.strokeText(txt, x, y);
+  g.lineWidth = Math.max(3, tam / 6); g.strokeStyle = "#0a0a14"; g.lineJoin = "round"; g.strokeText(txt, x, y);
   g.fillStyle = cor; g.fillText(txt, x, y);
 }
 function desenhaParticulas() {
@@ -1049,7 +1050,7 @@ function desenhaParticulas() {
     g.globalAlpha = clamp(p.vida / (p.v0 * 0.5), 0, 1); g.fillStyle = p.cor;
     if (p.tipo === "estrela") estrela(g, p.x, p.y, p.tam * 1.4);
     else if (p.tipo === "confete") { g.save(); g.translate(p.x, p.y); g.rotate(p.giro); g.fillRect(-p.tam / 2, -p.tam / 4, p.tam, p.tam / 2); g.restore(); }
-    else if (p.tipo === "moeda") { g.strokeStyle = "#a16207"; g.lineWidth = 2; circ(g, p.x, p.y, p.tam); pinta(g); }
+    else if (p.tipo === "moeda") { g.strokeStyle = "#6C67BD"; g.lineWidth = 2; circ(g, p.x, p.y, p.tam); pinta(g); }
     else { circ(g, p.x, p.y, p.tam); g.fill(); }
   }
   g.globalAlpha = 1;
@@ -1072,7 +1073,7 @@ function desenhaCelebra(t) {                       // tela "NOVA EVOLUÇêO!"
   const larg = g.measureText("NOVA EVOLUÇêO!").width;
   if (larg > w - 40) tamT = Math.floor(tamT * (w - 40) / larg);
   g.save(); g.translate(w / 2, h * 0.21); g.scale(balanca, balanca);
-  texto("NOVA EVOLUÇêO!", 0, 0, tamT, "#FACC15"); g.restore();
+  texto("NOVA EVOLUÇêO!", 0, 0, tamT, "#6C67BD"); g.restore();
   texto(est.nome, w / 2, h * 0.74, Math.min(38, w * 0.075), "#ffffff");
   texto("+" + fmt(rendaDe(c.e) * ACEL) + " moedas por segundo cada", w / 2, h * 0.8, Math.min(20, w * 0.045), "#86efac", 800);
   if (c.t > 0.6 && Math.sin(t * 5) > -0.3) texto(DEMO ? "" : "toque para continuar", w / 2, h * 0.88, 17, "#e5e7eb", 700);
@@ -1082,7 +1083,7 @@ function desenha(t) {
   const w = innerWidth, h = innerHeight, g = ctx;
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (tremor > 0) g.translate(rnd(-1, 1) * tremor * 12, rnd(-1, 1) * tremor * 12);
-  g.fillStyle = "#0c0c10"; g.fillRect(-20, -20, w + 40, h + 40);
+  g.fillStyle = "#0a0a14"; g.fillRect(-20, -20, w + 40, h + 40);
   desenhaCenario(cenIdx, t);
   if (transicao) { g.globalAlpha = 1 - transicao.t; desenhaCenario(transicao.de, t); g.globalAlpha = 1; }
 
@@ -1320,7 +1321,7 @@ function telaRenascer() {
     <p>Seu gramado, suas moedas e seu nível <b>voltam ao zero</b>.</p>
     <p>Em troca você ganha <b>${CONFIG.sementesPorRenascer} sementes 🌱</b> (para skins raras na loja)
        e <b>+${Math.round(CONFIG.bonusPorRenascer * 100)}% de renda para sempre</b> (total: +${novoBonus}%).</p>
-    ${E.registrado || !entraAlgum() ? "" : `<p style="color:#fde68a">Dica: antes, salve sua partida no 🏆 Top 10!</p>`}
+    ${E.registrado || !entraAlgum() ? "" : `<p style="color:#AA85B1">Dica: antes, salve sua partida no 🏆 Top 10!</p>`}
     <div class="linha"><button class="btn" style="background:#4ade80;box-shadow:0 5px 0 #15803d" onclick="renascer()">🌱 Renascer agora</button>
     <button class="btn sec" onclick="voltar()">Ainda nêo</button></div>`);
 }
@@ -1329,12 +1330,12 @@ function renascer() {
   META.renascimentos++; META.sementes += CONFIG.sementesPorRenascer; salvaMeta();
   novoJogo(); salvar(); jogar();
   banner("RENASCEU! ♻️", "+" + CONFIG.sementesPorRenascer + " 🌱 · renda +" + Math.round((multiplicador() - 1) * 100) + "% para sempre", "#4ade80");
-  explode(innerWidth / 2, innerHeight * 0.4, 60, ["#4ade80", "#FACC15", "#ffffff", "#86efac"], 460, "confete");
+  explode(innerWidth / 2, innerHeight * 0.4, 60, ["#4ade80", "#6C67BD", "#ffffff", "#86efac"], 460, "confete");
   som("fanfarra", 0.9);
 }
 
 // ---------- LOJA DE SKINS ----------
-const CORES_RARIDADE = { "comum": "#a1a1aa", "rara": "#60a5fa", "épica": "#c084fc", "lendária": "#FACC15" };
+const CORES_RARIDADE = { "comum": "#a1a1aa", "rara": "#60a5fa", "épica": "#c084fc", "lendária": "#6C67BD" };
 function telaLoja(msg = "") {
   pausa();
   const moedas = E ? E.moedas : 0;

@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Rancho dos Cavalos — Fábrica de Jogos ARCKHÉ</title>
 <style>
-  :root { --amarelo:#FACC15; --preto:#0c0c10; --texto:#f5f5f5; --painel:#16161ee6; --borda:#272730; --base:120px }
+  :root { --amarelo:#6C67BD; --preto:#0a0a14; --texto:#f5f5f5; --painel:#1a1a2ee6; --borda:#26263a; --base:120px }
   /* a página rola (para mostrar o painel ARCKHÉ AI embaixo), mas o jogo fica fixo atrás */
   html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
   html,body { margin:0; background:var(--preto); color:var(--texto);
@@ -31,16 +32,16 @@
   #m-barra { background:#22c55e !important }
   #m-premio { font-size:12px; color:#a8a8b3; margin-top:3px; font-weight:700 }
   #missao.festa { animation:pop .9s ease-out }
-  @keyframes pop { 0%{transform:scale(1)} 25%{transform:scale(1.1); background:#FACC15; color:#1a1206} 100%{transform:scale(1)} }
+  @keyframes pop { 0%{transform:scale(1)} 25%{transform:scale(1.1); background:#6C67BD; color:#0a0a14} 100%{transform:scale(1)} }
 
-  .btn { background:var(--amarelo); color:#1a1206; border:0; border-radius:12px; font-weight:800; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
-         padding:12px 16px; font-size:clamp(14px,2vw,17px); cursor:pointer; box-shadow:0 4px 0 #a16207; font-family:inherit }
+  .btn { background:var(--amarelo); color:#0a0a14; border:0; border-radius:12px; font-weight:800; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+         padding:12px 16px; font-size:clamp(14px,2vw,17px); cursor:pointer; box-shadow:0 4px 0 #6C67BD; font-family:inherit }
   .btn:disabled { background:#555; color:#bbb; box-shadow:none }
   .btn.sec { background:#1f2937; color:#fff; box-shadow:0 4px 0 #000 }
   .btn.mini { padding:9px 11px; font-size:15px }
   .btn.ativo { background:#22c55e; color:#052e16; box-shadow:0 4px 0 #15803d }
   .btn.pisca { animation:pisca .5s infinite alternate }
-  @keyframes pisca { from { background:#f97316; color:#fff } to { background:#FACC15 } }
+  @keyframes pisca { from { background:#f97316; color:#fff } to { background:#6C67BD } }
 
   /* botões de cada lugar (sobem para caber acima da faixa amarela) */
   #controles { position:fixed; left:8px; right:8px; bottom:66px; display:flex; flex-direction:column; align-items:center; gap:8px; z-index:3 }
@@ -52,7 +53,7 @@
   #controles .grande { padding:12px 20px; font-size:18px; min-width:130px }
 
   #tela { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(12,12,16,.88); z-index:5 }
-  #tela .caixa { max-width:580px; width:calc(100% - 24px); max-height:calc(100% - 24px); overflow:auto; text-align:center; padding:18px 16px; border:1px solid #333; border-radius:16px; background:#14141b; box-sizing:border-box }
+  #tela .caixa { max-width:580px; width:calc(100% - 24px); max-height:calc(100% - 24px); overflow:auto; text-align:center; padding:18px 16px; border:1px solid #333; border-radius:16px; background:#14141f; box-sizing:border-box }
   #tela h1 { margin:.1em 0; font-size:clamp(28px,7vw,44px); color:var(--amarelo) }
   #tela h2 { margin:.2em 0 .4em; color:var(--amarelo); font-size:clamp(22px,5vw,30px) }
   #tela p { line-height:1.45; color:#d4d4d8; margin:.5em 0 }
@@ -76,13 +77,13 @@
   .grade div { background:#1f2937; border-radius:10px; padding:8px; font-size:13px }
   .grade div span { font-size:30px; display:block }
   .podio { display:flex; align-items:flex-end; justify-content:center; gap:6px; margin:12px 0 }
-  .podio div { width:30%; max-width:130px; border:3px solid #000; border-radius:10px 10px 0 0; font-weight:800; color:#1a1206; padding-top:6px; font-size:13px }
+  .podio div { width:30%; max-width:130px; border:3px solid #000; border-radius:10px 10px 0 0; font-weight:800; color:#0a0a14; padding-top:6px; font-size:13px }
   .podio div span { font-size:30px; display:block }
   .voce { outline:4px solid #22c55e }
   #aviso { position:fixed; left:50%; bottom:calc(var(--base) + 12px); transform:translateX(-50%); background:#000d; padding:8px 14px; border-radius:10px;
            font-weight:700; pointer-events:none; opacity:0; transition:opacity .3s; width:max-content; max-width:min(calc(100% - 40px), 520px); text-align:center; font-size:clamp(13px,2vw,16px); line-height:1.25; z-index:3 }
   #festa { position:fixed; left:50%; top:47%; transform:translate(-50%,-50%); text-align:center; pointer-events:none; opacity:0; z-index:4; width:92% }
-  #festa .g { font-size:clamp(32px,8vw,68px); font-weight:900; color:var(--amarelo); -webkit-text-stroke:2px #0c0c10; text-shadow:0 5px 0 #0c0c10 }
+  #festa .g { font-size:clamp(32px,8vw,68px); font-weight:900; color:var(--amarelo); -webkit-text-stroke:2px #0a0a14; text-shadow:0 5px 0 #0a0a14 }
   #festa .p { font-size:clamp(15px,2.6vw,22px); font-weight:800; color:#fff; text-shadow:0 2px 4px #000; margin-top:6px }
   #festa.mostra { animation:festa 2.4s ease-out }
   @keyframes festa { 0%{opacity:0; transform:translate(-50%,-50%) scale(.4)} 12%{opacity:1; transform:translate(-50%,-50%) scale(1.1)}
@@ -95,9 +96,9 @@
   #rolagem { position:relative; z-index:4; pointer-events:none }
   #espaco { height:calc(100vh - 46px); height:calc(100dvh - 46px) }
   #painel { pointer-events:auto; background:var(--preto); touch-action:pan-y; text-align:center; padding-bottom:28px }
-  #puxador { display:block; width:100%; height:46px; border:0; background:var(--amarelo); color:#1a1206; cursor:pointer;
+  #puxador { display:block; width:100%; height:46px; border:0; background:var(--amarelo); color:#0a0a14; cursor:pointer;
              font:800 clamp(14px,3.8vw,18px)/46px Sora,system-ui,sans-serif; box-shadow:0 -4px 14px #0008 }
-  #painel .faixa-g { background:var(--amarelo); color:#1a1206; font:800 clamp(24px,7vw,44px)/1.15 Sora,system-ui,sans-serif;
+  #painel .faixa-g { background:var(--amarelo); color:#0a0a14; font:800 clamp(24px,7vw,44px)/1.15 Sora,system-ui,sans-serif;
                      padding:22px 16px 26px; border-top:4px solid var(--preto) }
   #painel .faixa-g b { display:inline-block; background:var(--preto); color:var(--amarelo); padding:2px 14px; border-radius:10px; margin-top:8px }
   #painel .qr-g { display:inline-block; background:#fff; color:#111; border-radius:16px; padding:14px 14px 10px; margin:22px 16px 10px }
@@ -241,7 +242,7 @@ const CONFIG = {
 
   // ---------- LUGARES DO MAPA (nivel = quando destrava) ----------
   lugares: [
-    { id: "fazenda", nome: "Fazenda",             desc: "Laçar e cuidar", nivel: 1, cor: "#fde68a" },
+    { id: "fazenda", nome: "Fazenda",             desc: "Laçar e cuidar", nivel: 1, cor: "#AA85B1" },
     { id: "campo",   nome: "Campo",               desc: "Trilhas e aventuras", nivel: 1, cor: "#bbf7d0" },
     { id: "escola",  nome: "Escola de Equitaçêo", desc: "Aulas e provas", nivel: 2, cor: "#bfdbfe" },
     { id: "cidade",  nome: "Cidade",              desc: "Loja, escola e casa", nivel: 2, cor: "#e9d5ff" },
@@ -310,13 +311,13 @@ const CONFIG = {
   // ---------- LOJA DA CIDADE (itens aparecem no cavalo e no personagem) ----------
   itens: [
     { id: "fita-rosa",     nome: "Fita na crina",     tipo: "fita",   cor: "#ec4899", preco: 20,  emoji: "🎀" },
-    { id: "chapeu-palha",  nome: "Chapéu de palha",   tipo: "chapeu", cor: "#eab308", preco: 25,  emoji: "👒" },
+    { id: "chapeu-palha",  nome: "Chapéu de palha",   tipo: "chapeu", cor: "#6c67bd", preco: 25,  emoji: "👒" },
     { id: "sela-vermelha", nome: "Sela vermelha",     tipo: "sela",   cor: "#dc2626", preco: 30,  emoji: "🐎" },
     { id: "manta-azul",    nome: "Manta azul",        tipo: "manta",  cor: "#2563eb", preco: 35,  emoji: "🧣" },
     { id: "redea-arco",    nome: "Rédea arco-íris",   tipo: "redea",  cor: "arco",    preco: 40,  emoji: "🌈" },
     { id: "chapeu-preto",  nome: "Chapéu de vaqueiro",tipo: "chapeu", cor: "#3f2a1d", preco: 50,  emoji: "🤠" },
     { id: "manta-estrela", nome: "Manta de estrelas", tipo: "manta",  cor: "#7c3aed", preco: 80,  emoji: "⭐" },
-    { id: "sela-dourada",  nome: "Sela dourada",      tipo: "sela",   cor: "#facc15", preco: 150, emoji: "👑" },
+    { id: "sela-dourada",  nome: "Sela dourada",      tipo: "sela",   cor: "#6c67bd", preco: 150, emoji: "👑" },
   ],
   padrao: { sela: "#7c4a1e", manta: "#b91c1c", redea: "#3b2414" },
 
@@ -481,7 +482,7 @@ function ganhaXP(n) {
 }
 function ganhaMoedas(n, x, y) {
   E.moedas += n; atualizaHUD();
-  if (x !== undefined) textoVoa("+" + n + " 🪙", x, y, "#FACC15");
+  if (x !== undefined) textoVoa("+" + n + " 🪙", x, y, "#6C67BD");
 }
 
 // ---------- missões ----------
@@ -559,7 +560,7 @@ function tocaFestas(dt) {
 // partículas: confete, poeira, corações, água, textos que sobem
 let parts = [];
 function confete(x, y, n) {
-  const cores = ["#FACC15", "#ef4444", "#22c55e", "#3b82f6", "#ec4899", "#fff"];
+  const cores = ["#6C67BD", "#ef4444", "#22c55e", "#3b82f6", "#ec4899", "#fff"];
   for (let i = 0; i < n; i++) parts.push({ x, y, vx: rnd(-260, 260), vy: rnd(-420, -120), g: 600, vida: rnd(.8, 1.5), cor: cores[i % 6], r: rnd(3, 6), tipo: "q" });
 }
 function textoVoa(txt, x, y, cor = "#fff") { parts.push({ x, y, vx: 0, vy: -60, g: 0, vida: 1.2, cor, txt, tipo: "t" }); }
@@ -707,7 +708,7 @@ function desenhaCavalo(x, y, s, o) {
     caixa(-22, -86, 34, 22, 6, o.itens.manta || "#b91c1c", TINTA, 2.5);
     ctx.beginPath(); ctx.moveTo(-22, -84); ctx.quadraticCurveTo(-6, -78, 12, -86); ctx.lineTo(10, -94); ctx.quadraticCurveTo(-6, -88, -18, -96); ctx.closePath();
     ctx.fillStyle = o.itens.sela; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = TINTA; ctx.stroke();
-    if (o.itens.sela === "#facc15") { textoBrilho(-4, -100); }
+    if (o.itens.sela === "#6c67bd") { textoBrilho(-4, -100); }
   }
   // montador
   if (o.montador) {
@@ -894,11 +895,11 @@ function icone(id, cx, cy, S) {
     poli([[-40, 30], [-40, -10], [0, -42], [40, -10], [40, 30]], "#dc2626");
     poli([[-46, -8], [0, -48], [46, -8], [40, -4], [0, -38], [-40, -4]], "#7f1d1d");
     caixa(-16, 0, 32, 30, 2, "#fff7ed"); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(16, 30); ctx.moveTo(16, 0); ctx.lineTo(-16, 30); ctx.stroke();
-    caixa(-8, -26, 16, 12, 2, "#fde68a"); caixa(30, 12, 26, 18, 4, "#eab308");
+    caixa(-8, -26, 16, 12, 2, "#AA85B1"); caixa(30, 12, 26, 18, 4, "#6c67bd");
   } else if (id === "campo") {                                  // colinas, sol, árvore, cerca
     circ(28, -30, 14, "#fde047"); elip(-20, 30, 50, 30, 0, "#4ade80"); elip(30, 34, 45, 24, 0, "#22c55e");
     arvore(-22, 14, .9);
-    for (let i = -40; i <= 40; i += 20) caixa(i - 2, 18, 5, 18, 1, "#a16207", TINTA, 2);
+    for (let i = -40; i <= 40; i += 20) caixa(i - 2, 18, 5, 18, 1, "#6C67BD", TINTA, 2);
     caixa(-44, 22, 90, 4, 1, "#ca8a04", TINTA, 2);
   } else if (id === "escola") {                                 // picadeiro com obstáculo e casinha
     elip(0, 20, 52, 20, 0, "#e9c98f"); caixa(-46, -38, 36, 30, 3, "#60a5fa"); poli([[-50, -36], [-28, -54], [-6, -36]], "#1d4ed8");
@@ -910,8 +911,8 @@ function icone(id, cx, cy, S) {
     poli([[12, -14], [30, -32], [48, -14]], "#b91c1c"); caixa(24, 10, 10, 22, 1, "#7c2d12");
   } else if (id === "arena") {                                  // arquibancada com bandeiras e troféu
     caixa(-50, -6, 100, 38, 6, "#f87171"); for (let i = 0; i < 4; i++) caixa(-46 + i * 25, 2, 18, 30, 8, "#7f1d1d");
-    ["#22c55e", "#3b82f6", "#FACC15"].forEach((c, i) => { caixa(-40 + i * 40, -40, 3, 34, 1, "#fff"); poli([[-37 + i * 40, -40], [-20 + i * 40, -34], [-37 + i * 40, -28]], c, TINTA, 2); });
-    poli([[-10, -30], [10, -30], [6, -14], [-6, -14]], "#FACC15"); caixa(-6, -14, 12, 8, 2, "#ca8a04");
+    ["#22c55e", "#3b82f6", "#6C67BD"].forEach((c, i) => { caixa(-40 + i * 40, -40, 3, 34, 1, "#fff"); poli([[-37 + i * 40, -40], [-20 + i * 40, -34], [-37 + i * 40, -28]], c, TINTA, 2); });
+    poli([[-10, -30], [10, -30], [6, -14], [-6, -14]], "#6C67BD"); caixa(-6, -14, 12, 8, 2, "#ca8a04");
   } else if (id === "baile") {                                  // salêo com globo de luz e notas
     caixa(-44, -16, 88, 48, 4, "#c084fc"); poli([[-50, -14], [0, -44], [50, -14]], "#7e22ce");
     caixa(-12, 4, 24, 28, 3, "#4c1d95"); circ(0, -24, 9, "#e5e7eb"); texto("♪", -30, 4, 26, "#fef08a", "center", true); texto("♫", 30, 2, 26, "#fef08a", "center", true);
@@ -930,19 +931,19 @@ CENAS.mapa = {
     const m = missaoAtual();
     rs.forEach((r, i) => {
       const l = CONFIG.lugares[i], ok = lugarLiberado(l.id), alvo = m && m.onde === l.id;
-      if (alvo) { ctx.save(); ctx.shadowColor = "#FACC15"; ctx.shadowBlur = 24 + Math.sin(relogio * 5) * 10; caixa(r.x, r.y, r.w, r.h, 18, l.cor, "#FACC15", 6); ctx.restore(); }
+      if (alvo) { ctx.save(); ctx.shadowColor = "#6C67BD"; ctx.shadowBlur = 24 + Math.sin(relogio * 5) * 10; caixa(r.x, r.y, r.w, r.h, 18, l.cor, "#6C67BD", 6); ctx.restore(); }
       caixa(r.x, r.y, r.w, r.h, 18, l.cor, TINTA, 4);
       const S = Math.min(r.w, r.h - 40) * 0.95;
       icone(l.id, r.x + r.w / 2, r.y + (r.h - 34) / 2 + 6, S);
       const tam = clamp(r.w / 12, 13, 20);
       caixa(r.x + 8, r.y + r.h - 40, r.w - 16, 32, 10, "#fff", TINTA, 2.5);
-      texto(l.nome, r.x + r.w / 2, r.y + r.h - 24, l.nome.length > 14 ? tam * 0.82 : tam, "#1a1206", "center", false);
+      texto(l.nome, r.x + r.w / 2, r.y + r.h - 24, l.nome.length > 14 ? tam * 0.82 : tam, "#0a0a14", "center", false);
       if (!ok) {
-        caixa(r.x, r.y, r.w, r.h, 18, "#0c0c10b8", TINTA, 4);
-        texto("🔒", r.x + r.w / 2, r.y + r.h / 2 - 16, 34); texto("Nível " + l.nivel, r.x + r.w / 2, r.y + r.h / 2 + 20, 18, "#FACC15");
+        caixa(r.x, r.y, r.w, r.h, 18, "#0a0a14b8", TINTA, 4);
+        texto("🔒", r.x + r.w / 2, r.y + r.h / 2 - 16, 34); texto("Nível " + l.nivel, r.x + r.w / 2, r.y + r.h / 2 + 20, 18, "#6C67BD");
       } else if (alvo) {
         const y = r.y - 4 + Math.sin(relogio * 6) * 5;
-        poli([[r.x + r.w - 34, y - 18], [r.x + r.w - 14, y - 18], [r.x + r.w - 24, y]], "#FACC15", TINTA, 3);
+        poli([[r.x + r.w - 34, y - 18], [r.x + r.w - 14, y - 18], [r.x + r.w - 24, y]], "#6C67BD", TINTA, 3);
       }
     });
     CENAS.mapa.rects = rs;
@@ -1076,7 +1077,7 @@ CENAS.curral = {
       for (let i = 0; i < 28; i++) {
         const a = i / 28 * Math.PI * 2, s = Math.sin(a); if ((s < 0) !== fundo) continue;
         const x = L.cx + Math.cos(a) * (L.rx + 16), y = L.cy + s * (L.ry + 16);
-        caixa(x - 4, y - 30, 8, 32, 2, "#a16207", TINTA, 2.5);
+        caixa(x - 4, y - 30, 8, 32, 2, "#6C67BD", TINTA, 2.5);
       }
     };
     cerca(true);
@@ -1102,20 +1103,20 @@ CENAS.curral = {
       const z = zonaVerde(), bx = L.cx + 46 * L.ps + 14, bh = 90 * L.ps, by = L.py - 10 - bh;
       caixa(bx, by, 18, bh, 8, "#1f2937", TINTA, 3);
       caixa(bx + 2, by + bh * (1 - z[1]), 14, bh * (z[1] - z[0]), 4, "#22c55e", null);
-      caixa(bx - 6, by + bh * (1 - v) - 4, 30, 8, 3, "#FACC15", TINTA, 2.5);
+      caixa(bx - 6, by + bh * (1 - v) - 4, 30, 8, 3, "#6C67BD", TINTA, 2.5);
     }
     if (CU.mira && CU.girando && !CU.porBotao) { ctx.lineWidth = 3; ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(CU.mira.x, CU.mira.y, 22, 0, 7); ctx.moveTo(CU.mira.x - 30, CU.mira.y); ctx.lineTo(CU.mira.x + 30, CU.mira.y); ctx.moveTo(CU.mira.x, CU.mira.y - 30); ctx.lineTo(CU.mira.x, CU.mira.y + 30); ctx.stroke(); }
     if (CU.laco) {
       const l = CU.laco, t = l.t, x = lerp(l.x0, l.x1, t), y = lerp(l.y0, l.y1, t) - Math.sin(Math.PI * t) * 80;
       ctx.lineWidth = 3; ctx.strokeStyle = "#d6b37a"; ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.quadraticCurveTo((m.x + x) / 2, Math.min(m.y, y) - 40, x, y); ctx.stroke();
-      ctx.lineWidth = 5; ctx.strokeStyle = l.bom ? "#FACC15" : "#d6b37a"; ctx.beginPath(); ctx.ellipse(x, y, l.raio * (.5 + t * .5), l.raio * .45 * (.5 + t * .5), 0, 0, 7); ctx.stroke();
+      ctx.lineWidth = 5; ctx.strokeStyle = l.bom ? "#6C67BD" : "#d6b37a"; ctx.beginPath(); ctx.ellipse(x, y, l.raio * (.5 + t * .5), l.raio * .45 * (.5 + t * .5), 0, 0, 7); ctx.stroke();
     }
     if (CU.cai) { ctx.globalAlpha = CU.cai.t / .7; ctx.lineWidth = 4; ctx.strokeStyle = "#d6b37a"; ctx.beginPath(); ctx.ellipse(CU.cai.x, CU.cai.y + 20, CU.cai.raio, CU.cai.raio * .4, 0, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
     if (CU.pegando) { const c = centroCavalo(CU.pegando.h); ctx.lineWidth = 3; ctx.strokeStyle = "#d6b37a"; ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(c.x, c.y - 10); ctx.stroke(); }
     // placa: quantas raças você já tem
     const nr = new Set(E.cavalos.map(c => c.raca)).size;
     caixa(W - 150, topo, 140, 34, 10, "#fff", TINTA, 3);
-    texto("🐴 " + E.cavalos.length + " · raças " + nr + "/" + CONFIG.racas.length, W - 80, topo + 17, 14, "#1a1206", "center", false);
+    texto("🐴 " + E.cavalos.length + " · raças " + nr + "/" + CONFIG.racas.length, W - 80, topo + 17, 14, "#0a0a14", "center", false);
   },
   down(x, y) { lacoGira({ x, y }); },
   move(x, y) { if (CU.girando && !CU.porBotao) CU.mira = { x, y }; },
@@ -1174,10 +1175,10 @@ CENAS.estabulo = {
     if (!c) return;
     // cocho de feno
     const k = L.cocho; caixa(k.x, k.y, k.w, k.h, 4, "#7c4a1e", TINTA, 3);
-    if (c.fome < 100 || ES.comendo) for (let i = 0; i < 5; i++) membro([[k.x + 6 + i * k.w / 5, k.y + 4], [k.x + 12 + i * k.w / 5, k.y - 6]], 2, "#facc15");
+    if (c.fome < 100 || ES.comendo) for (let i = 0; i < 5; i++) membro([[k.x + 6 + i * k.w / 5, k.y + 4], [k.x + 12 + i * k.w / 5, k.y - 6]], 2, "#6c67bd");
     // balde de água
     const b = L.balde; poli([[b.x, b.y], [b.x + b.w, b.y], [b.x + b.w - 6, b.y + b.h], [b.x + 6, b.y + b.h]], "#94a3b8");
-    caixa(b.x + 3, b.y + 3, b.w - 6, 8, 3, ES.bebendo ? "#38bdf8" : "#7dd3fc", TINTA, 2);
+    caixa(b.x + 3, b.y + 3, b.w - 6, 8, 3, ES.bebendo ? "#697B93" : "#7dd3fc", TINTA, 2);
     // carrinho de mêo (para a sujeira)
     const r = L.carrinho; poli([[r.x, r.y], [r.x + r.w, r.y], [r.x + r.w - 12, r.y + r.h - 14], [r.x + 10, r.y + r.h - 14]], "#16a34a");
     circ(r.x + r.w / 2, r.y + r.h - 8, 9, "#374151"); texto("🧹 aqui", r.x + r.w / 2, r.y + 18, 13, "#fff");
@@ -1196,12 +1197,12 @@ CENAS.estabulo = {
     // cartêo com nome, raça e as 4 barras
     const cw = Math.min(W - 20, 520), cx = (W - cw) / 2, cy = topo;
     caixa(cx, cy, cw, 82, 14, "#fffbeb", TINTA, 3);
-    texto(c.nome + " · " + CONFIG.racas[c.raca].nome + (E.cavalos.length > 1 ? "  (" + (E.ativo + 1) + "/" + E.cavalos.length + ")" : ""), cx + 12, cy + 16, 15, "#1a1206", "left", false);
+    texto(c.nome + " · " + CONFIG.racas[c.raca].nome + (E.cavalos.length > 1 ? "  (" + (E.ativo + 1) + "/" + E.cavalos.length + ")" : ""), cx + 12, cy + 16, 15, "#0a0a14", "left", false);
     const bn = Math.round((bonus() - 1) * 100);
     texto((bn >= 0 ? "+" : "") + bn + "% no galope", cx + cw - 12, cy + 16, 13, bn >= 0 ? "#15803d" : "#b91c1c", "right", false);
-    [["🌾 Fome", c.fome, "#f59e0b"], ["💧 Sede", c.sede, "#38bdf8"], ["🧼 Limpeza", c.limpeza, "#a3e635"], ["❤ Carinho", c.carinho, "#f472b6"]].forEach(([n, v, cor], i) => {
+    [["🌾 Fome", c.fome, "#6C67BD"], ["💧 Sede", c.sede, "#697B93"], ["🧼 Limpeza", c.limpeza, "#a3e635"], ["❤ Carinho", c.carinho, "#f472b6"]].forEach(([n, v, cor], i) => {
       const bx = cx + 10 + (i % 2) * (cw / 2), by = cy + 36 + Math.floor(i / 2) * 22;
-      texto(n, bx, by + 6, 12, "#1a1206", "left", false);
+      texto(n, bx, by + 6, 12, "#0a0a14", "left", false);
       barraCanvas(bx + 78, by, cw / 2 - 100, 12, v / 100, cor);
     });
   },
@@ -1352,7 +1353,7 @@ CENAS.trilha = {
       if ((o.tipo === "tronco" || o.tipo === "cerca") && !o.passou && d < 18 && d > -60) {
         o.passou = true;
         if (R.alt > (o.tipo === "cerca" ? 30 : 24)) {
-          R.pulos++; E.pulos++; evento("pular"); ganhaXP(2); textoVoa("Pulou! ⤴", hxTrilha(), chao() - 220 * escalaTrilha(), "#FACC15");
+          R.pulos++; E.pulos++; evento("pular"); ganhaXP(2); textoVoa("Pulou! ⤴", hxTrilha(), chao() - 220 * escalaTrilha(), "#6C67BD");
         } else {
           o.caiu = true; R.refuga = .7; R.derrubados++; som("erro");
           if (R.cfg.prova) { R.penal += R.cfg.prova.penalidade; aviso("Refugou! +" + R.cfg.prova.penalidade + " s. Aperte PULAR antes do obstáculo."); }
@@ -1396,13 +1397,13 @@ CENAS.trilha = {
     // céu
     const g = ctx.createLinearGradient(0, 0, 0, gy); g.addColorStop(0, "#7cc8f5"); g.addColorStop(1, "#dff3ff");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    circ(W - 70, (topo + gy) / 2 - 60, 30, "#fde047", "#f59e0b", 3);
+    circ(W - 70, (topo + gy) / 2 - 60, 30, "#fde047", "#6C67BD", 3);
     // camadas que andam em velocidades diferentes (parallax)
     const camada = (fator, periodo, fn) => { const off = -((R.x * fator) % periodo); for (let x = off - periodo; x < W + periodo; x += periodo) fn(x); };
     camada(.05, 420, x => { elip(x + 100, topo + 110 + Math.sin(x) * 5, 50, 16, 0, "#ffffffcc", null); });
     camada(.15, 700, x => { poli([[x, gy - 40], [x + 180, gy - 190], [x + 360, gy - 40]], "#8fb9a8"); poli([[x + 300, gy - 40], [x + 480, gy - 150], [x + 700, gy - 40]], "#9cc7b4"); });
     if (cen === "arena") {
-      camada(.5, 300, x => { caixa(x, gy - 150, 300, 110, 0, "#ef4444", TINTA, 3); for (let i = 0; i < 12; i++) circ(x + 14 + i * 24, gy - 120 + (i % 2) * 22, 8, ["#FACC15", "#3b82f6", "#fff", "#22c55e"][i % 4], TINTA, 2); });
+      camada(.5, 300, x => { caixa(x, gy - 150, 300, 110, 0, "#ef4444", TINTA, 3); for (let i = 0; i < 12; i++) circ(x + 14 + i * 24, gy - 120 + (i % 2) * 22, 8, ["#6C67BD", "#3b82f6", "#fff", "#22c55e"][i % 4], TINTA, 2); });
       camada(1, 120, x => { caixa(x, gy - 46, 6, 44, 2, "#fff", TINTA, 2); });
       caixa(-10, gy - 40, W + 20, 6, 2, "#fff", TINTA, 2);
     } else if (cen === "escola") {
@@ -1411,7 +1412,7 @@ CENAS.trilha = {
       caixa(-10, gy - 44, W + 20, 6, 2, "#fff", TINTA, 2); caixa(-10, gy - 26, W + 20, 6, 2, "#fff", TINTA, 2);
     } else {
       camada(.5, 280, x => { arvore(x + 40, gy - 40, 1.2); arvore(x + 190, gy - 46, .9); });
-      camada(1, 160, x => { caixa(x, gy - 34, 7, 34, 2, "#a16207", TINTA, 2); });
+      camada(1, 160, x => { caixa(x, gy - 34, 7, 34, 2, "#6C67BD", TINTA, 2); });
       caixa(-10, gy - 28, W + 20, 5, 2, "#ca8a04", TINTA, 2);
     }
     // chêo
@@ -1424,7 +1425,7 @@ CENAS.trilha = {
     for (const o of R.objs) {
       const sx = sxDe(o.x);
       if (o.tipo === "rio") { const a = sx, b = sxDe(o.x2); if (b < -50 || a > W + 50) continue;
-        ctx.fillStyle = "#38bdf8"; ctx.fillRect(a, gy - 8, b - a, 30); ctx.fillStyle = "#bae6fd";
+        ctx.fillStyle = "#697B93"; ctx.fillRect(a, gy - 8, b - a, 30); ctx.fillStyle = "#bae6fd";
         for (let x = a; x < b; x += 40) ctx.fillRect(x + ((relogio * 30) % 40), gy + 2, 16, 3); continue; }
       if (sx < -150 || sx > W + 250) continue;
       if (o.tipo === "tronco") { if (o.caiu) elip(sx, gy - 6, 30, 8, 0, "#8b5a2b"); else { caixa(sx - 26, gy - 30, 52, 24, 12, "#8b5a2b"); circ(sx + 20, gy - 18, 10, "#d6a76b"); } }
@@ -1438,7 +1439,7 @@ CENAS.trilha = {
         elip(x, y, 13, 9, 0, "#f97316"); poli([[x - 4, y - 2], [x - 18, y - 16 - Math.sin(relogio * 25) * 8], [x + 6, y - 4]], "#ea580c", TINTA, 2); circ(x + 9, y - 3, 2, TINTA, null); }
       else if (o.tipo === "barulho") { if (o.t !== undefined && o.t < 1.5) texto("💥 BUM!", sx, gy - 160 - o.t * 30, 34, "#fef08a"); else if (o.t === undefined) caixa(sx - 14, gy - 30, 28, 26, 4, "#a8a29e"); }
       else if (o.tipo === "potro") desenhaCavalo(sx, gy, s * .55, { ...corDaRaca(0), cor: "#d2a26c", crina: "#5a3a22", and: 0, dir: -1, fase: relogio * 4 });
-      else if (o.tipo === "cidade") { for (let i = 0; i < 4; i++) { const hgt = 110 + (i * 37) % 70; caixa(sx + i * 70, gy - 10 - hgt, 62, hgt, 3, ["#94a3b8", "#a78bfa", "#fca5a5", "#fde68a"][i]); for (let j = 0; j < 3; j++) caixa(sx + i * 70 + 10, gy - hgt + 6 + j * 30, 14, 16, 2, "#fef08a", TINTA, 1.5); } texto("✉️ Correio", sx + 140, gy - 150, 18); }
+      else if (o.tipo === "cidade") { for (let i = 0; i < 4; i++) { const hgt = 110 + (i * 37) % 70; caixa(sx + i * 70, gy - 10 - hgt, 62, hgt, 3, ["#94a3b8", "#a78bfa", "#fca5a5", "#AA85B1"][i]); for (let j = 0; j < 3; j++) caixa(sx + i * 70 + 10, gy - hgt + 6 + j * 30, 14, 16, 2, "#fef08a", TINTA, 1.5); } texto("✉️ Correio", sx + 140, gy - 150, 18); }
     }
     // chegada
     if (isFinite(R.cfg.comprimento)) { const sx = sxDe(R.cfg.comprimento); if (sx < W + 60) for (let i = 0; i < 10; i++) for (let j = 0; j < 2; j++) { ctx.fillStyle = (i + j) % 2 ? "#fff" : TINTA; ctx.fillRect(sx + j * 10, gy - 120 + i * 12, 10, 12); } }
@@ -1465,19 +1466,19 @@ CENAS.trilha = {
       caixa(bx - 6, by - 26, 152, 50, 10, "#000000aa", null);
       texto("😨 Medo", bx, by - 12, 14, "#fff", "left");
       barraCanvas(bx + 70, by - 19, 70, 14, R.susto.medo / 100, "#ef4444");
-      texto(R.acalmando ? "Acalmando... 🤲" : "Segure ACALMAR!", bx + 70, by + 12, 13, R.acalmando ? "#a7f3d0" : "#FACC15");
+      texto(R.acalmando ? "Acalmando... 🤲" : "Segure ACALMAR!", bx + 70, by + 12, 13, R.acalmando ? "#a7f3d0" : "#6C67BD");
     }
     // cartêo de cima: andadura, energia e progresso
     const cw = Math.min(W - 20, 540), cx = (W - cw) / 2; let cy = topo;
     caixa(cx, cy, cw, 60, 14, "#fffbeb", TINTA, 3);
     texto(CONFIG.andaduras[R.g].nome.toUpperCase(), cx + 12, cy + 18, 18, ["#6b7280", "#15803d", "#1d4ed8", "#b91c1c"][R.g], "left", false);
-    texto("⚡", cx + cw * .42, cy + 18, 15, "#1a1206", "center", false);
-    barraCanvas(cx + cw * .42 + 12, cy + 11, cw * .58 - 34, 14, R.energia / 100, R.energia < 25 ? "#ef4444" : "#facc15");
+    texto("⚡", cx + cw * .42, cy + 18, 15, "#0a0a14", "center", false);
+    barraCanvas(cx + cw * .42 + 12, cy + 11, cw * .58 - 34, 14, R.energia / 100, R.energia < 25 ? "#ef4444" : "#6c67bd");
     if (isFinite(R.cfg.comprimento)) {
       barraCanvas(cx + 12, cy + 36, cw - 24 - (R.cfg.cronometro || R.rivais ? 110 : 0), 12, R.x / R.cfg.comprimento, "#22c55e");
-      if (R.rivais) { const pos = 1 + R.rivais.filter(r => r.x > R.x).length; texto(pos + "º lugar", cx + cw - 12, cy + 42, 15, "#1a1206", "right", false); }
-      else if (R.cfg.cronometro) texto("⏱ " + (R.tempo + R.penal).toFixed(1) + " s", cx + cw - 12, cy + 42, 15, "#1a1206", "right", false);
-    } else texto(R.cfg.titulo, cx + 12, cy + 43, 14, "#1a1206", "left", false);
+      if (R.rivais) { const pos = 1 + R.rivais.filter(r => r.x > R.x).length; texto(pos + "º lugar", cx + cw - 12, cy + 42, 15, "#0a0a14", "right", false); }
+      else if (R.cfg.cronometro) texto("⏱ " + (R.tempo + R.penal).toFixed(1) + " s", cx + cw - 12, cy + 42, 15, "#0a0a14", "right", false);
+    } else texto(R.cfg.titulo, cx + 12, cy + 43, 14, "#0a0a14", "left", false);
     cy += 68;
     // professor(a) falando
     const p = passoAula();
@@ -1487,7 +1488,7 @@ CENAS.trilha = {
       ctx.save(); rr(cx + 6, cy + 6, 62, 62, 10); ctx.clip(); ctx.fillStyle = "#a5f3fc"; ctx.fillRect(cx + 6, cy + 6, 62, 62);
       desenhaPessoa({ ...prof, adulto: true }, "pe", cx + 37, cy + 140, 1.3); ctx.restore();
       texto(prof.nome, cx + 78, cy + 16, 13, "#0e7490", "left", false);
-      quebraTexto(p.fala, cw - 92, 15).slice(0, 2).forEach((l, i) => texto(l, cx + 78, cy + 36 + i * 19, 15, "#1a1206", "left", false));
+      quebraTexto(p.fala, cw - 92, 15).slice(0, 2).forEach((l, i) => texto(l, cx + 78, cy + 36 + i * 19, 15, "#0a0a14", "left", false));
       const ga = { passo: 1, trote: 2, galope: 3 }[p.pede];
       if (ga) barraCanvas(cx + cw - 70, cy + 10, 60, 10, R.tPasso / p.seg, "#22c55e");
     }
@@ -1568,10 +1569,10 @@ function fimAula(k) {
   if (novo) E.certificados.push(a.certificado);
   E.aulasFeitas++; ganhaMoedas(20); ganhaXP(novo ? 30 : 12); evento("aula"); salvar();
   tela(`<h2>📜 Certificado</h2>
-    <div style="border:4px double #FACC15;border-radius:12px;padding:14px;background:#fffbeb;color:#1a1206">
-      <p style="color:#1a1206;margin:0">A Escola de Equitaçêo certifica que</p>
-      <p style="font-size:22px;font-weight:900;color:#1a1206;margin:6px 0">${E.personagem.tipo === "menino" ? "o cavaleiro" : "a amazona"} e ${nomeAtivo()}</p>
-      <p style="color:#1a1206;margin:0">concluíram a <b>${a.titulo}</b></p>
+    <div style="border:4px double #6C67BD;border-radius:12px;padding:14px;background:#fffbeb;color:#0a0a14">
+      <p style="color:#0a0a14;margin:0">A Escola de Equitaçêo certifica que</p>
+      <p style="font-size:22px;font-weight:900;color:#0a0a14;margin:6px 0">${E.personagem.tipo === "menino" ? "o cavaleiro" : "a amazona"} e ${nomeAtivo()}</p>
+      <p style="color:#0a0a14;margin:0">concluíram a <b>${a.titulo}</b></p>
       <p style="font-size:20px;font-weight:900;color:#b45309;margin:8px 0">🎖️ ${a.certificado}</p>
       <p style="color:#555;margin:0">${prof.nome}</p></div>
     <p>+20 🪙 · +${novo ? 30 : 12} XP</p>` +
@@ -1625,7 +1626,7 @@ function fimCampeonato(c) {
   E.corridas++; ganhaMoedas(moedas); ganhaXP(pos === 1 ? 40 : 25); if (c.id === "corrida") evento("corrida"); salvar();
   const bloco = (x, h, cor, p) => x ? `<div style="height:${h}px;background:${cor}" class="${x.voce ? "voce" : ""}"><span>${["🏆", "🥈", "🥉"][p]}</span>${x.nome}<br><small>${x.t.toFixed(1)} s</small></div>` : "";
   tela(`<h2>${pos === 1 ? (E.personagem.tipo === "menino" ? "🏆 CAMPEêO!" : "🏆 CAMPEê!") : pos + "º lugar!"}</h2><p><b>${c.nome}</b></p>
-    <div class="podio">${bloco(lista[1], 90, "#e5e7eb", 1)}${bloco(lista[0], 130, "#FACC15", 0)}${bloco(lista[2], 70, "#d97706", 2)}</div>
+    <div class="podio">${bloco(lista[1], 90, "#e5e7eb", 1)}${bloco(lista[0], 130, "#6C67BD", 0)}${bloco(lista[2], 70, "#d97706", 2)}</div>
     <p>4º: ${lista[3].nome} (${lista[3].t.toFixed(1)} s)</p>
     <p style="font-size:22px">${emoji} +${moedas} 🪙 · +${pos === 1 ? 40 : 25} XP</p>${pos > 1 ? "<p><small>Dica: cavalo bem cuidado corre até 15% mais!</small></p>" : ""}` +
     rodapeTela(`<button class="btn" onclick="iniciaCampeonato('${c.id}')">🔁 Revanche</button>`), 3, () => irPara("mapa"));
@@ -1635,7 +1636,7 @@ function fimCampeonato(c) {
 // CIDADE: sua casa (estante de troféus), escola normal, loja e vizinha
 // =====================================================================
 const PREDIOS = [
-  { id: "casa",    nome: "Minha casa",      cor: "#fde68a", telhado: "#b45309" },
+  { id: "casa",    nome: "Minha casa",      cor: "#AA85B1", telhado: "#b45309" },
   { id: "escolaN", nome: "Escola",          cor: "#bfdbfe", telhado: "#1d4ed8" },
   { id: "loja",    nome: "Loja de prêmios", cor: "#fecaca", telhado: "#b91c1c" },
   { id: "vizinha", nome: "Casa da vizinha", cor: "#bbf7d0", telhado: "#15803d" },
@@ -1654,12 +1655,12 @@ CENAS.cidade = {
       poli([[tx - 8, ty + 2], [r.x + r.w / 2, r.y + 8], [tx + tw + 8, ty + 2]], p.telhado, TINTA, 3);
       caixa(tx, ty, tw, th, 4, p.cor, TINTA, 3);
       caixa(r.x + r.w / 2 - tw * .12, ty + th * .45, tw * .24, th * .55, 3, "#7c2d12", TINTA, 2.5);
-      caixa(tx + tw * .1, ty + th * .15, tw * .22, th * .25, 3, "#fef9c3", TINTA, 2); caixa(tx + tw * .68, ty + th * .15, tw * .22, th * .25, 3, "#fef9c3", TINTA, 2);
+      caixa(tx + tw * .1, ty + th * .15, tw * .22, th * .25, 3, "#6c67bd", TINTA, 2); caixa(tx + tw * .68, ty + th * .15, tw * .22, th * .25, 3, "#6c67bd", TINTA, 2);
       if (p.id === "escolaN") { caixa(r.x + r.w / 2 - 2, r.y - 4, 4, 24, 1, "#fff"); poli([[r.x + r.w / 2 + 2, r.y - 4], [r.x + r.w / 2 + 22, r.y + 2], [r.x + r.w / 2 + 2, r.y + 8]], "#22c55e", TINTA, 2); }
       if (p.id === "loja") texto("🛍️", tx + tw * .21, ty + th * .27, 18, "#fff", "center", false);
       if (p.id === "casa") texto("🏆", tx + tw * .79, ty + th * .27, 18, "#fff", "center", false);
       caixa(r.x + 8, r.y + r.h - 32, r.w - 16, 28, 9, "#fff", TINTA, 2.5);
-      texto(p.nome, r.x + r.w / 2, r.y + r.h - 18, clamp(r.w / 13, 12, 18), "#1a1206", "center", false);
+      texto(p.nome, r.x + r.w / 2, r.y + r.h - 18, clamp(r.w / 13, 12, 18), "#0a0a14", "center", false);
     });
   },
   down(x, y) { (CENAS.cidade.rects || []).forEach((r, i) => { if (dentro(r, x, y)) abrePredio(PREDIOS[i].id); }); },
@@ -1739,12 +1740,12 @@ CENAS.baile = {
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#3b0764"); g.addColorStop(1, "#7e22ce");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     // luzinhas penduradas e globo
-    for (let x = 10; x < W; x += 34) circ(x, topo + 12 + Math.sin(x) * 6, 6, ["#FACC15", "#22c55e", "#ec4899", "#38bdf8"][(Math.floor(x / 34) + Math.floor(relogio * 3)) % 4], TINTA, 2);
+    for (let x = 10; x < W; x += 34) circ(x, topo + 12 + Math.sin(x) * 6, 6, ["#6C67BD", "#22c55e", "#ec4899", "#697B93"][(Math.floor(x / 34) + Math.floor(relogio * 3)) % 4], TINTA, 2);
     const gx = W / 2, gy = topo + 60; caixa(gx - 1, topo, 2, 40, 1, "#ddd", null);
     circ(gx, gy, 24, "#e5e7eb", TINTA, 3);
     for (let i = 0; i < 6; i++) { const a = relogio * 1.5 + i; ctx.fillStyle = "#ffffff33"; ctx.beginPath(); ctx.arc(gx + Math.cos(a) * W * .4, base - 100 + Math.sin(a * 1.3) * 60, 26, 0, 7); ctx.fill(); }
     // chêo de madeira
-    const fy = base - 70; ctx.fillStyle = "#a16207"; ctx.fillRect(0, fy, W, H);
+    const fy = base - 70; ctx.fillStyle = "#6C67BD"; ctx.fillRect(0, fy, W, H);
     for (let x = -40; x < W + 40; x += 40) { ctx.strokeStyle = "#78350f"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, fy); ctx.lineTo(x + (x - W / 2) * .4, H); ctx.stroke(); }
     // o casal dançando (gira no "perfeito")
     const bt = 60 / CONFIG.baile.bpm, fase = (B.t / bt) * Math.PI, s = clamp((fy - topo - 140) / 120, .9, 1.6);
@@ -1757,13 +1758,13 @@ CENAS.baile = {
     // trilho das notas
     const ly = base - 34, tx = Math.max(60, W * .2), vel = (W - tx) / 1.6;
     caixa(10, ly - 26, W - 20, 52, 26, "#00000066", TINTA, 2);
-    circ(tx, ly, 22, "#00000000", "#FACC15", 5);
+    circ(tx, ly, 22, "#00000000", "#6C67BD", 5);
     for (const n of B.notas) {
       if (n.feito) continue; const x = tx + (n.t - B.t) * vel; if (x > W + 30 || x < -30) continue;
       circ(x, ly, 17, "#ec4899", TINTA, 3); texto("❤", x, ly + 1, 16, "#fff", "center", false);
     }
     if (B.msg) { ctx.font = "800 24px system-ui"; texto(B.msg.txt, Math.max(tx, ctx.measureText(B.msg.txt).width / 2 + 12), ly - 50, 24, B.msg.cor); }
-    if (B.t < 0) texto(Math.ceil(-B.t) > 2 ? "Prepare-se!" : String(Math.ceil(-B.t)), W / 2, topo + 130, 46, "#FACC15");
+    if (B.t < 0) texto(Math.ceil(-B.t) > 2 ? "Prepare-se!" : String(Math.ceil(-B.t)), W / 2, topo + 130, 46, "#6C67BD");
     if (B.t < 2) quebraTexto("Toque (ou Espaço) quando o ❤ chegar no círculo amarelo!", Math.min(W - 40, 520), 17)
       .forEach((l, i) => texto(l, W / 2, topo + 180 + i * 24, 17, "#fff"));
     texto("Perfeito " + B.perf + " · Bom " + B.bom + (B.combo > 2 ? " · Combo x" + B.combo : ""), W / 2, gy + 44, 16, "#fff");
@@ -1776,7 +1777,7 @@ function bateBaile() {
   let melhor = null, d = 1;
   for (const n of B.notas) if (n.feito === null && Math.abs(n.t - B.t) < d) { d = Math.abs(n.t - B.t); melhor = n; }
   if (!melhor || d > .35) return;
-  if (d <= CONFIG.baile.perfeito) { melhor.feito = "perf"; B.perf++; B.combo++; B.giro = .3; B.msg = { txt: "PERFEITO!", cor: "#FACC15", t: .6 }; confete(W / 2, base - 160, 8); }
+  if (d <= CONFIG.baile.perfeito) { melhor.feito = "perf"; B.perf++; B.combo++; B.giro = .3; B.msg = { txt: "PERFEITO!", cor: "#6C67BD", t: .6 }; confete(W / 2, base - 160, 8); }
   else if (d <= CONFIG.baile.bom) { melhor.feito = "bom"; B.bom++; B.combo++; B.msg = { txt: "Bom!", cor: "#86efac", t: .6 }; }
   else { melhor.feito = "erro"; B.erro++; B.combo = 0; B.msg = { txt: "Fora do ritmo", cor: "#f87171", t: .6 }; }
   if (melhor.feito !== "erro") tom(880, .08, "sine", .05);

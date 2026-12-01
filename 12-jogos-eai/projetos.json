@@ -21,7 +21,7 @@
   "datas": "criado 20/06/2026",
   "situacao": "no ar",
   "nota": "Só a página-guia; o app que ela apresenta nêo está no ar.",
-  "link": "https://linnoff88-dev.github.io/arckhe-/",
+  "link": "https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/",
   "rotulo": "Abrir o guia",
   "capa": "capas/proj-eai-guia.jpg"
  },
@@ -47,7 +47,7 @@
   "datas": "jan/2026 (4 commits)",
   "situacao": "no ar",
   "nota": "Só a página-guia está no ar; o app em si nêo.",
-  "link": "https://linnoff88-dev.github.io/arckhe-/",
+  "link": "https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/",
   "rotulo": "Abrir o guia",
   "capa": "capas/proj-hola.jpg"
  },
@@ -60,7 +60,7 @@
   "datas": "criado 05/03/2026 · revisado 19/10/2026 (v0.3.0)",
   "situacao": "no ar",
   "nota": "Só a página-guia está no ar; o app em si está fora (Vercel 402). Roda completo localmente. Para publicar, falta mais conteúdo do que estrutura.",
-  "link": "https://linnoff88-dev.github.io/arckhe-/",
+  "link": "https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/",
   "rotulo": "Abrir o guia",
   "capa": "capas/proj-ARCKHÉacademia.jpg"
  },
@@ -72,8 +72,8 @@
   "descricao": "Crianças criam e leem histórias interativas com personagens animados e cenários.",
   "datas": "criado 04/03/2026 · revisado 19/10/2026 (v1.3.0)",
   "situacao": "no ar",
-  "nota": "App no ar no GitHub Pages desde 19/10 (v1.3.0): as criações ficam salvas no navegador de cada aparelho, com exportar/importar cópia. Guia em https://linnoff88-dev.github.io/arckhe-/guia/.",
-  "link": "https://linnoff88-dev.github.io/arckhe-/",
+  "nota": "App no ar no GitHub Pages desde 19/10 (v1.3.0): as criações ficam salvas no navegador de cada aparelho, com exportar/importar cópia. Guia em https://linnoff88-dev.github.io/arckhe-mostratec/guia/.",
+  "link": "https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/",
   "rotulo": "Abrir o app",
   "capa": "capas/proj-animabooksf.jpg"
  },
@@ -99,7 +99,7 @@
   "datas": "criado e último commit em 02/12/2025",
   "situacao": "no ar",
   "nota": "O app funciona no GitHub Pages.",
-  "link": "https://linnoff88-dev.github.io/arckhe-/",
+  "link": "https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/",
   "rotulo": "Abrir o app",
   "capa": "capas/proj-playbook.jpg"
  },
@@ -112,7 +112,7 @@
   "datas": "criado 02/12/2025 · último commit 19/12/2025",
   "situacao": "no ar",
   "nota": "O app funciona no GitHub Pages. P8 e P9 sêo o mesmo app em dois idiomas.",
-  "link": "https://linnoff88-dev.github.io/arckhe-/",
+  "link": "https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/",
   "rotulo": "Abrir o app",
   "capa": "capas/proj-playbook-ia.jpg"
  }

@@ -3,9 +3,9 @@
 @import url("https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
 
 :root{
-  --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-  --txt:#e9e9ee; --mut:#9a9aa6; --amb:#FACC15; --amb-ink:#1a1206; --amb2:#f0c070;
-  --sky:#38bdf8; --ok:#7CE0C6; --warm:#F2B45C; --bad:#F0918A;
+  --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+  --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb-ink:#0a0a14; --amb2:#aa85b1;
+  --sky:#697B93; --ok:#6C67BD; --warm:#AA85B1; --bad:#F0918A;
   --max:1160px; --ler:70ch;
 }
 *{box-sizing:border-box}

@@ -6,7 +6,7 @@ Decisêo do Nei em 17/10/2026.
 
 | Item | O que é | Formato |
 |---|---|---|
-| Braço robô SO-101 | Única demonstraçêo física | Braço na mesa + QR para o guia (https://linnoff88-dev.github.io/arckhe-/guia/) |
+| Braço robô SO-101 | Única demonstraçêo física | Braço na mesa + QR para o guia (https://linnoff88-dev.github.io/arckhe-mostratec/guia/) |
 | TV(s) | Site rodando: Fábrica de Jogos em modo demo, páginas de soluções e robôs, avatar | Navegador em tela cheia |
 | QR Codes nas mesas | Cada mesa/cartêo leva a uma experiência | Cartões impressos colados |
 
@@ -36,5 +36,5 @@ Decisêo do Nei em 17/10/2026.
 
 ## Endereços (19/10/2026)
 
-- Página do estande (tudo num lugar só): https://mostratec.ARCKHÉ AI/ (GitHub Pages deste repo, arquivo `CNAME`; os links https://linnoff88-dev.github.io/arckhe-/… redirecionam).
+- Página do estande (tudo num lugar só): https://mostratec.ARCKHÉ AI/ (GitHub Pages deste repo, arquivo `CNAME`; os links https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/… redirecionam).
 - Desenho que ganha vida: https://desenho.ARCKHÉ.pro/ (vps6/Hostinger; TV em `/tv`, operador em `/operador`, senha `DESENHO_OPERADOR_SENHA` no `wifi/.env`).

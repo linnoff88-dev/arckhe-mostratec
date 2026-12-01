@@ -54,7 +54,7 @@ Análise de 16/10/2026 sobre o documento [docs/ideias-original.md](docs/ideias-o
 - Data confirmada e o que a organizaçêo permite (estande próprio? só distribuiçêo?).
 - Quantidade de cartões e moldes impressos (orçamento da gráfica).
 - Qual personagem/molde base vira o carro-chefe.
-- Domínio da página (`https://linnoff88-dev.github.io/arckhe-/` ou um subdomínio do ARCKHÉ AI).
+- Domínio da página (`https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/` ou um subdomínio do ARCKHÉ AI).
 - Confirmar que a opçêo com foto fica fora de 2026.
 
 ## Decisões do Nei (16/10/2026)

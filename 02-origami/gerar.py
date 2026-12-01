@@ -16,7 +16,7 @@ import qrcode, qrcode.image.svg
 AQUI = pathlib.Path(__file__).resolve().parent
 S = 190.0            # lado do quadrado em mm
 OX, OY = 10.0, 10.0  # posiçêo do quadrado na folha A4
-AMARELO, PRETO, TINTA = "#FACC15", "#0c0c10", "#2A2620"
+AMARELO, PRETO, TINTA = "#FACC15", "#0a0a14", "#2A2620"
 
 MASCOTES = ["CIÊNCIA", "CÓDIGO", "DESIGN", "ROBÓTICA"]  # TL, TR, BR, BL (horário)
 MISSOES = [  # público: ensino médio (expositores e visitantes da MOSTRATEC)

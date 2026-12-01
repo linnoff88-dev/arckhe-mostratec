@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Desenho ou Oof! — Fábrica de Jogos ARCKHÉ</title>
 <style>
-  :root { --amarelo:#FACC15; --preto:#0c0c10; --tinta:#15121f; --papel:#fffaf0; --fundo:#241b47;
+  :root { --amarelo:#6C67BD; --preto:#0a0a14; --tinta:#15121f; --papel:#fffaf0; --fundo:#241b47;
           --verde:#22c55e; --vermelho:#ef4444; --texto:#f5f5f5 }
   /* a página rola (para mostrar o painel ARCKHÉ AI embaixo), mas o jogo fica fixo atrás */
   html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
@@ -44,7 +45,7 @@
   .rolavel { overflow:auto; overscroll-behavior:contain }
 
   /* botões cartoon: contorno escuro e sombra embaixo */
-  .btn { background:var(--amarelo); color:#1a1206; border:3px solid var(--tinta); border-radius:14px; font-weight:900;
+  .btn { background:var(--amarelo); color:#0a0a14; border:3px solid var(--tinta); border-radius:14px; font-weight:900;
          padding:11px 16px; font-size:clamp(15px,2.2vw,18px); cursor:pointer; box-shadow:0 4px 0 var(--tinta); min-height:48px }
   .btn:active { transform:translateY(3px); box-shadow:0 1px 0 var(--tinta) }
   .btn:disabled { background:#8b8698; color:#e5e5e5; cursor:default }
@@ -64,7 +65,7 @@
   .tema-cx { background:#fef3c7; border:3px dashed var(--tinta); border-radius:14px; padding:8px 10px; font-size:clamp(19px,5vw,26px); font-weight:900; margin:8px 0 }
   .tema-cx small { display:block; font-size:12px; letter-spacing:.08em; color:#6b6280 }
   .rodape-cx { font-size:12px; color:#6b6280; margin-top:12px }
-  pre { text-align:left; background:#15121f; color:#fde68a; padding:10px; border-radius:10px; overflow:auto; font-size:13px; white-space:pre-wrap; user-select:text }
+  pre { text-align:left; background:#15121f; color:#AA85B1; padding:10px; border-radius:10px; overflow:auto; font-size:13px; white-space:pre-wrap; user-select:text }
 
   /* título do jogo */
   .logo { font-weight:900; font-size:clamp(40px,12vw,68px); line-height:.95; margin:4px 0 8px; letter-spacing:-.02em }
@@ -187,9 +188,9 @@
   #rolagem { position:relative; z-index:4; pointer-events:none }
   #espaco { height:calc(100vh - 46px); height:calc(100dvh - 46px) }
   #painel { pointer-events:auto; background:var(--preto); touch-action:pan-y; text-align:center; padding-bottom:28px }
-  #puxador { display:block; width:100%; height:46px; border:0; background:var(--amarelo); color:#1a1206; cursor:pointer;
+  #puxador { display:block; width:100%; height:46px; border:0; background:var(--amarelo); color:#0a0a14; cursor:pointer;
              font:800 clamp(14px,3.8vw,18px)/46px Sora,system-ui,sans-serif; box-shadow:0 -4px 14px #0008 }
-  #painel .faixa-g { background:var(--amarelo); color:#1a1206; font:800 clamp(24px,7vw,44px)/1.15 Sora,system-ui,sans-serif;
+  #painel .faixa-g { background:var(--amarelo); color:#0a0a14; font:800 clamp(24px,7vw,44px)/1.15 Sora,system-ui,sans-serif;
                      padding:22px 16px 26px; border-top:4px solid var(--preto) }
   #painel .faixa-g b { display:inline-block; background:var(--preto); color:var(--amarelo); padding:2px 14px; border-radius:10px; margin-top:8px }
   #painel .qr-g { display:inline-block; background:#fff; color:#111; border-radius:16px; padding:14px 14px 10px; margin:22px 16px 10px }
@@ -288,8 +289,8 @@ const CONFIG = {
   toleranciaBalde: 60,              // 0 a 255: quanto o balde "aceita" de cor parecida (maior = vaza mais)
   maxDesfazer: 15,                  // quantas vezes dá para desfazer
   cores: [                          // a paleta que já vem liberada
-    "#1b1b24", "#ffffff", "#ef4444", "#f97316", "#facc15",
-    "#22c55e", "#3b82f6", "#8b5cf6", "#ec4899", "#92400e",
+    "#1b1b24", "#ffffff", "#ef4444", "#f97316", "#6c67bd",
+    "#22c55e", "#3b82f6", "#8b5cf6", "#ec4899", "#6C67BD",
   ],
 
   // ---------- DESBLOQUEIOS (por nível) ----------
@@ -311,7 +312,7 @@ const CONFIG = {
     { nome: "Pincelino",   cor: "#60a5fa", talento: 0.85, olhos: "redondo", antena: "bola" },
     { nome: "Rabiscadora", cor: "#f472b6", talento: 0.65, olhos: "visor",   antena: "dupla" },
     { nome: "Tinta-Tron",  cor: "#34d399", talento: 0.55, olhos: "redondo", antena: "raio" },
-    { nome: "Giz-Bot",     cor: "#fbbf24", talento: 0.45, olhos: "x",       antena: "bola" },
+    { nome: "Giz-Bot",     cor: "#AA85B1", talento: 0.45, olhos: "x",       antena: "bola" },
     { nome: "Borrêo 3000", cor: "#a78bfa", talento: 0.25, olhos: "visor",   antena: "raio" },
     { nome: "Aquarela",    cor: "#fb923c", talento: 0.75, olhos: "redondo", antena: "dupla" },
     { nome: "Lápis-X",     cor: "#94a3b8", talento: 0.35, olhos: "x",       antena: "dupla" },
@@ -538,7 +539,7 @@ function segmento(x0, y0, x1, y1) {
     const n = Math.max(1, Math.floor(Math.hypot(x1 - x0, y1 - y0) / 5));
     for (let k = 0; k < n; k++) {
       const f = Math.random(), x = x0 + (x1 - x0) * f + rnd(-t, t), y = y0 + (y1 - y0) * f + rnd(-t, t);
-      ctx.fillStyle = pick(["#ffffff", "#fde68a", "#fef9c3", corSel]);
+      ctx.fillStyle = pick(["#ffffff", "#AA85B1", "#6c67bd", corSel]);
       brilho(ctx, x, y, rnd(1.5, 4));
     }
   }
@@ -598,7 +599,7 @@ function carimbo(g, tipo, x, y, r, cor) {
   g.closePath(); g.fill(); g.stroke();
   if (tipo === "carinha") { g.fillStyle = TINTA; g.beginPath(); g.arc(-r * .35, -r * .2, r * .12, 0, 7); g.arc(r * .35, -r * .2, r * .12, 0, 7); g.fill();
     g.beginPath(); g.arc(0, r * .1, r * .5, .2, Math.PI - .2); g.stroke(); }
-  if (tipo === "flor") { g.fillStyle = "#facc15"; g.beginPath(); g.arc(0, 0, r * .3, 0, 7); g.fill(); g.stroke(); }
+  if (tipo === "flor") { g.fillStyle = "#6c67bd"; g.beginPath(); g.arc(0, 0, r * .3, 0, 7); g.fill(); g.stroke(); }
   g.restore();
 }
 function aplicaCarimbo(x, y) {
@@ -698,7 +699,7 @@ addEventListener("keydown", e => {
 /* ---------- OS ROBÔS DESENHAM (tudo feito com formas simples e uma "mêo tremida") ----------
    q = qualidade do desenho, de 0 (oof total) a 1 (caprichado).
    Quanto menor o q, mais a mêo treme, mais a tinta escapa do contorno e mais cores erradas aparecem. */
-const CORES_LOUCAS = ["#ef4444", "#22c55e", "#3b82f6", "#a855f7", "#f97316", "#ec4899", "#14b8a6", "#facc15"];
+const CORES_LOUCAS = ["#ef4444", "#22c55e", "#3b82f6", "#a855f7", "#f97316", "#ec4899", "#14b8a6", "#6c67bd"];
 function mao(q) {
   const off = q < 0.45 ? rnd(8, 26) * (1 - q) : rnd(0, 3);
   return { q, j: 1.2 + (1 - q) * (1 - q) * 20, offX: off * pick([-1, 1]), offY: off * pick([-1, 1]),
@@ -740,10 +741,10 @@ function sorriso(g, x, y, w, h) { g.lineWidth = 5; g.strokeStyle = TINTA; g.begi
 // Devolve onde fica a cabeça (cab) e os pés (pe) para os enfeites encaixarem.
 const SUJEITOS = {
   gato(g, h) {
-    forma(g, elip(0, 65, 95, 70), "#f59e0b", h);
-    forma(g, elip(110, 40, 22, 60), "#f59e0b", h);
-    forma(g, tri([-64, -78], [-44, -150], [-10, -100]), "#f59e0b", h); forma(g, tri([64, -78], [44, -150], [10, -100]), "#f59e0b", h);
-    forma(g, elip(0, -45, 75, 62), "#fbbf24", h);
+    forma(g, elip(0, 65, 95, 70), "#6C67BD", h);
+    forma(g, elip(110, 40, 22, 60), "#6C67BD", h);
+    forma(g, tri([-64, -78], [-44, -150], [-10, -100]), "#6C67BD", h); forma(g, tri([64, -78], [44, -150], [10, -100]), "#6C67BD", h);
+    forma(g, elip(0, -45, 75, 62), "#AA85B1", h);
     olhos(g, -27, -55, 27, -55, 11, h); bola(g, 0, -32, 7, "#ec4899"); sorriso(g, 0, -10, 18, h);
     linha(g, [[-30, -28], [-85, -38]], h, TINTA, 3); linha(g, [[30, -28], [85, -38]], h, TINTA, 3);
     return { cab: { x: 0, y: -45, r: 72 }, pe: { y: 130, x1: -45, x2: 45 } };
@@ -752,7 +753,7 @@ const SUJEITOS = {
     forma(g, elip(0, 70, 95, 65), "#b45309", h);
     forma(g, elip(0, -45, 72, 64), "#d97706", h);
     forma(g, elip(-75, -40, 22, 50), "#78350f", h); forma(g, elip(75, -40, 22, 50), "#78350f", h);
-    forma(g, elip(0, -15, 32, 24), "#fde68a", h); bola(g, 0, -25, 9, TINTA);
+    forma(g, elip(0, -15, 32, 24), "#AA85B1", h); bola(g, 0, -25, 9, TINTA);
     olhos(g, -26, -60, 26, -60, 10, h);
     return { cab: { x: 0, y: -45, r: 72 }, pe: { y: 130, x1: -45, x2: 45 } };
   },
@@ -769,7 +770,7 @@ const SUJEITOS = {
     linha(g, [[0, -125], [0, -160]], h); forma(g, elip(0, -165, 12, 12, 10), "#ef4444", h);
     forma(g, ret(-42, -95, 30, 26), "#22d3ee", h); forma(g, ret(12, -95, 30, 26), "#22d3ee", h);
     forma(g, ret(-30, -50, 60, 14), "#475569", h);
-    forma(g, ret(-40, 30, 80, 50), "#facc15", h);
+    forma(g, ret(-40, 30, 80, 50), "#6c67bd", h);
     return { cab: { x: 0, y: -72, r: 70 }, pe: { y: 130, x1: -45, x2: 45 } };
   },
   peixe(g, h) {
@@ -789,21 +790,21 @@ const SUJEITOS = {
     return { cab: { x: -75, y: -5, r: 60 }, pe: { y: 62, x1: -40, x2: 40 } };
   },
   casa(g, h) {
-    forma(g, ret(-100, -30, 200, 160), "#fde68a", h);
+    forma(g, ret(-100, -30, 200, 160), "#AA85B1", h);
     forma(g, tri([-125, -25], [0, -140], [125, -25]), "#dc2626", h);
-    forma(g, ret(-25, 50, 50, 80), "#92400e", h);
+    forma(g, ret(-25, 50, 50, 80), "#6C67BD", h);
     forma(g, ret(-80, 0, 45, 40), "#7dd3fc", h); forma(g, ret(35, 0, 45, 40), "#7dd3fc", h);
     return { cab: { x: 0, y: -70, r: 75 }, pe: { y: 130, x1: -60, x2: 60 } };
   },
   arvore(g, h) {
-    forma(g, ret(-25, 20, 50, 120), "#92400e", h);
+    forma(g, ret(-25, 20, 50, 120), "#6C67BD", h);
     forma(g, elip(-55, -30, 65, 55), "#16a34a", h); forma(g, elip(55, -30, 65, 55), "#16a34a", h); forma(g, elip(0, -85, 75, 62), "#22c55e", h);
     bola(g, -40, -40, 9, "#ef4444"); bola(g, 50, -10, 9, "#ef4444"); bola(g, 10, -100, 9, "#ef4444");
     return { cab: { x: 0, y: -80, r: 80 }, pe: { y: 140, x1: -20, x2: 20 } };
   },
   sol(g, h) {
     for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; linha(g, [[Math.cos(a) * 100, Math.sin(a) * 100], [Math.cos(a) * 145, Math.sin(a) * 145]], h, "#f97316", 10); }
-    forma(g, elip(0, 0, 88, 88), "#facc15", h);
+    forma(g, elip(0, 0, 88, 88), "#6c67bd", h);
     olhos(g, -30, -15, 30, -15, 11, h); sorriso(g, 0, 25, 28, h);
     return { cab: { x: 0, y: 0, r: 88 }, pe: { y: 92, x1: -35, x2: 35 } };
   },
@@ -812,12 +813,12 @@ const SUJEITOS = {
     forma(g, tri([-45, 40], [-95, 120], [-40, 110]), "#dc2626", h); forma(g, tri([45, 40], [95, 120], [40, 110]), "#dc2626", h);
     forma(g, elip(0, 10, 50, 110), "#e5e7eb", h);
     forma(g, tri([-44, -60], [0, -150], [44, -60]), "#dc2626", h);
-    forma(g, elip(0, -10, 24, 24, 14), "#38bdf8", h);
+    forma(g, elip(0, -10, 24, 24, 14), "#697B93", h);
     return { cab: { x: 0, y: -15, r: 40 }, pe: { y: 120, x1: -30, x2: 30 } };
   },
   dinossauro(g, h) {
     forma(g, tri([80, 30], [180, 80], [70, 90]), "#22c55e", h);
-    for (let i = 0; i < 4; i++) forma(g, tri([-40 + i * 35, -25], [-22 + i * 35, -65], [-5 + i * 35, -25]), "#fbbf24", h);
+    for (let i = 0; i < 4; i++) forma(g, tri([-40 + i * 35, -25], [-22 + i * 35, -65], [-5 + i * 35, -25]), "#AA85B1", h);
     forma(g, elip(15, 45, 110, 70), "#22c55e", h);
     forma(g, ret(-95, -60, 45, 90), "#22c55e", h);
     forma(g, elip(-95, -85, 55, 38), "#4ade80", h);
@@ -827,7 +828,7 @@ const SUJEITOS = {
   },
   bolo(g, h) {
     forma(g, ret(-120, 40, 240, 90), "#f9a8d4", h);
-    forma(g, ret(-90, -40, 180, 80), "#fde68a", h);
+    forma(g, ret(-90, -40, 180, 80), "#AA85B1", h);
     linha(g, [[-120, 40], [-90, 60], [-60, 40], [-30, 60], [0, 40], [30, 60], [60, 40], [90, 60], [120, 40]], h, "#fff", 8);
     [-50, 0, 50].forEach(x => { forma(g, ret(x - 7, -95, 14, 55), "#60a5fa", h); forma(g, elip(x, -108, 9, 14, 10), "#f97316", h); });
     return { cab: { x: 0, y: -60, r: 80 }, pe: { y: 130, x1: -60, x2: 60 } };
@@ -843,7 +844,7 @@ const SUJEITOS = {
     linha(g, [[0, 30], [5, 90], [0, 150]], h, "#16a34a", 12);
     forma(g, elip(-35, 100, 30, 14), "#22c55e", h); forma(g, elip(38, 80, 30, 14), "#22c55e", h);
     for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; forma(g, elip(Math.cos(a) * 55, -40 + Math.sin(a) * 55, 34, 34, 14), "#f472b6", h); }
-    forma(g, elip(0, -40, 36, 36, 16), "#facc15", h);
+    forma(g, elip(0, -40, 36, 36, 16), "#6c67bd", h);
     olhos(g, -12, -48, 12, -48, 6, h);
     return { cab: { x: 0, y: -40, r: 50 }, pe: { y: 150, x1: -15, x2: 15 } };
   },
@@ -857,7 +858,7 @@ const SUJEITOS = {
   },
   sorvete(g, h) {
     forma(g, tri([-62, 0], [0, 160], [62, 0]), "#d97706", h);
-    linha(g, [[-40, 20], [20, 110]], h, "#92400e", 4); linha(g, [[40, 20], [-20, 110]], h, "#92400e", 4);
+    linha(g, [[-40, 20], [20, 110]], h, "#6C67BD", 4); linha(g, [[40, 20], [-20, 110]], h, "#6C67BD", 4);
     forma(g, elip(0, -30, 68, 48), "#f9a8d4", h); forma(g, elip(0, -95, 55, 42), "#a7f3d0", h);
     bola(g, 0, -150, 14, "#dc2626");
     olhos(g, -22, -38, 22, -38, 8, h); sorriso(g, 0, -15, 12, h);
@@ -867,7 +868,7 @@ const SUJEITOS = {
     const pts = [];
     for (let i = 0; i <= 12; i++) { const a = Math.PI * (0.15 + i / 12 * 0.7); pts.push([Math.cos(a) * 150, -60 + Math.sin(a) * 150]); }
     for (let i = 12; i >= 0; i--) { const a = Math.PI * (0.2 + i / 12 * 0.6); pts.push([Math.cos(a) * 95, -20 + Math.sin(a) * 95]); }
-    forma(g, pts, "#facc15", h);
+    forma(g, pts, "#6c67bd", h);
     forma(g, ret(-8, 72, 16, 22), "#78350f", h);
     olhos(g, -25, 40, 25, 40, 8, h);
     return { cab: { x: 0, y: 40, r: 50 }, pe: { y: 95, x1: -50, x2: 50 } };
@@ -883,9 +884,9 @@ const SUJEITOS = {
   unicornio(g, h) {
     forma(g, ret(-60, 70, 22, 70), "#f1f5f9", h); forma(g, ret(40, 70, 22, 70), "#f1f5f9", h);
     forma(g, elip(10, 50, 100, 55), "#f8fafc", h);
-    ["#f472b6", "#facc15", "#60a5fa", "#a78bfa"].forEach((c, i) => forma(g, elip(-70 + i * 6, -80 + i * 28, 22, 20, 12), c, h));
+    ["#f472b6", "#6c67bd", "#60a5fa", "#a78bfa"].forEach((c, i) => forma(g, elip(-70 + i * 6, -80 + i * 28, 22, 20, 12), c, h));
     forma(g, elip(-95, -60, 48, 40), "#f8fafc", h);
-    forma(g, tri([-110, -95], [-95, -165], [-80, -95]), "#facc15", h);
+    forma(g, tri([-110, -95], [-95, -165], [-80, -95]), "#6c67bd", h);
     olhos(g, -105, -65, -105, -65, 9, h);
     return { cab: { x: -95, y: -60, r: 50 }, pe: { y: 140, x1: -50, x2: 50 } };
   },
@@ -917,7 +918,7 @@ const ENFEITES = {
     bola(g, x - r * .45, y - r * .25, 5, "#fff"); bola(g, x + r * .31, y - r * .25, 5, "#fff"); } },
   coroa: { palavras: ["coroa", "rei", "rainha"], f(g, a, h) {
     const { x, y, r } = a.cab, b = y - r * .8, w = r * .7;
-    forma(g, divide([[x - w, b], [x - w, b - r * .6], [x - w / 2, b - r * .3], [x, b - r * .75], [x + w / 2, b - r * .3], [x + w, b - r * .6], [x + w, b]], 2), "#facc15", h);
+    forma(g, divide([[x - w, b], [x - w, b - r * .6], [x - w / 2, b - r * .3], [x, b - r * .75], [x + w / 2, b - r * .3], [x + w, b - r * .6], [x + w, b]], 2), "#6c67bd", h);
     bola(g, x, b - r * .2, 7, "#ef4444"); } },
   chapeu: { palavras: ["chapeu", "cartola"], f(g, a, h) {
     const { x, y, r } = a.cab, b = y - r * .75;
@@ -940,7 +941,7 @@ const ENFEITES = {
     const { x, y, r } = a.cab;
     forma(g, divide([[x - r * .7, y + r * .6], [x + r * .7, y + r * .6], [x + r * 1.9, y + r * 3], [x - r * 1.9, y + r * 3]], 3), "#dc2626", h); } },
   mostratec: { palavras: ["mostratec"], f(g, a, h) {
-    linha(g, [[150, 140], [150, -40]], h, "#92400e", 10);
+    linha(g, [[150, 140], [150, -40]], h, "#6C67BD", 10);
     forma(g, ret(70, -120, 175, 80), "#fef08a", h);
     g.fillStyle = TINTA; g.font = "900 26px system-ui, sans-serif"; g.textAlign = "center"; g.fillText("MOSTRATEC", 157 + rnd(-3, 3), -72); } },
 };
@@ -948,14 +949,14 @@ function fundo(g, toks, q) {
   const tem = l => l.some(p => toks.some(t => t.startsWith(p)));
   if (tem(["espaco", "astronauta", "foguete", "planeta"])) {
     g.fillStyle = q > 0.4 ? "#1e1b4b" : "#312e81"; g.fillRect(0, 0, S, S);
-    for (let i = 0; i < 40; i++) { g.fillStyle = pick(["#fff", "#fde68a", "#c4b5fd"]); brilho(g, rnd(0, S), rnd(0, S), rnd(1, 3)); }
-    if (q > 0.5) { bola(g, 430, 80, 38, "#f472b6"); g.strokeStyle = "#fde68a"; g.lineWidth = 6; g.beginPath(); g.ellipse(430, 80, 60, 14, -.3, 0, 7); g.stroke(); }
+    for (let i = 0; i < 40; i++) { g.fillStyle = pick(["#fff", "#AA85B1", "#c4b5fd"]); brilho(g, rnd(0, S), rnd(0, S), rnd(1, 3)); }
+    if (q > 0.5) { bola(g, 430, 80, 38, "#f472b6"); g.strokeStyle = "#AA85B1"; g.lineWidth = 6; g.beginPath(); g.ellipse(430, 80, 60, 14, -.3, 0, 7); g.stroke(); }
     return "espaco";
   }
   if (tem(["praia", "mar"])) {
     g.fillStyle = "#bae6fd"; g.fillRect(0, 0, S, S);
     g.fillStyle = "#3b82f6"; g.fillRect(0, 300, S, 80); g.fillStyle = "#fcd34d"; g.fillRect(0, 380, S, 140);
-    bola(g, 440, 70, 40, "#facc15");
+    bola(g, 440, 70, 40, "#6c67bd");
     return "praia";
   }
   if (q > 0.55) {
@@ -963,7 +964,7 @@ function fundo(g, toks, q) {
     g.fillStyle = "#86efac"; g.beginPath(); g.moveTo(0, 420); for (let x = 0; x <= S; x += 32) g.lineTo(x, 410 + Math.sin(x / 40) * 10); g.lineTo(S, S); g.lineTo(0, S); g.fill();
     g.fillStyle = "#fff"; bola(g, 90, 70, 26, "#fff"); bola(g, 120, 62, 32, "#fff"); bola(g, 152, 72, 24, "#fff");
   } else if (q > 0.35) {                                             // fundo feito com rabiscos de giz
-    g.strokeStyle = pick(["#bae6fd", "#bbf7d0", "#fde68a"]); g.lineWidth = 9;
+    g.strokeStyle = pick(["#bae6fd", "#bbf7d0", "#AA85B1"]); g.lineWidth = 9;
     g.beginPath(); for (let y = 20; y < S; y += 26) { g.moveTo(rnd(0, 30), y); g.lineTo(S - rnd(0, 60), y + rnd(-8, 8)); } g.stroke();
   }
   return "nada";
@@ -1029,7 +1030,7 @@ function avatarRobo(r) {
   g.lineWidth = 4; g.strokeStyle = TINTA; g.fillStyle = r.cor;
   if (r.antena === "dupla") { g.beginPath(); g.moveTo(20, 16); g.lineTo(14, 4); g.moveTo(44, 16); g.lineTo(50, 4); g.stroke(); bola(g, 14, 5, 4, "#ef4444"); bola(g, 50, 5, 4, "#ef4444"); }
   else if (r.antena === "raio") { g.beginPath(); g.moveTo(32, 16); g.lineTo(26, 9); g.lineTo(36, 8); g.lineTo(30, 1); g.stroke(); }
-  else { g.beginPath(); g.moveTo(32, 16); g.lineTo(32, 6); g.stroke(); bola(g, 32, 6, 5, "#facc15"); }
+  else { g.beginPath(); g.moveTo(32, 16); g.lineTo(32, 6); g.stroke(); bola(g, 32, 6, 5, "#6c67bd"); }
   g.beginPath(); g.roundRect ? g.roundRect(8, 14, 48, 44, 10) : g.rect(8, 14, 48, 44); g.fill(); g.stroke();
   if (r.olhos === "visor") { g.fillStyle = TINTA; g.fillRect(15, 26, 34, 12); g.fillStyle = "#22d3ee"; g.fillRect(19, 29, 26, 6); }
   else if (r.olhos === "x") { g.beginPath(); [[20, 26], [38, 26]].forEach(([x, y]) => { g.moveTo(x, y); g.lineTo(x + 8, y + 8); g.moveTo(x + 8, y); g.lineTo(x, y + 8); }); g.stroke(); }
@@ -1046,7 +1047,7 @@ function avatarPessoa(nome, cor) {
 }
 
 /* ---------- A PARTIDA ---------- */
-const CORES_PESSOAS = ["#f97316", "#3b82f6", "#22c55e", "#ec4899", "#a855f7", "#14b8a6", "#eab308", "#ef4444"];
+const CORES_PESSOAS = ["#f97316", "#3b82f6", "#22c55e", "#ec4899", "#a855f7", "#14b8a6", "#6c67bd", "#ef4444"];
 let J = null;                      // tudo da partida atual
 let tempoRestante = 0, revelaRapido = false, rodadasConcluidas = 0, segAnterior = 0, tPintar = 0;
 const ativos = () => J.pessoas.filter(p => p.ativo);
@@ -1056,7 +1057,7 @@ function novaPartida(modo, nomes) {
   pararConfete();
   J = { modo, rodada: 0, temas: embaralha(CONFIG.temas), nivelInicial: nivel, R: null, filaDesenho: [], filaVoto: [], ultimoDesenhoHumano: null };
   if (modo === "robos") {
-    J.pessoas = [{ id: "voce", nome: DEMO ? "Você (demo)" : "Você", humano: true, avatar: avatarPessoa("V", "#facc15"), ativo: true }];
+    J.pessoas = [{ id: "voce", nome: DEMO ? "Você (demo)" : "Você", humano: true, avatar: avatarPessoa("V", "#6c67bd"), ativo: true }];
     embaralha(CONFIG.robos).slice(0, CONFIG.numRobos).forEach((r, i) =>
       J.pessoas.push({ id: "r" + i, nome: r.nome, humano: false, talento: r.talento, avatar: avatarRobo(r), ativo: true }));
   } else {
@@ -1313,7 +1314,7 @@ function final() {
   const top = [rank[1], rank[0], rank[2]].filter(Boolean);
   const titulo = c.id === "voce" ? "🏆 Você venceu! Campeêo!" : `🏆 ${esc(c.nome)} venceu!`;
   $("final-cx").innerHTML = `<h2>${titulo}</h2>
-    <div class="podio">${top.map(p => { const pos = p.colocacao, alt = pos === 1 ? 70 : pos === 2 ? 46 : 30, cor = pos === 1 ? "#facc15" : pos === 2 ? "#e5e7eb" : "#fdba74";
+    <div class="podio">${top.map(p => { const pos = p.colocacao, alt = pos === 1 ? 70 : pos === 2 ? 46 : 30, cor = pos === 1 ? "#6c67bd" : pos === 2 ? "#e5e7eb" : "#fdba74";
       return `<div class="degrau">${pos === 1 ? `<div class="coroa">👑</div>` : ""}<img class="des" src="${p.ultimo}" alt=""><div class="nm">${esc(p.nome)}</div>
         <div class="bloco" style="height:${alt}px;background:${cor}">${pos}º</div></div>`; }).join("")}</div>
     <table class="ranking">${rank.map(p => `<tr class="${p.id === "voce" ? "voce" : ""}"><td>${p.colocacao}º</td><td>${esc(p.nome)}</td><td>⭐ ${p.estrelas}</td></tr>`).join("")}</table>
@@ -1448,7 +1449,7 @@ let confetes = [];
 function soltaConfete() {
   cf.width = innerWidth; cf.height = innerHeight;
   confetes = Array.from({ length: 160 }, () => ({ x: rnd(0, cf.width), y: rnd(-cf.height, 0), vx: rnd(-40, 40), vy: rnd(120, 260), r: rnd(0, 6), vr: rnd(-6, 6),
-    c: pick(["#facc15", "#ef4444", "#22c55e", "#3b82f6", "#ec4899", "#fff"]), w: rnd(6, 12) }));
+    c: pick(["#6c67bd", "#ef4444", "#22c55e", "#3b82f6", "#ec4899", "#fff"]), w: rnd(6, 12) }));
 }
 function pararConfete() { confetes = []; cfx.clearRect(0, 0, cf.width, cf.height); }
 function andaConfete(dt) {

@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Faça sua Comida — Fábrica de Jogos ARCKHÉ</title>
 <style>
-  :root { --amarelo:#FACC15; --preto:#0c0c10; --texto:#f5f5f5; --painel:#16161ee6; --borda:#272730 }
+  :root { --amarelo:#6C67BD; --preto:#0a0a14; --texto:#f5f5f5; --painel:#1a1a2ee6; --borda:#26263a }
   /* a página rola (para mostrar o painel ARCKHÉ AI embaixo), mas o jogo fica fixo atrás */
   html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
   html,body { margin:0; background:var(--preto); color:var(--texto);
@@ -14,7 +15,7 @@
 
   /* HUD: faixa do topo com moedas, nível + XP, tempo, missêo e loja */
   #hud { position:fixed; top:0; left:0; right:0; padding:7px 10px 6px; display:flex; flex-direction:column; gap:6px;
-         background:#0c0c10; border-bottom:2px solid #000; z-index:2; font-weight:800 }
+         background:#0a0a14; border-bottom:2px solid #000; z-index:2; font-weight:800 }
   .l1 { display:flex; align-items:center; gap:10px; font-size:clamp(15px,2.4vw,21px) }
   #hud-moedas { color:var(--amarelo); min-width:72px; display:inline-block }
   #hud-moedas.bump { animation:bump .35s }
@@ -34,17 +35,17 @@
   #missao .barra { margin-top:4px; height:6px }
   #m-barra { background:#22c55e !important }
   #missao.festa { animation:pop .9s ease-out }
-  @keyframes pop { 0%{transform:scale(1)} 25%{transform:scale(1.06); background:#FACC15; color:#1a1206} 100%{transform:scale(1)} }
+  @keyframes pop { 0%{transform:scale(1)} 25%{transform:scale(1.06); background:#6C67BD; color:#0a0a14} 100%{transform:scale(1)} }
   #b-loja { padding:6px 12px; white-space:nowrap }
   #b-loja.pode { animation:pulsa 1s infinite }
-  @keyframes pulsa { 50% { box-shadow:0 0 0 4px #facc1599, 0 4px 0 #a16207 } }
+  @keyframes pulsa { 50% { box-shadow:0 0 0 4px #6c67bd99, 0 4px 0 #6C67BD } }
 
-  .btn { background:var(--amarelo); color:#1a1206; border:0; border-radius:12px; font-weight:800;
-         padding:12px 16px; font-size:clamp(14px,2vw,17px); cursor:pointer; box-shadow:0 4px 0 #a16207 }
+  .btn { background:var(--amarelo); color:#0a0a14; border:0; border-radius:12px; font-weight:800;
+         padding:12px 16px; font-size:clamp(14px,2vw,17px); cursor:pointer; box-shadow:0 4px 0 #6C67BD }
   .btn:disabled { background:#555; color:#bbb; box-shadow:none }
   .btn.sec { background:#1f2937; color:#fff; box-shadow:0 4px 0 #000 }
   #tela { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(12,12,16,.9); z-index:5 }
-  #tela .caixa { max-width:560px; width:calc(100% - 32px); max-height:calc(100% - 24px); overflow:auto; text-align:center; padding:20px; border:1px solid #333; border-radius:16px; background:#14141b; box-sizing:border-box }
+  #tela .caixa { max-width:560px; width:calc(100% - 32px); max-height:calc(100% - 24px); overflow:auto; text-align:center; padding:20px; border:1px solid #333; border-radius:16px; background:#14141f; box-sizing:border-box }
   #tela h1 { margin:.2em 0; font-size:clamp(28px,6vw,46px); color:var(--amarelo) }
   #tela p { line-height:1.45; color:#d4d4d8 }
   #tela .linha { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px }
@@ -58,7 +59,7 @@
            font-weight:700; pointer-events:none; opacity:0; transition:opacity .3s; max-width:calc(100% - 40px); text-align:center; font-size:clamp(13px,2vw,16px); z-index:3 }
   /* faixa grande de comemoraçêo (missêo e nível) */
   #festa { position:fixed; left:50%; top:40%; transform:translate(-50%,-50%); text-align:center; pointer-events:none; opacity:0; z-index:4; width:92% }
-  #festa .g { font-size:clamp(32px,8vw,68px); font-weight:900; color:var(--amarelo); -webkit-text-stroke:2px #0c0c10; text-shadow:0 5px 0 #0c0c10 }
+  #festa .g { font-size:clamp(32px,8vw,68px); font-weight:900; color:var(--amarelo); -webkit-text-stroke:2px #0a0a14; text-shadow:0 5px 0 #0a0a14 }
   #festa .p { font-size:clamp(15px,2.6vw,22px); font-weight:800; color:#fff; text-shadow:0 2px 4px #000, 0 0 8px #000; margin-top:6px }
   #festa.mostra { animation:festa 2.6s ease-out }
   @keyframes festa { 0%{opacity:0; transform:translate(-50%,-50%) scale(.4)} 12%{opacity:1; transform:translate(-50%,-50%) scale(1.1)}
@@ -71,9 +72,9 @@
   #rolagem { position:relative; z-index:4; pointer-events:none }
   #espaco { height:calc(100vh - 46px); height:calc(100dvh - 46px) }
   #painel { pointer-events:auto; background:var(--preto); touch-action:pan-y; text-align:center; padding-bottom:28px }
-  #puxador { display:block; width:100%; height:46px; border:0; background:var(--amarelo); color:#1a1206; cursor:pointer;
+  #puxador { display:block; width:100%; height:46px; border:0; background:var(--amarelo); color:#0a0a14; cursor:pointer;
              font:800 clamp(14px,3.8vw,18px)/46px Sora,system-ui,sans-serif; box-shadow:0 -4px 14px #0008 }
-  #painel .faixa-g { background:var(--amarelo); color:#1a1206; font:800 clamp(24px,7vw,44px)/1.15 Sora,system-ui,sans-serif;
+  #painel .faixa-g { background:var(--amarelo); color:#0a0a14; font:800 clamp(24px,7vw,44px)/1.15 Sora,system-ui,sans-serif;
                      padding:22px 16px 26px; border-top:4px solid var(--preto) }
   #painel .faixa-g b { display:inline-block; background:var(--preto); color:var(--amarelo); padding:2px 14px; border-radius:10px; margin-top:8px }
   #painel .qr-g { display:inline-block; background:#fff; color:#111; border-radius:16px; padding:14px 14px 10px; margin:22px 16px 10px }
@@ -187,24 +188,24 @@ const CONFIG = {
   ingredientes: {
     pao:         { nome: "Pêo",         nivel: 1,  cor: "#e8a33d" },
     carne:       { nome: "Carne",       nivel: 1,  cor: "#6b3a1f" },
-    queijo:      { nome: "Queijo",      nivel: 2,  cor: "#facc15" },
+    queijo:      { nome: "Queijo",      nivel: 2,  cor: "#6c67bd" },
     alface:      { nome: "Alface",      nivel: 2,  cor: "#4ade80" },
     tomate:      { nome: "Tomate",      nivel: 4,  cor: "#ef4444" },
     bacon:       { nome: "Bacon",       nivel: 6,  cor: "#b91c1c" },
     massa:       { nome: "Massa",       nivel: 3,  cor: "#e9b872" },
     molho:       { nome: "Molho",       nivel: 3,  cor: "#dc2626" },
-    mussarela:   { nome: "Mussarela",   nivel: 3,  cor: "#fde68a" },
+    mussarela:   { nome: "Mussarela",   nivel: 3,  cor: "#AA85B1" },
     calabresa:   { nome: "Calabresa",   nivel: 4,  cor: "#b91c1c" },
     azeitona:    { nome: "Azeitona",    nivel: 6,  cor: "#1f2937" },
     manjericao:  { nome: "Manjericêo",  nivel: 8,  cor: "#16a34a" },
     acai:        { nome: "Açaí",        nivel: 5,  cor: "#6b21a8" },
-    banana:      { nome: "Banana",      nivel: 5,  cor: "#fde68a" },
-    granola:     { nome: "Granola",     nivel: 5,  cor: "#a16207" },
+    banana:      { nome: "Banana",      nivel: 5,  cor: "#AA85B1" },
+    granola:     { nome: "Granola",     nivel: 5,  cor: "#6C67BD" },
     morango:     { nome: "Morango",     nivel: 6,  cor: "#e11d48" },
     leite:       { nome: "Leite cond.", nivel: 8,  cor: "#dbeafe" },
     massaPastel: { nome: "Massa",       nivel: 7,  cor: "#f6c453" },
     frango:      { nome: "Frango",      nivel: 7,  cor: "#f2c48d" },
-    milho:       { nome: "Milho",       nivel: 8,  cor: "#facc15" },
+    milho:       { nome: "Milho",       nivel: 8,  cor: "#6c67bd" },
     alga:        { nome: "Alga",        nivel: 9,  cor: "#14532d" },
     arroz:       { nome: "Arroz",       nivel: 9,  cor: "#f8fafc" },
     salmao:      { nome: "Salmêo",      nivel: 9,  cor: "#fb923c" },
@@ -274,7 +275,7 @@ const CONFIG = {
     erro:    ["Nêo foi isso que pedi!", "Ordem errada!", "Hmm... tá diferente"],
     demorou: ["Demorou demais!", "Vou embora..."],
   },
-  cores: { parede: "#ffedd5", azulejo: "#fed7aa", balcao: "#92400e", balcaoTopo: "#c2650f", bandeja: "#292524", despensa: "#18181b" },
+  cores: { parede: "#ffedd5", azulejo: "#fed7aa", balcao: "#6C67BD", balcaoTopo: "#c2650f", bandeja: "#292524", despensa: "#18181b" },
 };
 /* ===================== daqui para baixo é o motor ===================== */
 
@@ -446,10 +447,10 @@ function entregar(c) {
     ganhaMoedas(preco + gorjeta);
     J.atendidos++; J.combo++; J.melhorCombo = Math.max(J.melhorCombo, J.combo); J.gorjetas += gorjeta;
     c.humor = "feliz"; c.fala = sorteia(rapidez > 0.6 ? CONFIG.frases.rapido : CONFIG.frases.feliz); c.falaT = 1.3; c.saindo = -0.4;
-    texto(`+${preco}`, pos.x, pos.y - 30, "#FACC15", 30);
+    texto(`+${preco}`, pos.x, pos.y - 30, "#6C67BD", 30);
     if (gorjeta > 0) texto(`+${gorjeta} gorjeta`, pos.x, pos.y, "#86efac", 20);
     if (J.combo >= 3) texto(`COMBO x${J.combo}`, pos.x, pos.y + 26, "#f472b6", 20);
-    explode(pos.x, pos.y, 22, ["#FACC15", "#fde047", "#f59e0b", "#fff"]);
+    explode(pos.x, pos.y, 22, ["#6C67BD", "#fde047", "#6C67BD", "#fff"]);
     somAcerto();
     ganhaXP(1 + (rapidez > 0.6 ? 1 : 0), pos.x, pos.y - 60);
     missaoEvento({ tipo: "entrega", prato: c.prato.id, gorjeta, segundos: gasto });
@@ -551,7 +552,7 @@ function explode(x, y, n, cores) {
     J.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 140, vida: rnd(0.6, 1.1), cor: sorteia(cores), r: rnd(3, 7) });
   }
 }
-const confete = (x, y) => explode(x, y, 40, ["#FACC15", "#ef4444", "#22c55e", "#3b82f6", "#ec4899", "#fff"]);
+const confete = (x, y) => explode(x, y, 40, ["#6C67BD", "#ef4444", "#22c55e", "#3b82f6", "#ec4899", "#fff"]);
 function efeitos(dt) {
   if (!J) return;
   for (const p of J.parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 480 * dt; p.vida -= dt; }
@@ -699,7 +700,7 @@ function onda(x0, x1, y, amp, passos) {   // caminho ondulado (bacon, alface)
 }
 function textoContorno(txt, x, y, tam, cor, peso = 900) {
   ctx.font = `${peso} ${tam}px system-ui,sans-serif`; ctx.lineJoin = "round";
-  ctx.lineWidth = Math.max(3, tam / 5); ctx.strokeStyle = "#0c0c10"; ctx.strokeText(txt, x, y);
+  ctx.lineWidth = Math.max(3, tam / 5); ctx.strokeStyle = "#0a0a14"; ctx.strokeText(txt, x, y);
   ctx.fillStyle = cor; ctx.fillText(txt, x, y);
 }
 
@@ -720,7 +721,7 @@ const DESENHOS = {
   queijo() {
     ctx.beginPath(); ctx.moveTo(-40, -32); ctx.lineTo(40, -32); ctx.lineTo(40, 14); ctx.lineTo(22, 14); ctx.lineTo(16, 34); ctx.lineTo(8, 14);
     ctx.lineTo(-14, 14); ctx.lineTo(-20, 28); ctx.lineTo(-26, 14); ctx.lineTo(-40, 14); ctx.closePath(); fs("#fcd34d");
-    ctx.fillStyle = "#eab308"; for (const [x, y, r] of [[-18, -14, 7], [14, -18, 5], [20, 2, 6], [-4, 4, 4]]) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+    ctx.fillStyle = "#6c67bd"; for (const [x, y, r] of [[-18, -14, 7], [14, -18, 5], [20, 2, 6], [-4, 4, 4]]) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
   },
   alface() {
     ctx.beginPath(); ctx.moveTo(-46, 14);
@@ -730,7 +731,7 @@ const DESENHOS = {
   },
   tomate() {
     circ(0, 0, 40, "#ef4444"); ctx.fillStyle = "#f87171"; ctx.beginPath(); ctx.arc(0, 0, 31, 0, 7); ctx.fill();
-    ctx.fillStyle = "#fde68a"; for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; ctx.beginPath(); ctx.ellipse(Math.cos(a) * 17, Math.sin(a) * 17, 5, 3, a, 0, 7); ctx.fill(); }
+    ctx.fillStyle = "#AA85B1"; for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; ctx.beginPath(); ctx.ellipse(Math.cos(a) * 17, Math.sin(a) * 17, 5, 3, a, 0, 7); ctx.fill(); }
     ctx.fillStyle = "#fca5a5"; ctx.beginPath(); ctx.arc(0, 0, 7, 0, 7); ctx.fill();
   },
   bacon() {
@@ -747,7 +748,7 @@ const DESENHOS = {
     ctx.beginPath(); ctx.moveTo(-42, -4); ctx.arc(0, -4, 42, 0, Math.PI); ctx.closePath(); fs("#f5f5f4");
     elip(0, -4, 42, 13, 0, "#dc2626"); ctx.fillStyle = "#f87171"; ctx.beginPath(); ctx.ellipse(-12, -7, 10, 3, 0, 0, 7); ctx.fill();
   },
-  mussarela() { elip(-16, 8, 22, 15, 0.3, "#fef9c3"); elip(16, 10, 22, 14, -0.3, "#fef3c7"); elip(0, -12, 24, 16, 0, "#fefce8"); },
+  mussarela() { elip(-16, 8, 22, 15, 0.3, "#6c67bd"); elip(16, 10, 22, 14, -0.3, "#fef3c7"); elip(0, -12, 24, 16, 0, "#fefce8"); },
   calabresa() {
     for (const [x, y, r, c] of [[-10, -8, 30, "#b91c1c"], [16, 16, 24, "#991b1b"]]) {
       circ(x, y, r, c); ctx.fillStyle = "#fca5a5";
@@ -770,17 +771,17 @@ const DESENHOS = {
   },
   banana() {
     for (const [x, y] of [[-20, 12], [20, 14], [0, -16]]) {
-      circ(x, y, 18, "#fde68a"); ctx.fillStyle = "#fef9c3"; ctx.beginPath(); ctx.arc(x, y, 11, 0, 7); ctx.fill();
-      ctx.fillStyle = "#92400e"; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(x + Math.cos(k * 2.1) * 4, y + Math.sin(k * 2.1) * 4, 1.6, 0, 7); ctx.fill(); }
+      circ(x, y, 18, "#AA85B1"); ctx.fillStyle = "#6c67bd"; ctx.beginPath(); ctx.arc(x, y, 11, 0, 7); ctx.fill();
+      ctx.fillStyle = "#6C67BD"; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(x + Math.cos(k * 2.1) * 4, y + Math.sin(k * 2.1) * 4, 1.6, 0, 7); ctx.fill(); }
     }
   },
   granola() {
-    const pedacos = [[-24, 16, 11, "#a16207"], [0, 20, 12, "#ca8a04"], [24, 16, 11, "#78350f"], [-12, -2, 12, "#ca8a04"], [12, -2, 11, "#a16207"], [0, -20, 10, "#92400e"], [-30, -4, 7, "#78350f"], [30, 0, 8, "#ca8a04"]];
+    const pedacos = [[-24, 16, 11, "#6C67BD"], [0, 20, 12, "#ca8a04"], [24, 16, 11, "#78350f"], [-12, -2, 12, "#ca8a04"], [12, -2, 11, "#6C67BD"], [0, -20, 10, "#6C67BD"], [-30, -4, 7, "#78350f"], [30, 0, 8, "#ca8a04"]];
     for (const [x, y, r, c] of pedacos) circ(x, y, r, c);
   },
   morango() {
     ctx.beginPath(); ctx.moveTo(0, 42); ctx.bezierCurveTo(-44, 8, -40, -30, 0, -24); ctx.bezierCurveTo(40, -30, 44, 8, 0, 42); fs("#e11d48");
-    ctx.fillStyle = "#fde68a"; for (const [x, y] of [[-14, -6], [10, -10], [0, 8], [-18, 12], [16, 10], [-4, 24], [8, 24]]) { ctx.beginPath(); ctx.ellipse(x, y, 2, 3, 0, 0, 7); ctx.fill(); }
+    ctx.fillStyle = "#AA85B1"; for (const [x, y] of [[-14, -6], [10, -10], [0, 8], [-18, 12], [16, 10], [-4, 24], [8, 24]]) { ctx.beginPath(); ctx.ellipse(x, y, 2, 3, 0, 0, 7); ctx.fill(); }
     ctx.beginPath(); ctx.moveTo(-20, -26); ctx.lineTo(-6, -32); ctx.lineTo(0, -44); ctx.lineTo(6, -32); ctx.lineTo(20, -26); ctx.lineTo(4, -20); ctx.lineTo(-4, -20); ctx.closePath(); fs("#16a34a");
   },
   leite() {
@@ -792,13 +793,13 @@ const DESENHOS = {
     ctx.beginPath(); ctx.moveTo(-46, 16); ctx.arc(0, 16, 46, Math.PI, 0); ctx.closePath(); fs("#f6c453");
     ctx.save(); ctx.strokeStyle = "#b45309"; ctx.lineWidth = 3;
     for (let a = Math.PI + 0.25; a < Math.PI * 2 - 0.1; a += 0.3) { ctx.beginPath(); ctx.moveTo(Math.cos(a) * 38, 16 + Math.sin(a) * 38); ctx.lineTo(Math.cos(a) * 45, 16 + Math.sin(a) * 45); ctx.stroke(); }
-    ctx.restore(); ctx.fillStyle = "#fde68a"; for (const [x, y] of [[-14, -2], [12, -10], [4, 6]]) { ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); }
+    ctx.restore(); ctx.fillStyle = "#AA85B1"; for (const [x, y] of [[-14, -2], [12, -10], [4, 6]]) { ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); }
   },
   frango() { for (const [x, y, a] of [[-14, -14, 0.4], [12, -16, -0.3], [-2, 4, 0.1], [-20, 16, -0.5], [18, 14, 0.6]]) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); rr(-20, -7, 40, 14, 7, "#f2c48d"); ctx.restore(); } },
   milho() {
     for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(0, 40); ctx.quadraticCurveTo(s * 40, 20, s * 26, -20); ctx.quadraticCurveTo(s * 14, 10, 0, 40); fs("#65a30d"); }
-    elip(0, -2, 20, 40, 0, "#facc15");
-    ctx.fillStyle = "#eab308"; for (let y = -30; y <= 28; y += 9) for (let x = -10; x <= 10; x += 10) { ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fill(); }
+    elip(0, -2, 20, 40, 0, "#6c67bd");
+    ctx.fillStyle = "#6c67bd"; for (let y = -30; y <= 28; y += 9) for (let x = -10; x <= 10; x += 10) { ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fill(); }
   },
   alga() {
     rr(-40, -40, 80, 80, 6, "#14532d");
@@ -830,7 +831,7 @@ const DESENHOS = {
 function desenhoPadrao(id) {   // ingrediente novo sem desenho: bolinha colorida com a inicial
   const g = CONFIG.ingredientes[id] || {};
   circ(0, 0, 40, g.cor || "#a3a3a3");
-  ctx.fillStyle = "#0c0c10"; ctx.font = "900 40px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillStyle = "#0a0a14"; ctx.font = "900 40px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   ctx.fillText((g.nome || id)[0].toUpperCase(), 0, 2); ctx.textBaseline = "alphabetic";
 }
 function ic(id, x, y, tam) {   // desenha o ingrediente "id" centrado em (x,y) com largura "tam"
@@ -843,7 +844,7 @@ function ic(id, x, y, tam) {   // desenha o ingrediente "id" centrado em (x,y) c
 // ---------- prato montado na bandeja ----------
 const BASES_DISCO = {   // ingredientes que viram uma "camada redonda" na pizza, pastel e sushi
   massa: { r: 1, cor: "#e9b872", miolo: "#fbe3b4" }, massaPastel: { r: 1, cor: "#f6c453", miolo: "#fcd876" },
-  molho: { r: 0.82, cor: "#dc2626" }, mussarela: { r: 0.78, cor: "#fde68a", manchas: "#fffbeb" },
+  molho: { r: 0.82, cor: "#dc2626" }, mussarela: { r: 0.78, cor: "#AA85B1", manchas: "#fffbeb" },
   alga: { r: 1, cor: "#14532d" }, arroz: { r: 0.8, cor: "#f8fafc", manchas: "#e5e7eb" }, salmao: { r: 0.4, cor: "#fb923c", manchas: "#fed7aa" },
 };
 const LUGARES = [[-0.42, -0.18], [0.3, -0.38], [0.05, 0.42], [-0.2, 0.2], [0.42, 0.16], [-0.05, -0.46], [-0.45, 0.3], [0.2, -0.05], [0.24, 0.4]];
@@ -858,7 +859,7 @@ function camadaPilha(id, i, cx, y, S) {   // uma camada do lanche, de baixo para
   if (id === "queijo") {
     const h = S * 0.05; ctx.beginPath(); ctx.moveTo(x - S * 0.03, y - h); ctx.lineTo(x + w + S * 0.03, y - h); ctx.lineTo(x + w + S * 0.03, y);
     ctx.lineTo(cx + S * 0.25, y); ctx.lineTo(cx + S * 0.2, y + S * 0.07); ctx.lineTo(cx + S * 0.14, y); ctx.lineTo(cx - S * 0.15, y);
-    ctx.lineTo(cx - S * 0.2, y + S * 0.06); ctx.lineTo(cx - S * 0.26, y); ctx.lineTo(x - S * 0.03, y); ctx.closePath(); fs("#facc15"); return y - h * 0.9;
+    ctx.lineTo(cx - S * 0.2, y + S * 0.06); ctx.lineTo(cx - S * 0.26, y); ctx.lineTo(x - S * 0.03, y); ctx.closePath(); fs("#6c67bd"); return y - h * 0.9;
   }
   if (id === "alface") {
     const h = S * 0.06; ctx.beginPath(); ctx.moveTo(x - S * 0.05, y);
@@ -914,7 +915,7 @@ function desenhaCliente(cl, s, sel, t) {
   const humor = cl.humor === "feliz" ? "feliz" : (cl.humor === "bravo" && (cl.falaT > 0 || cl.saindo !== null)) ? "bravo" : f > 0.5 ? "normal" : f > 0.25 ? "preocupado" : "bravo";
   ctx.save();
   if (cl.saindo !== null && cl.saindo > 0) ctx.globalAlpha = 1 - suave(cl.saindo);
-  if (sel) { ctx.fillStyle = "#FACC1566"; ctx.beginPath(); ctx.ellipse(x, y - 4, 56 * sc, 14 * sc, 0, 0, 7); ctx.fill(); }
+  if (sel) { ctx.fillStyle = "#6C67BD66"; ctx.beginPath(); ctx.ellipse(x, y - 4, 56 * sc, 14 * sc, 0, 0, 7); ctx.fill(); }
   ctx.translate(x, y); ctx.scale(sc, sc);
   ctx.lineWidth = 3; ctx.strokeStyle = CONTORNO; ctx.lineJoin = "round";
   if (cl.estilo === 2) rr(-31, -108, 62, 58, 22, cl.cabelo);           // cabelo comprido (atrás da cabeça)
@@ -927,7 +928,7 @@ function desenhaCliente(cl, s, sel, t) {
   fs(cl.cabelo);
   // olhos
   ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(-10, -84, 6.5, 7.5, 0, 0, 7); ctx.ellipse(10, -84, 6.5, 7.5, 0, 0, 7); ctx.fill();
-  ctx.fillStyle = "#0c0c10"; ctx.beginPath(); ctx.arc(-9, -83, 3.2, 0, 7); ctx.arc(11, -83, 3.2, 0, 7); ctx.fill();
+  ctx.fillStyle = "#0a0a14"; ctx.beginPath(); ctx.arc(-9, -83, 3.2, 0, 7); ctx.arc(11, -83, 3.2, 0, 7); ctx.fill();
   ctx.lineWidth = 3;
   if (humor === "feliz") {
     ctx.beginPath(); ctx.arc(0, -73, 10, 0.1 * Math.PI, 0.9 * Math.PI); ctx.closePath(); fs("#7f1d1d");
@@ -956,8 +957,8 @@ function desenhaBalao(cl, s, sel) {
   const by = Math.max(topoMin, fundo - bh), bx = clamp(x - bw / 2, L.cena.x + 3, L.cena.x + L.cena.w - bw - 3);
   ctx.save();
   if (cl.entra < 1) ctx.globalAlpha = suave(cl.entra);
-  if (sel) { ctx.shadowColor = "#FACC15"; ctx.shadowBlur = 14; }
-  ctx.lineWidth = sel ? 4 : 2.5; ctx.strokeStyle = sel ? "#eab308" : CONTORNO;
+  if (sel) { ctx.shadowColor = "#6C67BD"; ctx.shadowBlur = 14; }
+  ctx.lineWidth = sel ? 4 : 2.5; ctx.strokeStyle = sel ? "#6c67bd" : CONTORNO;
   ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 12); ctx.moveTo(x - 8, by + bh); ctx.lineTo(x, by + bh + 10); ctx.lineTo(x + 8, by + bh);
   ctx.fillStyle = "#fff"; ctx.fill(); ctx.shadowBlur = 0; ctx.stroke();
   ctx.fillStyle = "#fff"; ctx.fillRect(x - 6, by + bh - 3, 12, 4);
@@ -1010,7 +1011,7 @@ function desenhaCena(t) {
     ctx.strokeStyle = "#44403c"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(c.x, c.y + 8);
     for (let x = c.x; x <= c.x + c.w; x += 60) ctx.quadraticCurveTo(x + 30, c.y + 22, x + 60, c.y + 8);
     ctx.stroke();
-    const cores = ["#FACC15", "#ef4444", "#22c55e", "#3b82f6", "#ec4899"];
+    const cores = ["#6C67BD", "#ef4444", "#22c55e", "#3b82f6", "#ec4899"];
     for (let i = 0, x = c.x + 15; x < c.x + c.w; i++, x += 30) {
       const fase = (x - c.x) % 60 / 60, yy = c.y + 8 + Math.sin(fase * Math.PI) * 10 + 5;
       ctx.save(); ctx.shadowColor = cores[i % 5]; ctx.shadowBlur = 8 + 6 * Math.sin(t * 4 + i);
@@ -1037,8 +1038,8 @@ function desenhaCena(t) {
   L.slots.forEach((s, i) => {
     const cl = J.clientes[i]; if (!valido(cl)) return;
     const f = clamp(cl.pac / cl.pacMax, 0, 1), bw = s.w * 0.6, bx = s.x - bw / 2, yy = by + 12;
-    ctx.fillStyle = "#0c0c10aa"; ctx.fillRect(bx, yy, bw, 9);
-    ctx.fillStyle = f > 0.5 ? "#22c55e" : f > 0.25 ? "#facc15" : "#ef4444"; ctx.fillRect(bx + 1, yy + 1, (bw - 2) * f, 7);
+    ctx.fillStyle = "#0a0a14aa"; ctx.fillRect(bx, yy, bw, 9);
+    ctx.fillStyle = f > 0.5 ? "#22c55e" : f > 0.25 ? "#6c67bd" : "#ef4444"; ctx.fillRect(bx + 1, yy + 1, (bw - 2) * f, 7);
   });
   // balões de pedido e falas (por cima de tudo)
   L.slots.forEach((s, i) => {
@@ -1073,11 +1074,11 @@ function desenhaBandeja(t) {
     ctx.lineWidth = 2; ctx.strokeStyle = CONTORNO; rr(cx - 16, cy - 6, 32, 12, 3, "#57534e");
     for (let k = 0; k <= J.up.chapa; k++) {
       const fx = cx - 10 + k * 6, h = 7 + (quente ? Math.sin(t * 20 + k) * 3 : 0);
-      ctx.fillStyle = k % 2 ? "#facc15" : "#f97316"; ctx.beginPath(); ctx.moveTo(fx - 3, cy + 6); ctx.lineTo(fx, cy + 6 + h); ctx.lineTo(fx + 3, cy + 6); ctx.fill();
+      ctx.fillStyle = k % 2 ? "#6c67bd" : "#f97316"; ctx.beginPath(); ctx.moveTo(fx - 3, cy + 6); ctx.lineTo(fx, cy + 6 + h); ctx.lineTo(fx + 3, cy + 6); ctx.fill();
     }
   }
   const completo = valido(cl) && cl.montado.length + cl.fila === cl.pedido.length;
-  botao(L.entregar, "ENTREGAR", completo ? "#22c55e" : "#FACC15", "#1a1206", valido(cl) && cl.montado.length + cl.fila > 0);
+  botao(L.entregar, "ENTREGAR", completo ? "#22c55e" : "#6C67BD", "#0a0a14", valido(cl) && cl.montado.length + cl.fila > 0);
   botao(L.limpar, "LIMPAR", "#64748b", "#fff", valido(cl) && cl.montado.length + cl.fila > 0);
 }
 
@@ -1094,8 +1095,8 @@ function desenhaDespensa(t) {
     const x = g.x + enc, y = g.y + enc, w = g.w - enc * 2, h = g.h - enc * 2;
     ctx.lineWidth = 3; ctx.strokeStyle = CONTORNO;
     rr(x, y + 5, w, h, 16, "#000000aa");
-    if (g.id === proximo) { ctx.save(); ctx.shadowColor = "#FACC15"; ctx.shadowBlur = 18 + 8 * Math.sin(t * 8); rr(x, y, w, h, 16, "#fef08a"); ctx.restore(); ctx.lineWidth = 4; ctx.strokeStyle = "#eab308"; rr(x, y, w, h, 16, null); }
-    else rr(x, y, w, h, 16, aperta ? "#fde68a" : "#fff7ed");
+    if (g.id === proximo) { ctx.save(); ctx.shadowColor = "#6C67BD"; ctx.shadowBlur = 18 + 8 * Math.sin(t * 8); rr(x, y, w, h, 16, "#fef08a"); ctx.restore(); ctx.lineWidth = 4; ctx.strokeStyle = "#6c67bd"; rr(x, y, w, h, 16, null); }
+    else rr(x, y, w, h, 16, aperta ? "#AA85B1" : "#fff7ed");
     ic(g.id, x + w / 2, y + h * 0.44, Math.min(w, h) * 0.56);
     ctx.fillStyle = "#1c1917"; ctx.font = `800 ${clamp(w * 0.12, 11, 16)}px system-ui,sans-serif`; ctx.textAlign = "center";
     ctx.fillText(CONFIG.ingredientes[g.id]?.nome || g.id, x + w / 2, y + h - 9, w - 8);
@@ -1105,7 +1106,7 @@ function desenhaDespensa(t) {
 
 function desenha(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = "#0c0c10"; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = "#0a0a14"; ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   L = calculaLayout();
   desenhaCena(t); desenhaBandeja(t); desenhaDespensa(t);
@@ -1156,7 +1157,7 @@ function telaLoja() {
     return `<div class="card"><span class="e">${m.emoji}</span><span class="t">${m.nome}<small>${m.desc} · nível ${n}/${max}</small></span>
       ${n >= max ? "<b>MÁX</b>" : `<button class="btn" ${J.moedas < preco ? "disabled" : ""} onclick="comprar('${k}')">🪙 ${preco}</button>`}</div>`;
   }).join("");
-  tela(`<h1>🛒 Loja</h1><p>Você tem <b style="color:#FACC15">🪙 ${Math.floor(J.moedas)}</b> · o jogo fica pausado aqui</p>
+  tela(`<h1>🛒 Loja</h1><p>Você tem <b style="color:#6C67BD">🪙 ${Math.floor(J.moedas)}</b> · o jogo fica pausado aqui</p>
     <div class="cards">${cards}</div>
     <div class="linha"><button class="btn sec" onclick="fechaLoja()">▶ Voltar ao jogo</button></div>`);
 }

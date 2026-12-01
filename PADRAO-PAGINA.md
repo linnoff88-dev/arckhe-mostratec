@@ -33,7 +33,7 @@ Os jogos têm padrêo próprio (`10-fabrica-de-jogos/PADRAO-JOGO.md`).
 7. "Código": bloco curto e comentado em português, pronto para copiar (Arduino IDE / MicroPython / Python).
 8. "Teste e melhore": checklist do que conferir, os erros mais comuns e como registrar o que nêo deu certo (versêo 1 → versêo 2). Sugestêo: anotar num caderno de testes com data, o que mudou, resultado.
 9. Segurança (`alerta`) quando houver tomada, água, bateria, motor ou câmera.
-10. Para ir além: IA no projeto + ligaçêo com cursos do ARCKHÉ AI (ex.: https://linnoff88-dev.github.io/arckhe-/ , https://linnoff88-dev.github.io/arckhe-/ , https://linnoff88-dev.github.io/arckhe-/ , https://linnoff88-dev.github.io/arckhe-/ , https://linnoff88-dev.github.io/arckhe-/).
+10. Para ir além: IA no projeto + ligaçêo com cursos do ARCKHÉ AI (ex.: https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/ , https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/ , https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/ , https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/ , https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/).
 11. Rodapé.
 
 ## Teste antes de entregar

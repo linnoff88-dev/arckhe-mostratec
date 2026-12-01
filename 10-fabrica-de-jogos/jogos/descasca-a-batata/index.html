@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Descasca a Batata — Fábrica de Jogos ARCKHÉ</title>
 <style>
-  :root { --amarelo:#FACC15; --preto:#0c0c10; --texto:#f5f5f5 }
+  :root { --amarelo:#6C67BD; --preto:#0a0a14; --texto:#f5f5f5 }
   /* a página rola (para mostrar o painel ARCKHÉ AI embaixo), mas o canvas fica fixo e trava o gesto de arrastar */
   html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
   html,body { margin:0; background:var(--preto); color:var(--texto);
@@ -14,14 +15,14 @@
   /* barra do topo: moedas, nível + XP, contador e som */
   #hud { position:fixed; top:8px; left:10px; right:10px; display:flex; align-items:center; justify-content:space-between; gap:8px;
          font-weight:800; font-size:clamp(14px,2.4vw,22px); text-shadow:0 2px 4px #000; pointer-events:none }
-  #hud .bloco { background:#000a; border:2px solid #0c0c10; border-radius:12px; padding:5px 10px; white-space:nowrap }
+  #hud .bloco { background:#000a; border:2px solid #0a0a14; border-radius:12px; padding:5px 10px; white-space:nowrap }
   #nivel-box { flex:1; max-width:340px; text-align:center }
   #xp { height:9px; background:#333; border-radius:6px; overflow:hidden; margin-top:3px; border:1px solid #000 }
-  #xp i { display:block; height:100%; width:0; background:linear-gradient(90deg,#22c55e,#FACC15); transition:width .3s }
-  #b-som { pointer-events:auto; cursor:pointer; background:#000a; border:2px solid #0c0c10; border-radius:12px; font-size:inherit; padding:4px 8px; color:#fff }
+  #xp i { display:block; height:100%; width:0; background:linear-gradient(90deg,#22c55e,#6C67BD); transition:width .3s }
+  #b-som { pointer-events:auto; cursor:pointer; background:#000a; border:2px solid #0a0a14; border-radius:12px; font-size:inherit; padding:4px 8px; color:#fff }
   /* cartêo da missêo (cliente/pedido) */
   #missao { position:fixed; top:clamp(52px,8vh,64px); left:50%; transform:translateX(-50%); width:min(560px,calc(100% - 20px));
-            background:#fffbea; color:#1a1206; border:3px solid #0c0c10; border-radius:14px; padding:6px 10px; box-sizing:border-box;
+            background:#fffbea; color:#0a0a14; border:3px solid #0a0a14; border-radius:14px; padding:6px 10px; box-sizing:border-box;
             display:flex; align-items:center; gap:10px; font-weight:700; font-size:clamp(13px,2.1vw,17px); box-shadow:0 4px 0 #000; pointer-events:none }
   #missao .rosto { font-size:clamp(24px,4vw,34px) }
   #missao .txt { flex:1; line-height:1.2 }
@@ -32,15 +33,15 @@
   @keyframes pop { 0%{transform:translateX(-50%) scale(1)} 40%{transform:translateX(-50%) scale(1.12)} 100%{transform:translateX(-50%) scale(1)} }
   /* loja embaixo */
   #loja { position:fixed; left:8px; right:8px; bottom:62px; display:flex; gap:8px; justify-content:center }
-  .btn { background:var(--amarelo); color:#1a1206; border:0; border-radius:12px; font-weight:800;
-         padding:12px 16px; font-size:clamp(13px,2vw,17px); cursor:pointer; box-shadow:0 4px 0 #a16207 }
+  .btn { background:var(--amarelo); color:#0a0a14; border:0; border-radius:12px; font-weight:800;
+         padding:12px 16px; font-size:clamp(13px,2vw,17px); cursor:pointer; box-shadow:0 4px 0 #6C67BD }
   .btn:disabled { background:#555; color:#bbb; box-shadow:none }
   .btn.sec { background:#1f2937; color:#fff; box-shadow:0 4px 0 #000 }
   #loja .btn { flex:1; max-width:190px; padding:8px 4px; font-size:clamp(11px,1.8vw,15px); line-height:1.15 }
   #loja .btn b { display:block; font-size:clamp(17px,2.8vw,24px) }
   #tela { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(12,12,16,.88); z-index:5 }
   #tela .caixa { max-width:560px; width:calc(100% - 32px); max-height:calc(100% - 32px); overflow:auto; box-sizing:border-box;
-                 text-align:center; padding:22px; border:1px solid #333; border-radius:16px; background:#14141b }
+                 text-align:center; padding:22px; border:1px solid #333; border-radius:16px; background:#14141f }
   #tela h1 { margin:.2em 0; font-size:clamp(28px,6vw,46px); color:var(--amarelo) }
   #tela p { line-height:1.45; color:#d4d4d8 }
   #tela .linha { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px }
@@ -52,9 +53,9 @@
   #rolagem { position:relative; z-index:4; pointer-events:none }
   #espaco { height:calc(100vh - 46px); height:calc(100dvh - 46px) }
   #painel { pointer-events:auto; background:var(--preto); touch-action:pan-y; text-align:center; padding-bottom:28px }
-  #puxador { display:block; width:100%; height:46px; border:0; background:var(--amarelo); color:#1a1206; cursor:pointer;
+  #puxador { display:block; width:100%; height:46px; border:0; background:var(--amarelo); color:#0a0a14; cursor:pointer;
              font:800 clamp(14px,3.8vw,18px)/46px Sora,system-ui,sans-serif; box-shadow:0 -4px 14px #0008 }
-  #painel .faixa-g { background:var(--amarelo); color:#1a1206; font:800 clamp(24px,7vw,44px)/1.15 Sora,system-ui,sans-serif;
+  #painel .faixa-g { background:var(--amarelo); color:#0a0a14; font:800 clamp(24px,7vw,44px)/1.15 Sora,system-ui,sans-serif;
                      padding:22px 16px 26px; border-top:4px solid var(--preto) }
   #painel .faixa-g b { display:inline-block; background:var(--preto); color:var(--amarelo); padding:2px 14px; border-radius:10px; margin-top:8px }
   #painel .qr-g { display:inline-block; background:#fff; color:#111; border-radius:16px; padding:14px 14px 10px; margin:22px 16px 10px }
@@ -161,11 +162,11 @@ const CONFIG = {
   // forma: "batata", "cenoura", "batataDoce" ou "abacaxi"
   // raro: chance (0 a 1) de aparecer; se nêo tiver, aparece normal
   legumes: [
-    { id: "batata",     nome: "Batata",         emoji: "🥔", forma: "batata",     casca: "#a8743f", pinta: "#7a5128", polpa: "#fde68a", nivel: 1, valor: 8,  xp: 10 },
+    { id: "batata",     nome: "Batata",         emoji: "🥔", forma: "batata",     casca: "#a8743f", pinta: "#7a5128", polpa: "#AA85B1", nivel: 1, valor: 8,  xp: 10 },
     { id: "cenoura",    nome: "Cenoura",        emoji: "🥕", forma: "cenoura",    casca: "#c2410c", pinta: "#7c2d12", polpa: "#fb923c", nivel: 2, valor: 12, xp: 12 },
     { id: "batataDoce", nome: "Batata-doce",    emoji: "🍠", forma: "batataDoce", casca: "#9d3a5a", pinta: "#5b1e33", polpa: "#fdba74", nivel: 3, valor: 16, xp: 15 },
-    { id: "abacaxi",    nome: "Abacaxi",        emoji: "🍍", forma: "abacaxi",    casca: "#a16207", pinta: "#4d3405", polpa: "#fde047", nivel: 4, valor: 25, xp: 22 },
-    { id: "dourada",    nome: "Batata dourada", emoji: "✨", forma: "batata",     casca: "#eab308", pinta: "#a16207", polpa: "#fffbeb", nivel: 5, valor: 80, xp: 40, raro: 0.12 },
+    { id: "abacaxi",    nome: "Abacaxi",        emoji: "🍍", forma: "abacaxi",    casca: "#6C67BD", pinta: "#4d3405", polpa: "#fde047", nivel: 4, valor: 25, xp: 22 },
+    { id: "dourada",    nome: "Batata dourada", emoji: "✨", forma: "batata",     casca: "#6c67bd", pinta: "#6C67BD", polpa: "#fffbeb", nivel: 5, valor: 80, xp: 40, raro: 0.12 },
   ],
 
   // XP necessário para cada nível (depois do último, soma +passoNivel)
@@ -357,7 +358,7 @@ function desenhaPolpa(tipo, path) {
   const gr = g.createRadialGradient(R * 0.38, R * 0.35, 10, R / 2, R / 2, R * 0.55);
   gr.addColorStop(0, "#ffffffaa"); gr.addColorStop(0.5, "#ffffff22"); gr.addColorStop(1, "#00000033");
   g.fillStyle = gr; g.fillRect(0, 0, R, R);
-  if (tipo.forma === "abacaxi") { g.strokeStyle = "#eab30888"; g.lineWidth = 3; for (let k = 0; k < 10; k++) { g.beginPath(); g.arc(R / 2, R * 0.56, 12 + k * 16, 0, 7); g.stroke(); } }
+  if (tipo.forma === "abacaxi") { g.strokeStyle = "#6c67bd88"; g.lineWidth = 3; for (let k = 0; k < 10; k++) { g.beginPath(); g.arc(R / 2, R * 0.56, 12 + k * 16, 0, 7); g.stroke(); } }
   if (tipo.forma === "cenoura") { g.strokeStyle = "#f9731655"; g.lineWidth = 10; g.beginPath(); g.moveTo(R / 2, R * 0.25); g.lineTo(R / 2, R * 0.9); g.stroke(); }
   g.restore();
   return c;
@@ -435,19 +436,19 @@ function soltaCasca(x, y, novas) {
                  rot: rnd(0, 6.28), vr: rnd(-12, 12), tam: rnd(6, 13) * area.S / 320, vida: rnd(0.6, 1.1), cor: leg.tipo.casca, borda: leg.tipo.pinta });
   }
 }
-function confete(x, y, n = 30, cores = ["#FACC15", "#22c55e", "#3b82f6", "#ec4899", "#f97316"]) {
+function confete(x, y, n = 30, cores = ["#6C67BD", "#22c55e", "#3b82f6", "#ec4899", "#f97316"]) {
   for (let k = 0; k < n && parts.length < 400; k++) {
     const a = rnd(0, 6.28), v = rnd(150, 450);
     parts.push({ tipo: "confete", x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 150, rot: rnd(0, 6), vr: rnd(-10, 10), tam: rnd(5, 9), vida: rnd(0.9, 1.6), cor: escolhe(cores) });
   }
 }
-function flutua(txt, x, y, cor = "#FACC15", tam = 26) { textos.push({ txt, x, y, cor, tam, vida: 1.1 }); }
+function flutua(txt, x, y, cor = "#6C67BD", tam = 26) { textos.push({ txt, x, y, cor, tam, vida: 1.1 }); }
 
 // ---------- moedas, XP, combo ----------
 let combo = 0, ultimoPronto = -99, relogio = 0, totalSessao = 0, missoesFeitas = 0;
 function ganhaMoedas(q, x, y, grande) {
   P.moedas += q;
-  flutua("+" + q + " 🪙", x + rnd(-15, 15), y, "#FACC15", grande ? 34 : 20);
+  flutua("+" + q + " 🪙", x + rnd(-15, 15), y, "#6C67BD", grande ? 34 : 20);
   if (grande) somMoeda();
 }
 function ganhaXP(q) {
@@ -471,7 +472,7 @@ function terminaLegume() {
   const q = Math.round(leg.tipo.valor * mult);
   ganhaMoedas(q, area.cx, area.cy - area.S * 0.3, true);
   if (combo >= 2) { flutua(`COMBO x${combo}!`, area.cx, area.cy - area.S * 0.45, "#f97316", 40); tremor = 0.25; }
-  confete(area.cx, area.cy, leg.tipo.id === "dourada" ? 80 : 26, leg.tipo.id === "dourada" ? ["#FACC15", "#fde68a", "#fff"] : undefined);
+  confete(area.cx, area.cy, leg.tipo.id === "dourada" ? 80 : 26, leg.tipo.id === "dourada" ? ["#6C67BD", "#AA85B1", "#fff"] : undefined);
   somPronto();
   P.total++; totalSessao++;
   ganhaXP(leg.tipo.xp);
@@ -682,7 +683,7 @@ function atualizaHud() {
 // ---------- desenho ----------
 function desenhaFolhas(forma, x, y, s, t) {   // folhas da cenoura e coroa do abacaxi (nêo descascam)
   ctx.save(); ctx.translate(x, y); ctx.scale(s / R, s / R);
-  ctx.strokeStyle = "#0c0c10"; ctx.lineWidth = 6;
+  ctx.strokeStyle = "#0a0a14"; ctx.lineWidth = 6;
   const balanca = Math.sin(t * 3) * 0.06;
   if (forma === "cenoura") {
     ctx.fillStyle = "#16a34a";
@@ -711,18 +712,18 @@ function desenhaLegume(t) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sq, 2 - sq);
   // sombra
   ctx.fillStyle = "#00000055"; ctx.beginPath(); ctx.ellipse(0, s * 0.42, s * 0.42, s * 0.07, 0, 0, 7); ctx.fill();
-  if (leg.tipo.id === "dourada") { ctx.shadowColor = "#FACC15"; ctx.shadowBlur = 30 + Math.sin(t * 5) * 12; }
+  if (leg.tipo.id === "dourada") { ctx.shadowColor = "#6C67BD"; ctx.shadowBlur = 30 + Math.sin(t * 5) * 12; }
   desenhaFolhas(leg.tipo.forma, -s / 2, -s / 2, s, t);
   ctx.drawImage(leg.polpa, -s / 2, -s / 2, s, s);
   ctx.shadowBlur = 0;
   ctx.drawImage(leg.casca, -s / 2, -s / 2, s, s);
   // contorno escuro (estilo cartoon)
   ctx.save(); ctx.translate(-s / 2, -s / 2); ctx.scale(s / R, s / R);
-  ctx.strokeStyle = "#0c0c10"; ctx.lineWidth = 7; ctx.lineJoin = "round"; ctx.stroke(leg.path); ctx.restore();
+  ctx.strokeStyle = "#0a0a14"; ctx.lineWidth = 7; ctx.lineJoin = "round"; ctx.stroke(leg.path); ctx.restore();
   // carinha feliz quando está quase limpo
   const pct = leg.limpas / leg.total;
   if (pct > 0.6 || leg.estado === "saindo") {
-    ctx.fillStyle = "#0c0c10"; const e = s * 0.03, oy = leg.tipo.forma === "cenoura" ? -s * 0.15 : -s * 0.04;
+    ctx.fillStyle = "#0a0a14"; const e = s * 0.03, oy = leg.tipo.forma === "cenoura" ? -s * 0.15 : -s * 0.04;
     ctx.beginPath(); ctx.arc(-s * 0.09, oy, e, 0, 7); ctx.arc(s * 0.09, oy, e, 0, 7); ctx.fill();
     ctx.lineWidth = Math.max(2, s * 0.012); ctx.beginPath(); ctx.arc(0, oy + s * 0.04, s * 0.06, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
     ctx.fillStyle = "#f472b688"; ctx.beginPath(); ctx.arc(-s * 0.16, oy + s * 0.05, e * 1.3, 0, 7); ctx.arc(s * 0.16, oy + s * 0.05, e * 1.3, 0, 7); ctx.fill();
@@ -734,9 +735,9 @@ function desenhaBarra() {   // barra de progresso do legume (por cima das cascas
   const pct = leg.limpas / leg.total;
   if (leg.estado !== "saindo") {
     const bw = Math.min(area.S, 300), bx = area.cx - bw / 2, by = area.cy + area.S * 0.5 + 6;
-    ctx.fillStyle = "#000a"; ctx.strokeStyle = "#0c0c10"; ctx.lineWidth = 3;
+    ctx.fillStyle = "#000a"; ctx.strokeStyle = "#0a0a14"; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.roundRect(bx, by, bw, 16, 8); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = pct > 0.8 ? "#22c55e" : "#FACC15";
+    ctx.fillStyle = pct > 0.8 ? "#22c55e" : "#6C67BD";
     ctx.beginPath(); ctx.roundRect(bx + 2, by + 2, (bw - 4) * clamp(pct / CONFIG.porcentagemPronto, 0, 1), 12, 6); ctx.fill();
     ctx.fillStyle = "#fff"; ctx.font = "800 13px system-ui"; ctx.textAlign = "center";
     ctx.fillText(`${leg.tipo.emoji} ${leg.tipo.nome} · ${Math.floor(clamp(pct / CONFIG.porcentagemPronto, 0, 1) * 100)}%`, area.cx, by + 32);
@@ -745,7 +746,7 @@ function desenhaBarra() {   // barra de progresso do legume (por cima das cascas
 function desenhaPanela() {
   const { x, y, r } = panela;
   ctx.save(); ctx.translate(x, y);
-  ctx.strokeStyle = "#0c0c10"; ctx.lineWidth = 4;
+  ctx.strokeStyle = "#0a0a14"; ctx.lineWidth = 4;
   ctx.fillStyle = "#6b7280";                   // alças
   ctx.beginPath(); ctx.roundRect(-r * 1.25, -r * 0.35, r * 0.3, r * 0.18, 4); ctx.roundRect(r * 0.95, -r * 0.35, r * 0.3, r * 0.18, 4); ctx.fill(); ctx.stroke();
   ctx.fillStyle = CONFIG.cores.panela;
@@ -761,10 +762,10 @@ function desenhaFerramenta(t) {
   ctx.save(); ctx.translate(cursor.x, cursor.y);
   ctx.strokeStyle = "#ffffff88"; ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke(); ctx.setLineDash([]);
   ctx.rotate(-0.6 + (dedo || DEMO ? Math.sin(t * 25) * 0.15 : 0));
-  ctx.strokeStyle = "#0c0c10"; ctx.lineWidth = 3;
+  ctx.strokeStyle = "#0a0a14"; ctx.lineWidth = 3;
   if (P.ferramenta === 0) {           // faca
     ctx.fillStyle = "#e5e7eb"; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(10, -50); ctx.lineTo(-6, -50); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#92400e"; ctx.beginPath(); ctx.roundRect(-8, -86, 20, 38, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#6C67BD"; ctx.beginPath(); ctx.roundRect(-8, -86, 20, 38, 5); ctx.fill(); ctx.stroke();
   } else {                            // descascador (em Y)
     ctx.fillStyle = "#e5e7eb"; ctx.beginPath(); ctx.roundRect(-18, -6, 36, 10, 3); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-16, -2); ctx.lineTo(-6, -36); ctx.moveTo(16, -2); ctx.lineTo(6, -36); ctx.stroke();
@@ -777,16 +778,16 @@ function desenhaMaquina(t) {
   if (!ferramenta().auto || !leg || leg.estado !== "descascando" || !maq.ultimo) return;
   const bx = area.cx - area.S * 0.62, by = area.cy + area.S * 0.42;
   const px = area.cx + maq.ultimo.u * area.S / 2, py = area.cy + maq.ultimo.v * area.S / 2;
-  ctx.save(); ctx.strokeStyle = "#0c0c10"; ctx.lineWidth = 4;
+  ctx.save(); ctx.strokeStyle = "#0a0a14"; ctx.lineWidth = 4;
   ctx.fillStyle = "#64748b"; ctx.beginPath(); ctx.roundRect(bx - 30, by - 20, 60, 44, 8); ctx.fill(); ctx.stroke();   // base do robô
   ctx.fillStyle = "#22c55e"; ctx.beginPath(); ctx.arc(bx - 10, by, 5, 0, 7); ctx.arc(bx + 10, by, 5, 0, 7); ctx.fill();
-  ctx.strokeStyle = "#0c0c10"; ctx.lineWidth = 12; ctx.lineCap = "round";
+  ctx.strokeStyle = "#0a0a14"; ctx.lineWidth = 12; ctx.lineCap = "round";
   const mx = (bx + px) / 2 - 30, my = (by + py) / 2 - 40;
   ctx.beginPath(); ctx.moveTo(bx, by - 20); ctx.lineTo(mx, my); ctx.lineTo(px, py); ctx.stroke();
   ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 7;
   ctx.beginPath(); ctx.moveTo(bx, by - 20); ctx.lineTo(mx, my); ctx.lineTo(px, py); ctx.stroke();
   ctx.translate(px, py); ctx.rotate(t * 20);                // disco girando
-  ctx.fillStyle = "#e5e7eb"; ctx.strokeStyle = "#0c0c10"; ctx.lineWidth = 3;
+  ctx.fillStyle = "#e5e7eb"; ctx.strokeStyle = "#0a0a14"; ctx.lineWidth = 3;
   ctx.beginPath(); for (let k = 0; k < 8; k++) { const a = k / 8 * 6.28; ctx.lineTo(Math.cos(a) * 14, Math.sin(a) * 14); ctx.lineTo(Math.cos(a + 0.39) * 9, Math.sin(a + 0.39) * 9); } ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.restore();
 }
@@ -795,10 +796,10 @@ function desenhaParticulas() {
     ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = clamp(p.vida * 2, 0, 1);
     if (p.tipo === "tira") {           // tira enroladinha de casca
       ctx.lineCap = "round";
-      ctx.strokeStyle = "#0c0c10"; ctx.lineWidth = p.tam * 0.75 + 3; ctx.beginPath(); ctx.arc(0, 0, p.tam, 0, Math.PI * 1.4); ctx.stroke();
+      ctx.strokeStyle = "#0a0a14"; ctx.lineWidth = p.tam * 0.75 + 3; ctx.beginPath(); ctx.arc(0, 0, p.tam, 0, Math.PI * 1.4); ctx.stroke();
       ctx.strokeStyle = p.cor; ctx.lineWidth = p.tam * 0.75; ctx.beginPath(); ctx.arc(0, 0, p.tam, 0, Math.PI * 1.4); ctx.stroke();
     } else if (p.tipo === "lasca") {
-      ctx.fillStyle = p.cor; ctx.strokeStyle = "#0c0c10"; ctx.lineWidth = 2;
+      ctx.fillStyle = p.cor; ctx.strokeStyle = "#0a0a14"; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.ellipse(0, 0, p.tam * 0.8, p.tam * 0.45, 0, 0, 7); ctx.fill(); ctx.stroke();
     } else if (p.tipo === "gota") {
       ctx.fillStyle = p.cor; ctx.beginPath(); ctx.arc(0, 0, p.tam, 0, 7); ctx.fill();
@@ -813,7 +814,7 @@ function desenhaTextos() {
     const s = t.vida > 0.9 ? 1 + (t.vida - 0.9) * 3 : 1;   // "pop" ao nascer
     ctx.globalAlpha = clamp(t.vida * 1.8, 0, 1);
     ctx.font = `900 ${Math.round(t.tam * s)}px system-ui`;
-    ctx.lineWidth = 5; ctx.strokeStyle = "#0c0c10"; ctx.strokeText(t.txt, t.x, t.y);
+    ctx.lineWidth = 5; ctx.strokeStyle = "#0a0a14"; ctx.strokeText(t.txt, t.x, t.y);
     ctx.fillStyle = t.cor; ctx.fillText(t.txt, t.x, t.y);
   }
   ctx.globalAlpha = 1;

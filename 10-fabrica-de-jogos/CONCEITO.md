@@ -72,4 +72,4 @@ Cada etapa é uma **conquista**, igual a um jogo: 🥚 Chocou → 🎮 Jogou →
 - Tornar o repo público (necessário para o GitHub Pages).
 - Nome: "Fábrica de Jogos ARCKHÉ"? "Choca & Cria"? Outro?
 - Quantos ovos físicos (cápsulas de plástico + QR impresso).
-- Domínio: `https://linnoff88-dev.github.io/arckhe-/` ou um subdomínio do ARCKHÉ AI.
+- Domínio: `https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/` ou um subdomínio do ARCKHÉ AI.
