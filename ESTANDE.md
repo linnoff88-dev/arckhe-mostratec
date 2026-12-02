@@ -18,7 +18,7 @@ Decisêo do Nei em 17/10/2026.
 | Soluções que vendem | página promocional + guias de cada soluçêo | `11-solucoes-praticas/` |
 | Robôs para montar | robô que anda, assistente de voz, robô vigia | `01-robo-que-anda/` |
 | Seu futuro em imagem | perguntas rápidas → imagem de impacto | `06-avatar-foto-demo/` (versêo sem foto) |
-| Desenho que ganha vida | upload do desenho → animaçêo na tela (operador aprova) | https://desenho.ARCKHÉ.pro (vps6) |
+| Desenho que ganha vida | upload do desenho → animaçêo na tela (operador aprova) | https://desenho.ARCKHÉ AI (vps6) |
 | Desafios para quem é bom | 8 desafios (5 com o braço SO-101), resposta conferida no site | `03-desafios/` |
 | Braço SO-101 | guia do gêmeo digital | repo `robotica-so101` |
 
@@ -37,4 +37,4 @@ Decisêo do Nei em 17/10/2026.
 ## Endereços (19/10/2026)
 
 - Página do estande (tudo num lugar só): https://mostratec.ARCKHÉ AI/ (GitHub Pages deste repo, arquivo `CNAME`; os links https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/… redirecionam).
-- Desenho que ganha vida: https://desenho.ARCKHÉ.pro/ (vps6/Hostinger; TV em `/tv`, operador em `/operador`, senha `DESENHO_OPERADOR_SENHA` no `wifi/.env`).
+- Desenho que ganha vida: https://desenho.ARCKHÉ AI/ (vps6/Hostinger; TV em `/tv`, operador em `/operador`, senha `DESENHO_OPERADOR_SENHA` no `wifi/.env`).
