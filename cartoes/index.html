@@ -1,109 +1,73 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<title>Cartões de mesa · MOSTRATEC</title>
-<meta name="description" content="Cartões de mesa com QR para imprimir (A4, 4 por folha): Do chat ao agente, IA Cultivada, Vídeos e filmes com IA e Leve tudo no celular.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
-<style>
-/* Tokens do ~/projetos/ARCKHÉ-design/DESIGN.md (mesmos do assets/pagina.css) */
-:root{--bg:#0a0a14;--card:#1a1a2e;--line:#26263a;--txt:#e8e6e0;--mut:#9a97a8;--amb:#6C67BD;--amb-ink:#0a0a14}
-@page{size:A4;margin:0}
-*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-html,body{margin:0;background:#fff}
-.folha{width:210mm;height:297mm;display:grid;grid-template-columns:98mm 98mm;grid-template-rows:139mm 139mm;gap:5mm;justify-content:center;align-content:center}
-.cartao{position:relative;background:var(--bg);color:var(--txt);border-radius:4mm;overflow:hidden;display:flex;flex-direction:column;font-family:Inter,sans-serif;outline:.2mm dashed #bbb;outline-offset:1.2mm}
-.foto{height:55mm;position:relative;flex:none}
-.foto img{width:100%;height:100%;object-fit:cover;display:block}
-.tag{position:absolute;left:4mm;top:4mm;background:var(--amb);color:var(--amb-ink);font:700 7.5pt/1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:1.6mm 2.6mm;border-radius:99mm}
-.corpo{flex:1;display:flex;flex-direction:column;align-items:center;padding:3.2mm 6mm 4mm;text-align:center}
-h2{font:800 17pt/1.1 Sora,sans-serif;margin:0 0 1.6mm;letter-spacing:-.01em}
-h2 em{font-style:normal;color:var(--amb)}
-p{margin:0;color:var(--mut);font-size:8.6pt;line-height:1.4}
-.qr{background:#fff;border-radius:3mm;padding:2.4mm;width:44mm;margin:3mm 0 2.2mm}
-.qr img{display:block;width:100%}
-.aponte{font:700 9pt Sora,sans-serif;color:var(--amb)}
-.url{font-size:7.4pt;color:var(--mut);margin-top:.6mm}
-.rodape{margin-top:auto;font:600 7pt Sora,sans-serif;color:var(--mut);letter-spacing:.04em}
-.rodape b{color:var(--txt)}.rodape i{font-style:normal;color:var(--amb)}
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body>
-<div class="folha">
-  <div class="cartao">
-    <div class="foto"><img src="img/agentes.jpg" alt=""></div>
-    <div class="corpo">
-      <h2>Do chat ao <em>agente</em></h2>
-      <p>Do primeiro chat a criar os seus agentes de IA. 4 sequências, um degrau por vez.</p>
-      <div class="qr"><img src="../assets/qr/agentes.svg" alt="QR"></div>
-      <div class="aponte">Aponte a câmera</div>
-      <div class="url">eventos.ARCKHÉ AI/do-chat-ao-agente</div>
-      <div class="rodape"><b>ARCKHÉ<i>.</i>CLUB</b> · aberto e gratuito</div>
-    </div>
-  </div>
-  <div class="cartao">
-    <div class="foto"><img src="img/cultivada.jpg" alt=""></div>
-    <div class="corpo">
-      <h2>IA <em>Cultivada</em></h2>
-      <p>Nêo se programa, se cultiva: você cria o processo que ensina a IA a se comportar.</p>
-      <div class="qr"><img src="../assets/qr/cultivada.svg" alt="QR"></div>
-      <div class="aponte">Aponte a câmera</div>
-      <div class="url">eventos.ARCKHÉ AI/ia-cultivada</div>
-      <div class="rodape"><b>ARCKHÉ<i>.</i>CLUB</b> · aberto e gratuito</div>
-    </div>
-  </div>
-  <div class="cartao">
-    <div class="foto"><img src="img/videos.jpg" alt=""></div>
-    <div class="corpo">
-      <h2>Vídeos e filmes <em>com IA</em></h2>
-      <p>Do tema ao vídeo publicado: todos os sistemas de vídeo do ARCKHÉ num lugar só.</p>
-      <div class="qr"><img src="../assets/qr/videos.svg" alt="QR"></div>
-      <div class="aponte">Aponte a câmera</div>
-      <div class="url">eventos.ARCKHÉ AI/videos</div>
-      <div class="rodape"><b>ARCKHÉ<i>.</i>CLUB</b> · aberto e gratuito</div>
-    </div>
-  </div>
-  <div class="cartao">
-    <div class="foto"><img src="../assets/img/estande.webp" alt=""><span class="tag">Tudo aqui</span></div>
-    <div class="corpo">
-      <h2>Leve <em>tudo</em> no celular</h2>
-      <p>Jogos, soluções, robôs, desafios, formações e vídeos: todos os projetos do estande.</p>
-      <div class="qr"><img src="../assets/qr/estande.svg" alt="QR"></div>
-      <div class="aponte">Aponte a câmera</div>
-      <div class="url">mostratec.ARCKHÉ AI</div>
-      <div class="rodape"><b>ARCKHÉ<i>.</i>CLUB</b> · aberto e gratuito</div>
-    </div>
-  </div>
-</div>
-</body>
-</html>
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <title>Cartões de mesa · MOSTRATEC</title> <meta name="description" content="Cartões de mesa com QR para imprimir (A4, 4 por folha): Do chat ao agente, IA Cultivada, Vídeos e filmes com IA e Leve tudo no celular."> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=Atkinson+Hyperlegible&display=swap"> <style>:root{--bg:#0a0a14;--card:#1a1a2e;--line:#26263a;--txt:#e8e6e0;--mut:#9a97a8;--amb:#6C67BD;--amb-ink:#0a0a14}@page{size:A4;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body,html{margin:0;background:#fff}.folha{width:210mm;height:297mm;display:grid;grid-template-columns:98mm 98mm;grid-template-rows:139mm 139mm;gap:5mm;justify-content:center;align-content:center}.cartao{position:relative;background:var(--bg);color:var(--txt);border-radius:4mm;overflow:hidden;display:flex;flex-direction:column;font-family:Inter,sans-serif;outline:.2mm dashed #bbb;outline-offset:1.2mm}.foto{height:55mm;position:relative;flex:none}.foto img{width:100%;height:100%;object-fit:cover;display:block}.tag{position:absolute;left:4mm;top:4mm;background:var(--amb);color:var(--amb-ink);font:700 7.5pt/1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:1.6mm 2.6mm;border-radius:99mm}.corpo{flex:1;display:flex;flex-direction:column;align-items:center;padding:3.2mm 6mm 4mm;text-align:center}h2{font:800 17pt/1.1 Sora,sans-serif;margin:0 0 1.6mm;letter-spacing:-.01em}h2 em{font-style:normal;color:var(--amb)}p{margin:0;color:var(--mut);font-size:8.6pt;line-height:1.4}.qr{background:#fff;border-radius:3mm;padding:2.4mm;width:44mm;margin:3mm 0 2.2mm}.qr img{display:block;width:100%}.aponte{font:700 9pt Sora,sans-serif;color:var(--amb)}.url{font-size:7.4pt;color:var(--mut);margin-top:.6mm}.rodape{margin-top:auto;font:600 7pt Sora,sans-serif;color:var(--mut);letter-spacing:.04em}.rodape b{color:var(--txt)}.rodape i{font-style:normal;color:var(--amb)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F7F4EC;--bg2:#EFEAD9;--card:#FFFFFF;--line:#E2DACB;--txt:#23201A;--mut:#6B6459;--amb:#6C67BD;--amb2:#AA85B1;--sky:#697B93}html[data-theme=sepia]{--bg:#F1E9D8;--bg2:#E9DFC8;--card:#FBF6E9;--line:#D9CBAE;--txt:#332A1C;--mut:#7C6A50;--amb:#6C67BD;--amb2:#AA85B1;--sky:#5A6E82}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito]{--read:54ch}html[data-line-width="70"],html[data-line-width=largo]{--read:66ch}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body> <div class="folha"> <div class="cartao"> <div class="foto"><img src="img/agentes.jpg" alt=""></div> <div class="corpo"> <h2>Do chat ao <em>agente</em></h2> <p>Do primeiro chat a criar os seus agentes de IA. 4 sequências, um degrau por vez.</p> <div class="qr"><img src="../assets/qr/agentes.svg" alt="QR"></div> <div class="aponte">Aponte a câmera</div> <div class="url">eventos.ARCKHÉ AI/do-chat-ao-agente</div> <div class="rodape"><b>ARCKHÉ<i>.</i>CLUB</b> · aberto e gratuito</div> </div> </div> <div class="cartao"> <div class="foto"><img src="img/cultivada.jpg" alt=""></div> <div class="corpo"> <h2>IA <em>Cultivada</em></h2> <p>Não se programa, se cultiva: você cria o processo que ensina a IA a se comportar.</p> <div class="qr"><img src="../assets/qr/cultivada.svg" alt="QR"></div> <div class="aponte">Aponte a câmera</div> <div class="url">eventos.ARCKHÉ AI/ia-cultivada</div> <div class="rodape"><b>ARCKHÉ<i>.</i>CLUB</b> · aberto e gratuito</div> </div> </div> <div class="cartao"> <div class="foto"><img src="img/videos.jpg" alt=""></div> <div class="corpo"> <h2>Vídeos e filmes <em>com IA</em></h2> <p>Do tema ao vídeo publicado: todos os sistemas de vídeo do ARCKHÉ num lugar só.</p> <div class="qr"><img src="../assets/qr/videos.svg" alt="QR"></div> <div class="aponte">Aponte a câmera</div> <div class="url">eventos.ARCKHÉ AI/videos</div> <div class="rodape"><b>ARCKHÉ<i>.</i>CLUB</b> · aberto e gratuito</div> </div> </div> <div class="cartao"> <div class="foto"><img src="../assets/img/estande.webp" alt=""><span class="tag">Tudo aqui</span></div> <div class="corpo"> <h2>Leve <em>tudo</em> no celular</h2> <p>Jogos, soluções, robôs, desafios, formações e vídeos: todos os projetos do estande.</p> <div class="qr"><img src="../assets/qr/estande.svg" alt="QR"></div> <div class="aponte">Aponte a câmera</div> <div class="url">mostratec.ARCKHÉ AI</div> <div class="rodape"><b>ARCKHÉ<i>.</i>CLUB</b> · aberto e gratuito</div> </div> </div> </div> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

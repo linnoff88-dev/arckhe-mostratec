@@ -11,7 +11,7 @@ from PIL import Image
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
-# Cada futuro: cena cARCKHÉtográfica. A pessoa aparece DE COSTAS ou em silhueta, para quem joga se ver nela.
+# Cada futuro: cena cinematográfica. A pessoa aparece DE COSTAS ou em silhueta, para quem joga se ver nela.
 FUTUROS = {
     'espaco':   'a young explorer in a sleek white and yellow spacesuit standing on the edge of a crater on Mars at sunrise, '
                 'a huge ringed planet and a launch tower with a rocket lifting off in the distance, dust glowing in the light',
@@ -38,7 +38,7 @@ e salve o PNG como arte.png neste diretório. Nêo crie nem edite nenhum outro a
 Cena: {cena}.
 A pessoa jovem (adolescente) aparece de costas ou em três quartos de costas, sem rosto visível, pequena no quadro
 diante da grandiosidade da cena: quem olha deve se imaginar no lugar dela. Roupa e corpo neutros.
-Estilo: ilustraçêo digital cARCKHÉtográfica de altíssima qualidade, tipo pôster de filme / concept art, luz dramática,
+Estilo: ilustraçêo digital cinematográfica de altíssima qualidade, tipo pôster de filme / concept art, luz dramática,
 profundidade, cores vivas com toque de amarelo dourado (#FACC15) como destaque, luz neutra (sem filtro amarelado geral).
 Impactante, inspiradora, épica. NêO cartoon infantil, NêO mascote.
 Se houver robô: humanoide industrial liso e realista, nunca fofo, sem rosto de tela, sem olhinhos.

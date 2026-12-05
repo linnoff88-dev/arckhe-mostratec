@@ -1,143 +1,38 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Descasca a Batata — Fábrica de Jogos ARCKHÉ</title>
-<style>
-  :root { --amarelo:#6C67BD; --preto:#0a0a14; --texto:#f5f5f5 }
-  /* a página rola (para mostrar o painel ARCKHÉ AI embaixo), mas o canvas fica fixo e trava o gesto de arrastar */
-  html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
-  html,body { margin:0; background:var(--preto); color:var(--texto);
-              touch-action:pan-y; user-select:none; -webkit-user-select:none; font-family:system-ui,-apple-system,"Segoe UI",sans-serif }
-  #c { display:block; position:fixed; inset:0; width:100vw; height:100vh; touch-action:none }
-  /* barra do topo: moedas, nível + XP, contador e som */
-  #hud { position:fixed; top:8px; left:10px; right:10px; display:flex; align-items:center; justify-content:space-between; gap:8px;
-         font-weight:800; font-size:clamp(14px,2.4vw,22px); text-shadow:0 2px 4px #000; pointer-events:none }
-  #hud .bloco { background:#000a; border:2px solid #0a0a14; border-radius:12px; padding:5px 10px; white-space:nowrap }
-  #nivel-box { flex:1; max-width:340px; text-align:center }
-  #xp { height:9px; background:#333; border-radius:6px; overflow:hidden; margin-top:3px; border:1px solid #000 }
-  #xp i { display:block; height:100%; width:0; background:linear-gradient(90deg,#22c55e,#6C67BD); transition:width .3s }
-  #b-som { pointer-events:auto; cursor:pointer; background:#000a; border:2px solid #0a0a14; border-radius:12px; font-size:inherit; padding:4px 8px; color:#fff }
-  /* cartêo da missêo (cliente/pedido) */
-  #missao { position:fixed; top:clamp(52px,8vh,64px); left:50%; transform:translateX(-50%); width:min(560px,calc(100% - 20px));
-            background:#fffbea; color:#0a0a14; border:3px solid #0a0a14; border-radius:14px; padding:6px 10px; box-sizing:border-box;
-            display:flex; align-items:center; gap:10px; font-weight:700; font-size:clamp(13px,2.1vw,17px); box-shadow:0 4px 0 #000; pointer-events:none }
-  #missao .rosto { font-size:clamp(24px,4vw,34px) }
-  #missao .txt { flex:1; line-height:1.2 }
-  #missao .barra { height:6px; background:#e7dcb5; border-radius:4px; overflow:hidden; margin-top:4px }
-  #missao .barra i { display:block; height:100%; width:100%; background:#f97316 }
-  #missao .prog { font-size:clamp(16px,2.6vw,22px); font-weight:900; white-space:nowrap }
-  #missao.pop { animation:pop .5s }
-  @keyframes pop { 0%{transform:translateX(-50%) scale(1)} 40%{transform:translateX(-50%) scale(1.12)} 100%{transform:translateX(-50%) scale(1)} }
-  /* loja embaixo */
-  #loja { position:fixed; left:8px; right:8px; bottom:62px; display:flex; gap:8px; justify-content:center }
-  .btn { background:var(--amarelo); color:#0a0a14; border:0; border-radius:12px; font-weight:800;
-         padding:12px 16px; font-size:clamp(13px,2vw,17px); cursor:pointer; box-shadow:0 4px 0 #6C67BD }
-  .btn:disabled { background:#555; color:#bbb; box-shadow:none }
-  .btn.sec { background:#1f2937; color:#fff; box-shadow:0 4px 0 #000 }
-  #loja .btn { flex:1; max-width:190px; padding:8px 4px; font-size:clamp(11px,1.8vw,15px); line-height:1.15 }
-  #loja .btn b { display:block; font-size:clamp(17px,2.8vw,24px) }
-  #tela { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(12,12,16,.88); z-index:5 }
-  #tela .caixa { max-width:560px; width:calc(100% - 32px); max-height:calc(100% - 32px); overflow:auto; box-sizing:border-box;
-                 text-align:center; padding:22px; border:1px solid #333; border-radius:16px; background:#14141f }
-  #tela h1 { margin:.2em 0; font-size:clamp(28px,6vw,46px); color:var(--amarelo) }
-  #tela p { line-height:1.45; color:#d4d4d8 }
-  #tela .linha { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px }
-  #aviso { position:fixed; left:50%; top:30%; transform:translate(-50%,-50%); background:#000c; padding:10px 18px; border-radius:14px;
-           border:3px solid var(--amarelo); font-weight:900; pointer-events:none; opacity:0; transition:opacity .3s; text-align:center;
-           font-size:clamp(18px,3.6vw,30px); z-index:4; max-width:90vw }
-  #rodape { position:fixed; left:0; right:0; bottom:47px; text-align:center; font-size:10px; color:#666; pointer-events:none }
-  /* ---------- painel ARCKHÉ AI embaixo do jogo (deslize a tela para cima) ---------- */
-  #rolagem { position:relative; z-index:4; pointer-events:none }
-  #espaco { height:calc(100vh - 46px); height:calc(100dvh - 46px) }
-  #painel { pointer-events:auto; background:var(--preto); touch-action:pan-y; text-align:center; padding-bottom:28px }
-  #puxador { display:block; width:100%; height:46px; border:0; background:var(--amarelo); color:#0a0a14; cursor:pointer;
-             font:800 clamp(14px,3.8vw,18px)/46px Sora,system-ui,sans-serif; box-shadow:0 -4px 14px #0008 }
-  #painel .faixa-g { background:var(--amarelo); color:#0a0a14; font:800 clamp(24px,7vw,44px)/1.15 Sora,system-ui,sans-serif;
-                     padding:22px 16px 26px; border-top:4px solid var(--preto) }
-  #painel .faixa-g b { display:inline-block; background:var(--preto); color:var(--amarelo); padding:2px 14px; border-radius:10px; margin-top:8px }
-  #painel .qr-g { display:inline-block; background:#fff; color:#111; border-radius:16px; padding:14px 14px 10px; margin:22px 16px 10px }
-  #painel .qr-g svg { width:min(64vw,260px); height:auto; display:block }
-  #painel .qr-g p { margin:8px 0 0; font-weight:800 }
-  #painel .acoes-p { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:12px 16px }
-  #painel .txt-p { color:#d4d4d8; max-width:520px; margin:10px auto 0; padding:0 16px; line-height:1.5 }
-  #painel a { color:var(--amarelo) }
-  .hidden { display:none !important }
-  pre { text-align:left; background:#0b0b0f; padding:10px; border-radius:10px; overflow:auto; max-height:40vh; font-size:12px; white-space:pre-wrap }
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body>
-<canvas id="c"></canvas>
-<div id="hud">
-  <span class="bloco" id="hud-moedas">🪙 0</span>
-  <div class="bloco" id="nivel-box"><span id="hud-nivel">Nível 1</span><div id="xp"><i id="xp-barra"></i></div></div>
-  <span class="bloco" id="hud-total">🥔 0</span>
-  <button id="b-som" title="Som (M)">🔊</button>
-</div>
-<div id="missao" class="hidden"><span class="rosto" id="m-rosto">👩‍🍳</span>
-  <div class="txt"><div id="m-texto">...</div><div class="barra"><i id="m-tempo"></i></div></div>
-  <span class="prog" id="m-prog">0/3</span></div>
-<div id="aviso"></div>
-<div id="loja" class="hidden">
-  <button class="btn" id="b-ferramenta"></button>
-  <button class="btn" id="b-raio"></button>
-  <button class="btn" id="b-vel"></button>
-  <button class="btn" id="b-valor"></button>
-</div>
-<div id="rodape">Fábrica de Jogos ARCKHÉ · v0.2.0</div>
-<div id="rolagem">
-  <div id="espaco"></div>
-  <div id="painel">
-    <button id="puxador">⬆ ARCKHÉ AI · Jogue no seu celular</button>
-    <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>ARCKHÉ AI</b></div>
-    <div class="qr-g"><div id="qr-painel"></div><p>📱 Jogue no seu celular</p></div>
-    <div class="acoes-p">
-      <button class="btn" id="p-baixar">⬇ Baixar o jogo</button>
-      <button class="btn" id="p-voltar">⬆ Voltar ao jogo</button>
-    </div>
-    <p class="txt-p">Baixe o jogo, abra num editor de texto e mude o <b>CONFIG</b>. Depois peça para uma IA criar legumes, ferramentas e pedidos de clientes novos.
-      Mais jogos na <a href="../../">Fábrica de Jogos ARCKHÉ</a> · cursos grátis em <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a></p>
-  </div>
-</div>
-<!-- QR code com o endereço do jogo (vem do arquivo qr-jogo.svg; fica aqui dentro para funcionar sem internet) -->
-<template id="tpl-qr"><svg version="1.1" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM12,2H13V3H12zM14,2H15V3H14zM15,2H16V3H15zM16,2H17V3H16zM17,2H18V3H17zM21,2H22V3H21zM22,2H23V3H22zM25,2H26V3H25zM30,2H31V3H30zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM35,2H36V3H35zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM2,3H3V4H2zM8,3H9V4H8zM11,3H12V4H11zM12,3H13V4H12zM14,3H15V4H14zM16,3H17V4H16zM17,3H18V4H17zM18,3H19V4H18zM22,3H23V4H22zM23,3H24V4H23zM27,3H28V4H27zM29,3H30V4H29zM32,3H33V4H32zM38,3H39V4H38zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM11,4H12V5H11zM13,4H14V5H13zM14,4H15V5H14zM15,4H16V5H15zM16,4H17V5H16zM18,4H19V5H18zM20,4H21V5H20zM23,4H24V5H23zM24,4H25V5H24zM25,4H26V5H25zM26,4H27V5H26zM28,4H29V5H28zM32,4H33V5H32zM34,4H35V5H34zM35,4H36V5H35zM36,4H37V5H36zM38,4H39V5H38zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM11,5H12V6H11zM13,5H14V6H13zM14,5H15V6H14zM19,5H20V6H19zM22,5H23V6H22zM24,5H25V6H24zM26,5H27V6H26zM27,5H28V6H27zM30,5H31V6H30zM32,5H33V6H32zM34,5H35V6H34zM35,5H36V6H35zM36,5H37V6H36zM38,5H39V6H38zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM11,6H12V7H11zM13,6H14V7H13zM15,6H16V7H15zM20,6H21V7H20zM21,6H22V7H21zM22,6H23V7H22zM23,6H24V7H23zM25,6H26V7H25zM27,6H28V7H27zM30,6H31V7H30zM32,6H33V7H32zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM38,6H39V7H38zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM12,7H13V8H12zM14,7H15V8H14zM16,7H17V8H16zM18,7H19V8H18zM22,7H23V8H22zM23,7H24V8H23zM26,7H27V8H26zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM32,7H33V8H32zM38,7H39V8H38zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM30,8H31V9H30zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM35,8H36V9H35zM36,8H37V9H36zM37,8H38V9H37zM38,8H39V9H38zM10,9H11V10H10zM12,9H13V10H12zM17,9H18V10H17zM18,9H19V10H18zM20,9H21V10H20zM23,9H24V10H23zM24,9H25V10H24zM25,9H26V10H25zM28,9H29V10H28zM29,9H30V10H29zM30,9H31V10H30zM2,10H3V11H2zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM7,10H8V11H7zM8,10H9V11H8zM14,10H15V11H14zM15,10H16V11H15zM17,10H18V11H17zM19,10H20V11H19zM24,10H25V11H24zM25,10H26V11H25zM26,10H27V11H26zM27,10H28V11H27zM28,10H29V11H28zM29,10H30V11H29zM32,10H33V11H32zM33,10H34V11H33zM34,10H35V11H34zM35,10H36V11H35zM36,10H37V11H36zM2,11H3V12H2zM4,11H5V12H4zM5,11H6V12H5zM6,11H7V12H6zM10,11H11V12H10zM13,11H14V12H13zM14,11H15V12H14zM17,11H18V12H17zM18,11H19V12H18zM20,11H21V12H20zM21,11H22V12H21zM22,11H23V12H22zM24,11H25V12H24zM25,11H26V12H25zM27,11H28V12H27zM30,11H31V12H30zM33,11H34V12H33zM35,11H36V12H35zM36,11H37V12H36zM37,11H38V12H37zM2,12H3V13H2zM4,12H5V13H4zM8,12H9V13H8zM9,12H10V13H9zM14,12H15V13H14zM24,12H25V13H24zM27,12H28V13H27zM28,12H29V13H28zM29,12H30V13H29zM30,12H31V13H30zM33,12H34V13H33zM37,12H38V13H37zM38,12H39V13H38zM2,13H3V14H2zM5,13H6V14H5zM9,13H10V14H9zM10,13H11V14H10zM11,13H12V14H11zM13,13H14V14H13zM15,13H16V14H15zM16,13H17V14H16zM18,13H19V14H18zM21,13H22V14H21zM23,13H24V14H23zM24,13H25V14H24zM25,13H26V14H25zM26,13H27V14H26zM30,13H31V14H30zM31,13H32V14H31zM32,13H33V14H32zM33,13H34V14H33zM34,13H35V14H34zM38,13H39V14H38zM2,14H3V15H2zM7,14H8V15H7zM8,14H9V15H8zM9,14H10V15H9zM10,14H11V15H10zM13,14H14V15H13zM14,14H15V15H14zM15,14H16V15H15zM16,14H17V15H16zM19,14H20V15H19zM26,14H27V15H26zM27,14H28V15H27zM28,14H29V15H28zM31,14H32V15H31zM32,14H33V15H32zM34,14H35V15H34zM35,14H36V15H35zM36,14H37V15H36zM37,14H38V15H37zM38,14H39V15H38zM2,15H3V16H2zM3,15H4V16H3zM6,15H7V16H6zM9,15H10V16H9zM12,15H13V16H12zM14,15H15V16H14zM15,15H16V16H15zM16,15H17V16H16zM18,15H19V16H18zM20,15H21V16H20zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM25,15H26V16H25zM26,15H27V16H26zM30,15H31V16H30zM33,15H34V16H33zM2,16H3V17H2zM3,16H4V17H3zM4,16H5V17H4zM5,16H6V17H5zM6,16H7V17H6zM8,16H9V17H8zM9,16H10V17H9zM10,16H11V17H10zM13,16H14V17H13zM14,16H15V17H14zM15,16H16V17H15zM17,16H18V17H17zM20,16H21V17H20zM26,16H27V17H26zM27,16H28V17H27zM28,16H29V17H28zM29,16H30V17H29zM33,16H34V17H33zM34,16H35V17H34zM35,16H36V17H35zM37,16H38V17H37zM38,16H39V17H38zM3,17H4V18H3zM5,17H6V18H5zM6,17H7V18H6zM7,17H8V18H7zM9,17H10V18H9zM12,17H13V18H12zM14,17H15V18H14zM15,17H16V18H15zM16,17H17V18H16zM18,17H19V18H18zM21,17H22V18H21zM23,17H24V18H23zM24,17H25V18H24zM25,17H26V18H25zM26,17H27V18H26zM28,17H29V18H28zM29,17H30V18H29zM30,17H31V18H30zM33,17H34V18H33zM34,17H35V18H34zM5,18H6V19H5zM7,18H8V19H7zM8,18H9V19H8zM9,18H10V19H9zM10,18H11V19H10zM12,18H13V19H12zM15,18H16V19H15zM16,18H17V19H16zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM24,18H25V19H24zM27,18H28V19H27zM28,18H29V19H28zM29,18H30V19H29zM31,18H32V19H31zM32,18H33V19H32zM34,18H35V19H34zM36,18H37V19H36zM38,18H39V19H38zM3,19H4V20H3zM5,19H6V20H5zM7,19H8V20H7zM11,19H12V20H11zM12,19H13V20H12zM13,19H14V20H13zM15,19H16V20H15zM16,19H17V20H16zM17,19H18V20H17zM21,19H22V20H21zM22,19H23V20H22zM25,19H26V20H25zM35,19H36V20H35zM37,19H38V20H37zM4,20H5V21H4zM5,20H6V21H5zM6,20H7V21H6zM7,20H8V21H7zM8,20H9V21H8zM12,20H13V21H12zM16,20H17V21H16zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM22,20H23V21H22zM24,20H25V21H24zM27,20H28V21H27zM28,20H29V21H28zM29,20H30V21H29zM30,20H31V21H30zM31,20H32V21H31zM33,20H34V21H33zM36,20H37V21H36zM37,20H38V21H37zM38,20H39V21H38zM2,21H3V22H2zM4,21H5V22H4zM10,21H11V22H10zM13,21H14V22H13zM14,21H15V22H14zM16,21H17V22H16zM17,21H18V22H17zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM28,21H29V22H28zM33,21H34V22H33zM38,21H39V22H38zM5,22H6V23H5zM6,22H7V23H6zM8,22H9V23H8zM9,22H10V23H9zM10,22H11V23H10zM11,22H12V23H11zM13,22H14V23H13zM14,22H15V23H14zM16,22H17V23H16zM17,22H18V23H17zM19,22H20V23H19zM20,22H21V23H20zM21,22H22V23H21zM22,22H23V23H22zM24,22H25V23H24zM26,22H27V23H26zM27,22H28V23H27zM28,22H29V23H28zM29,22H30V23H29zM30,22H31V23H30zM31,22H32V23H31zM32,22H33V23H32zM34,22H35V23H34zM35,22H36V23H35zM36,22H37V23H36zM2,23H3V24H2zM3,23H4V24H3zM4,23H5V24H4zM6,23H7V24H6zM7,23H8V24H7zM10,23H11V24H10zM18,23H19V24H18zM20,23H21V24H20zM21,23H22V24H21zM22,23H23V24H22zM23,23H24V24H23zM25,23H26V24H25zM27,23H28V24H27zM30,23H31V24H30zM35,23H36V24H35zM37,23H38V24H37zM2,24H3V25H2zM4,24H5V25H4zM5,24H6V25H5zM7,24H8V25H7zM8,24H9V25H8zM12,24H13V25H12zM16,24H17V25H16zM17,24H18V25H17zM18,24H19V25H18zM27,24H28V25H27zM28,24H29V25H28zM29,24H30V25H29zM30,24H31V25H30zM31,24H32V25H31zM33,24H34V25H33zM34,24H35V25H34zM35,24H36V25H35zM37,24H38V25H37zM38,24H39V25H38zM4,25H5V26H4zM5,25H6V26H5zM7,25H8V26H7zM9,25H10V26H9zM11,25H12V26H11zM12,25H13V26H12zM17,25H18V26H17zM18,25H19V26H18zM20,25H21V26H20zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM28,25H29V26H28zM29,25H30V26H29zM31,25H32V26H31zM33,25H34V26H33zM34,25H35V26H34zM2,26H3V27H2zM3,26H4V27H3zM4,26H5V27H4zM8,26H9V27H8zM9,26H10V27H9zM10,26H11V27H10zM12,26H13V27H12zM13,26H14V27H13zM15,26H16V27H15zM19,26H20V27H19zM24,26H25V27H24zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM31,26H32V27H31zM32,26H33V27H32zM34,26H35V27H34zM36,26H37V27H36zM38,26H39V27H38zM2,27H3V28H2zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM10,27H11V28H10zM12,27H13V28H12zM15,27H16V28H15zM17,27H18V28H17zM18,27H19V28H18zM19,27H20V28H19zM20,27H21V28H20zM21,27H22V28H21zM25,27H26V28H25zM27,27H28V28H27zM28,27H29V28H28zM30,27H31V28H30zM33,27H34V28H33zM35,27H36V28H35zM2,28H3V29H2zM6,28H7V29H6zM8,28H9V29H8zM9,28H10V29H9zM12,28H13V29H12zM13,28H14V29H13zM14,28H15V29H14zM15,28H16V29H15zM16,28H17V29H16zM19,28H20V29H19zM22,28H23V29H22zM23,28H24V29H23zM24,28H25V29H24zM26,28H27V29H26zM29,28H30V29H29zM30,28H31V29H30zM31,28H32V29H31zM32,28H33V29H32zM37,28H38V29H37zM38,28H39V29H38zM2,29H3V30H2zM6,29H7V30H6zM9,29H10V30H9zM11,29H12V30H11zM15,29H16V30H15zM16,29H17V30H16zM18,29H19V30H18zM23,29H24V30H23zM24,29H25V30H24zM28,29H29V30H28zM30,29H31V30H30zM31,29H32V30H31zM32,29H33V30H32zM33,29H34V30H33zM35,29H36V30H35zM37,29H38V30H37zM38,29H39V30H38zM2,30H3V31H2zM8,30H9V31H8zM9,30H10V31H9zM13,30H14V31H13zM14,30H15V31H14zM15,30H16V31H15zM16,30H17V31H16zM19,30H20V31H19zM20,30H21V31H20zM22,30H23V31H22zM24,30H25V31H24zM27,30H28V31H27zM28,30H29V31H28zM30,30H31V31H30zM31,30H32V31H31zM32,30H33V31H32zM33,30H34V31H33zM34,30H35V31H34zM35,30H36V31H35zM36,30H37V31H36zM38,30H39V31H38zM10,31H11V32H10zM12,31H13V32H12zM16,31H17V32H16zM21,31H22V32H21zM22,31H23V32H22zM23,31H24V32H23zM25,31H26V32H25zM28,31H29V32H28zM29,31H30V32H29zM30,31H31V32H30zM34,31H35V32H34zM35,31H36V32H35zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM7,32H8V33H7zM8,32H9V33H8zM12,32H13V33H12zM13,32H14V33H13zM14,32H15V33H14zM16,32H17V33H16zM17,32H18V33H17zM20,32H21V33H20zM22,32H23V33H22zM23,32H24V33H23zM26,32H27V33H26zM27,32H28V33H27zM30,32H31V33H30zM32,32H33V33H32zM34,32H35V33H34zM36,32H37V33H36zM37,32H38V33H37zM38,32H39V33H38zM2,33H3V34H2zM8,33H9V34H8zM10,33H11V34H10zM12,33H13V34H12zM13,33H14V34H13zM16,33H17V34H16zM17,33H18V34H17zM21,33H22V34H21zM23,33H24V34H23zM24,33H25V34H24zM26,33H27V34H26zM28,33H29V34H28zM30,33H31V34H30zM34,33H35V34H34zM35,33H36V34H35zM37,33H38V34H37zM38,33H39V34H38zM2,34H3V35H2zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM8,34H9V35H8zM10,34H11V35H10zM11,34H12V35H11zM12,34H13V35H12zM13,34H14V35H13zM14,34H15V35H14zM15,34H16V35H15zM17,34H18V35H17zM19,34H20V35H19zM20,34H21V35H20zM25,34H26V35H25zM26,34H27V35H26zM27,34H28V35H27zM29,34H30V35H29zM30,34H31V35H30zM31,34H32V35H31zM32,34H33V35H32zM33,34H34V35H33zM34,34H35V35H34zM36,34H37V35H36zM38,34H39V35H38zM2,35H3V36H2zM4,35H5V36H4zM5,35H6V36H5zM6,35H7V36H6zM8,35H9V36H8zM10,35H11V36H10zM11,35H12V36H11zM12,35H13V36H12zM13,35H14V36H13zM14,35H15V36H14zM15,35H16V36H15zM17,35H18V36H17zM20,35H21V36H20zM21,35H22V36H21zM22,35H23V36H22zM25,35H26V36H25zM31,35H32V36H31zM32,35H33V36H32zM34,35H35V36H34zM36,35H37V36H36zM37,35H38V36H37zM38,35H39V36H38zM2,36H3V37H2zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM8,36H9V37H8zM10,36H11V37H10zM17,36H18V37H17zM18,36H19V37H18zM20,36H21V37H20zM22,36H23V37H22zM24,36H25V37H24zM28,36H29V37H28zM30,36H31V37H30zM37,36H38V37H37zM38,36H39V37H38zM2,37H3V38H2zM8,37H9V38H8zM11,37H12V38H11zM14,37H15V38H14zM15,37H16V38H15zM16,37H17V38H16zM18,37H19V38H18zM22,37H23V38H22zM23,37H24V38H23zM24,37H25V38H24zM25,37H26V38H25zM29,37H30V38H29zM30,37H31V38H30zM31,37H32V38H31zM32,37H33V38H32zM34,37H35V38H34zM38,37H39V38H38zM2,38H3V39H2zM3,38H4V39H3zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM7,38H8V39H7zM8,38H9V39H8zM10,38H11V39H10zM11,38H12V39H11zM12,38H13V39H12zM13,38H14V39H13zM18,38H19V39H18zM19,38H20V39H19zM20,38H21V39H20zM21,38H22V39H21zM22,38H23V39H22zM24,38H25V39H24zM25,38H26V39H25zM26,38H27V39H26zM27,38H28V39H27zM28,38H29V39H28zM31,38H32V39H31zM34,38H35V39H34zM35,38H36V39H35zM36,38H37V39H36zM37,38H38V39H37zM38,38H39V39H38z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none" /></svg></template>
-<div id="tela"><div class="caixa" id="tela-conteudo"></div></div>
-
-<script>
-/* =====================================================================
-   DESCASCA A BATATA — Fábrica de Jogos ARCKHÉ (versêo 0.2.0)
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"> <title>Descasca a Batata — Fábrica de Jogos ARCKHÉ</title> <style>:root{--amarelo:#6C67BD;--preto:#0a0a14;--texto:#f5f5f5}html{overflow-x:hidden;overflow-y:auto;overscroll-behavior:none}body,html{margin:0;background:var(--preto);color:var(--texto);touch-action:pan-y;user-select:none;-webkit-user-select:none;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}#c{display:block;position:fixed;inset:0;width:100vw;height:100vh;touch-action:none}#hud{position:fixed;top:8px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:clamp(14px,2.4vw,22px);text-shadow:0 2px 4px #000;pointer-events:none}#hud .bloco{background:#000a;border:2px solid #0a0a14;border-radius:12px;padding:5px 10px;white-space:nowrap}#nivel-box{flex:1;max-width:340px;text-align:center}#xp{height:9px;background:#333;border-radius:6px;overflow:hidden;margin-top:3px;border:1px solid #000}#xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#6c67bd);transition:width .3s}#b-som{pointer-events:auto;cursor:pointer;background:#000a;border:2px solid #0a0a14;border-radius:12px;font-size:inherit;padding:4px 8px;color:#fff}#missao{position:fixed;top:clamp(52px,8vh,64px);left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 20px));background:#fffbea;color:#0a0a14;border:3px solid #0a0a14;border-radius:14px;padding:6px 10px;box-sizing:border-box;display:flex;align-items:center;gap:10px;font-weight:700;font-size:clamp(13px,2.1vw,17px);box-shadow:0 4px 0 #000;pointer-events:none}#missao .rosto{font-size:clamp(24px,4vw,34px)}#missao .txt{flex:1;line-height:1.2}#missao .barra{height:6px;background:#e7dcb5;border-radius:4px;overflow:hidden;margin-top:4px}#missao .barra i{display:block;height:100%;width:100%;background:#f97316}#missao .prog{font-size:clamp(16px,2.6vw,22px);font-weight:900;white-space:nowrap}#missao.pop{animation:pop .5s}@keyframes pop{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.12)}100%{transform:translateX(-50%) scale(1)}}#loja{position:fixed;left:8px;right:8px;bottom:62px;display:flex;gap:8px;justify-content:center}.btn{background:var(--amarelo);color:#0a0a14;border:0;border-radius:12px;font-weight:800;padding:12px 16px;font-size:clamp(13px,2vw,17px);cursor:pointer;box-shadow:0 4px 0 #6c67bd}.btn:disabled{background:#555;color:#bbb;box-shadow:none}.btn.sec{background:#1f2937;color:#fff;box-shadow:0 4px 0 #000}#loja .btn{flex:1;max-width:190px;padding:8px 4px;font-size:clamp(11px,1.8vw,15px);line-height:1.15}#loja .btn b{display:block;font-size:clamp(17px,2.8vw,24px)}#tela{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(12,12,16,.88);z-index:5}#tela .caixa{max-width:560px;width:calc(100% - 32px);max-height:calc(100% - 32px);overflow:auto;box-sizing:border-box;text-align:center;padding:22px;border:1px solid #333;border-radius:16px;background:#14141f}#tela h1{margin:.2em 0;font-size:clamp(28px,6vw,46px);color:var(--amarelo)}#tela p{line-height:1.45;color:#d4d4d8}#tela .linha{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}#aviso{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);background:#000c;padding:10px 18px;border-radius:14px;border:3px solid var(--amarelo);font-weight:900;pointer-events:none;opacity:0;transition:opacity .3s;text-align:center;font-size:clamp(18px,3.6vw,30px);z-index:4;max-width:90vw}#rodape{position:fixed;left:0;right:0;bottom:47px;text-align:center;font-size:10px;color:#666;pointer-events:none}#rolagem{position:relative;z-index:4;pointer-events:none}#espaco{height:calc(100vh - 46px);height:calc(100dvh - 46px)}#painel{pointer-events:auto;background:var(--preto);touch-action:pan-y;text-align:center;padding-bottom:28px}#puxador{display:block;width:100%;height:46px;border:0;background:var(--amarelo);color:#0a0a14;cursor:pointer;font:800 clamp(14px,3.8vw,18px)/46px Sora,system-ui,sans-serif;box-shadow:0 -4px 14px #0008}#painel .faixa-g{background:var(--amarelo);color:#0a0a14;font:800 clamp(24px,7vw,44px)/1.15 Sora,system-ui,sans-serif;padding:22px 16px 26px;border-top:4px solid var(--preto)}#painel .faixa-g b{display:inline-block;background:var(--preto);color:var(--amarelo);padding:2px 14px;border-radius:10px;margin-top:8px}#painel .qr-g{display:inline-block;background:#fff;color:#111;border-radius:16px;padding:14px 14px 10px;margin:22px 16px 10px}#painel .qr-g svg{width:min(64vw,260px);height:auto;display:block}#painel .qr-g p{margin:8px 0 0;font-weight:800}#painel .acoes-p{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 16px}#painel .txt-p{color:#d4d4d8;max-width:520px;margin:10px auto 0;padding:0 16px;line-height:1.5}#painel a{color:var(--amarelo)}.hidden{display:none!important}pre{text-align:left;background:#0b0b0f;padding:10px;border-radius:10px;overflow:auto;max-height:40vh;font-size:12px;white-space:pre-wrap}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <canvas id="c"></canvas> <div id="hud"> <span class="bloco" id="hud-moedas">🪙 0</span> <div class="bloco" id="nivel-box"><span id="hud-nivel">Nível 1</span><div id="xp"><i id="xp-barra"></i></div></div> <span class="bloco" id="hud-total">🥔 0</span> <button id="b-som" title="Som (M)">🔊</button> </div> <div id="missao" class="hidden"><span class="rosto" id="m-rosto">👩‍🍳</span> <div class="txt"><div id="m-texto">...</div><div class="barra"><i id="m-tempo"></i></div></div> <span class="prog" id="m-prog">0/3</span></div> <div id="aviso"></div> <div id="loja" class="hidden"> <button class="btn" id="b-ferramenta"></button> <button class="btn" id="b-raio"></button> <button class="btn" id="b-vel"></button> <button class="btn" id="b-valor"></button> </div> <div id="rodape">Fábrica de Jogos ARCKHÉ · v0.2.0</div> <div id="rolagem"> <div id="espaco"></div> <div id="painel"> <button id="puxador">⬆ ARCKHÉ AI · Jogue no seu celular</button> <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>Arckhé</b></div> <div class="qr-g"><div id="qr-painel"></div><p>📱 Jogue no seu celular</p></div> <div class="acoes-p"> <button class="btn" id="p-baixar">⬇ Baixar o jogo</button> <button class="btn" id="p-voltar">⬆ Voltar ao jogo</button> </div> <p class="txt-p">Baixe o jogo, abra num editor de texto e mude o <b>CONFIG</b>. Depois peça para uma IA criar legumes, ferramentas e pedidos de clientes novos. Mais jogos na <a href="../../">Fábrica de Jogos ARCKHÉ</a> · cursos grátis em <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a></p> </div> </div> <template id="tpl-qr"><svg version="1.1" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM12,2H13V3H12zM14,2H15V3H14zM15,2H16V3H15zM16,2H17V3H16zM17,2H18V3H17zM21,2H22V3H21zM22,2H23V3H22zM25,2H26V3H25zM30,2H31V3H30zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM35,2H36V3H35zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM2,3H3V4H2zM8,3H9V4H8zM11,3H12V4H11zM12,3H13V4H12zM14,3H15V4H14zM16,3H17V4H16zM17,3H18V4H17zM18,3H19V4H18zM22,3H23V4H22zM23,3H24V4H23zM27,3H28V4H27zM29,3H30V4H29zM32,3H33V4H32zM38,3H39V4H38zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM11,4H12V5H11zM13,4H14V5H13zM14,4H15V5H14zM15,4H16V5H15zM16,4H17V5H16zM18,4H19V5H18zM20,4H21V5H20zM23,4H24V5H23zM24,4H25V5H24zM25,4H26V5H25zM26,4H27V5H26zM28,4H29V5H28zM32,4H33V5H32zM34,4H35V5H34zM35,4H36V5H35zM36,4H37V5H36zM38,4H39V5H38zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM11,5H12V6H11zM13,5H14V6H13zM14,5H15V6H14zM19,5H20V6H19zM22,5H23V6H22zM24,5H25V6H24zM26,5H27V6H26zM27,5H28V6H27zM30,5H31V6H30zM32,5H33V6H32zM34,5H35V6H34zM35,5H36V6H35zM36,5H37V6H36zM38,5H39V6H38zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM11,6H12V7H11zM13,6H14V7H13zM15,6H16V7H15zM20,6H21V7H20zM21,6H22V7H21zM22,6H23V7H22zM23,6H24V7H23zM25,6H26V7H25zM27,6H28V7H27zM30,6H31V7H30zM32,6H33V7H32zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM38,6H39V7H38zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM12,7H13V8H12zM14,7H15V8H14zM16,7H17V8H16zM18,7H19V8H18zM22,7H23V8H22zM23,7H24V8H23zM26,7H27V8H26zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM32,7H33V8H32zM38,7H39V8H38zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM30,8H31V9H30zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM35,8H36V9H35zM36,8H37V9H36zM37,8H38V9H37zM38,8H39V9H38zM10,9H11V10H10zM12,9H13V10H12zM17,9H18V10H17zM18,9H19V10H18zM20,9H21V10H20zM23,9H24V10H23zM24,9H25V10H24zM25,9H26V10H25zM28,9H29V10H28zM29,9H30V10H29zM30,9H31V10H30zM2,10H3V11H2zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM7,10H8V11H7zM8,10H9V11H8zM14,10H15V11H14zM15,10H16V11H15zM17,10H18V11H17zM19,10H20V11H19zM24,10H25V11H24zM25,10H26V11H25zM26,10H27V11H26zM27,10H28V11H27zM28,10H29V11H28zM29,10H30V11H29zM32,10H33V11H32zM33,10H34V11H33zM34,10H35V11H34zM35,10H36V11H35zM36,10H37V11H36zM2,11H3V12H2zM4,11H5V12H4zM5,11H6V12H5zM6,11H7V12H6zM10,11H11V12H10zM13,11H14V12H13zM14,11H15V12H14zM17,11H18V12H17zM18,11H19V12H18zM20,11H21V12H20zM21,11H22V12H21zM22,11H23V12H22zM24,11H25V12H24zM25,11H26V12H25zM27,11H28V12H27zM30,11H31V12H30zM33,11H34V12H33zM35,11H36V12H35zM36,11H37V12H36zM37,11H38V12H37zM2,12H3V13H2zM4,12H5V13H4zM8,12H9V13H8zM9,12H10V13H9zM14,12H15V13H14zM24,12H25V13H24zM27,12H28V13H27zM28,12H29V13H28zM29,12H30V13H29zM30,12H31V13H30zM33,12H34V13H33zM37,12H38V13H37zM38,12H39V13H38zM2,13H3V14H2zM5,13H6V14H5zM9,13H10V14H9zM10,13H11V14H10zM11,13H12V14H11zM13,13H14V14H13zM15,13H16V14H15zM16,13H17V14H16zM18,13H19V14H18zM21,13H22V14H21zM23,13H24V14H23zM24,13H25V14H24zM25,13H26V14H25zM26,13H27V14H26zM30,13H31V14H30zM31,13H32V14H31zM32,13H33V14H32zM33,13H34V14H33zM34,13H35V14H34zM38,13H39V14H38zM2,14H3V15H2zM7,14H8V15H7zM8,14H9V15H8zM9,14H10V15H9zM10,14H11V15H10zM13,14H14V15H13zM14,14H15V15H14zM15,14H16V15H15zM16,14H17V15H16zM19,14H20V15H19zM26,14H27V15H26zM27,14H28V15H27zM28,14H29V15H28zM31,14H32V15H31zM32,14H33V15H32zM34,14H35V15H34zM35,14H36V15H35zM36,14H37V15H36zM37,14H38V15H37zM38,14H39V15H38zM2,15H3V16H2zM3,15H4V16H3zM6,15H7V16H6zM9,15H10V16H9zM12,15H13V16H12zM14,15H15V16H14zM15,15H16V16H15zM16,15H17V16H16zM18,15H19V16H18zM20,15H21V16H20zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM25,15H26V16H25zM26,15H27V16H26zM30,15H31V16H30zM33,15H34V16H33zM2,16H3V17H2zM3,16H4V17H3zM4,16H5V17H4zM5,16H6V17H5zM6,16H7V17H6zM8,16H9V17H8zM9,16H10V17H9zM10,16H11V17H10zM13,16H14V17H13zM14,16H15V17H14zM15,16H16V17H15zM17,16H18V17H17zM20,16H21V17H20zM26,16H27V17H26zM27,16H28V17H27zM28,16H29V17H28zM29,16H30V17H29zM33,16H34V17H33zM34,16H35V17H34zM35,16H36V17H35zM37,16H38V17H37zM38,16H39V17H38zM3,17H4V18H3zM5,17H6V18H5zM6,17H7V18H6zM7,17H8V18H7zM9,17H10V18H9zM12,17H13V18H12zM14,17H15V18H14zM15,17H16V18H15zM16,17H17V18H16zM18,17H19V18H18zM21,17H22V18H21zM23,17H24V18H23zM24,17H25V18H24zM25,17H26V18H25zM26,17H27V18H26zM28,17H29V18H28zM29,17H30V18H29zM30,17H31V18H30zM33,17H34V18H33zM34,17H35V18H34zM5,18H6V19H5zM7,18H8V19H7zM8,18H9V19H8zM9,18H10V19H9zM10,18H11V19H10zM12,18H13V19H12zM15,18H16V19H15zM16,18H17V19H16zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM24,18H25V19H24zM27,18H28V19H27zM28,18H29V19H28zM29,18H30V19H29zM31,18H32V19H31zM32,18H33V19H32zM34,18H35V19H34zM36,18H37V19H36zM38,18H39V19H38zM3,19H4V20H3zM5,19H6V20H5zM7,19H8V20H7zM11,19H12V20H11zM12,19H13V20H12zM13,19H14V20H13zM15,19H16V20H15zM16,19H17V20H16zM17,19H18V20H17zM21,19H22V20H21zM22,19H23V20H22zM25,19H26V20H25zM35,19H36V20H35zM37,19H38V20H37zM4,20H5V21H4zM5,20H6V21H5zM6,20H7V21H6zM7,20H8V21H7zM8,20H9V21H8zM12,20H13V21H12zM16,20H17V21H16zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM22,20H23V21H22zM24,20H25V21H24zM27,20H28V21H27zM28,20H29V21H28zM29,20H30V21H29zM30,20H31V21H30zM31,20H32V21H31zM33,20H34V21H33zM36,20H37V21H36zM37,20H38V21H37zM38,20H39V21H38zM2,21H3V22H2zM4,21H5V22H4zM10,21H11V22H10zM13,21H14V22H13zM14,21H15V22H14zM16,21H17V22H16zM17,21H18V22H17zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM28,21H29V22H28zM33,21H34V22H33zM38,21H39V22H38zM5,22H6V23H5zM6,22H7V23H6zM8,22H9V23H8zM9,22H10V23H9zM10,22H11V23H10zM11,22H12V23H11zM13,22H14V23H13zM14,22H15V23H14zM16,22H17V23H16zM17,22H18V23H17zM19,22H20V23H19zM20,22H21V23H20zM21,22H22V23H21zM22,22H23V23H22zM24,22H25V23H24zM26,22H27V23H26zM27,22H28V23H27zM28,22H29V23H28zM29,22H30V23H29zM30,22H31V23H30zM31,22H32V23H31zM32,22H33V23H32zM34,22H35V23H34zM35,22H36V23H35zM36,22H37V23H36zM2,23H3V24H2zM3,23H4V24H3zM4,23H5V24H4zM6,23H7V24H6zM7,23H8V24H7zM10,23H11V24H10zM18,23H19V24H18zM20,23H21V24H20zM21,23H22V24H21zM22,23H23V24H22zM23,23H24V24H23zM25,23H26V24H25zM27,23H28V24H27zM30,23H31V24H30zM35,23H36V24H35zM37,23H38V24H37zM2,24H3V25H2zM4,24H5V25H4zM5,24H6V25H5zM7,24H8V25H7zM8,24H9V25H8zM12,24H13V25H12zM16,24H17V25H16zM17,24H18V25H17zM18,24H19V25H18zM27,24H28V25H27zM28,24H29V25H28zM29,24H30V25H29zM30,24H31V25H30zM31,24H32V25H31zM33,24H34V25H33zM34,24H35V25H34zM35,24H36V25H35zM37,24H38V25H37zM38,24H39V25H38zM4,25H5V26H4zM5,25H6V26H5zM7,25H8V26H7zM9,25H10V26H9zM11,25H12V26H11zM12,25H13V26H12zM17,25H18V26H17zM18,25H19V26H18zM20,25H21V26H20zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM28,25H29V26H28zM29,25H30V26H29zM31,25H32V26H31zM33,25H34V26H33zM34,25H35V26H34zM2,26H3V27H2zM3,26H4V27H3zM4,26H5V27H4zM8,26H9V27H8zM9,26H10V27H9zM10,26H11V27H10zM12,26H13V27H12zM13,26H14V27H13zM15,26H16V27H15zM19,26H20V27H19zM24,26H25V27H24zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM31,26H32V27H31zM32,26H33V27H32zM34,26H35V27H34zM36,26H37V27H36zM38,26H39V27H38zM2,27H3V28H2zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM10,27H11V28H10zM12,27H13V28H12zM15,27H16V28H15zM17,27H18V28H17zM18,27H19V28H18zM19,27H20V28H19zM20,27H21V28H20zM21,27H22V28H21zM25,27H26V28H25zM27,27H28V28H27zM28,27H29V28H28zM30,27H31V28H30zM33,27H34V28H33zM35,27H36V28H35zM2,28H3V29H2zM6,28H7V29H6zM8,28H9V29H8zM9,28H10V29H9zM12,28H13V29H12zM13,28H14V29H13zM14,28H15V29H14zM15,28H16V29H15zM16,28H17V29H16zM19,28H20V29H19zM22,28H23V29H22zM23,28H24V29H23zM24,28H25V29H24zM26,28H27V29H26zM29,28H30V29H29zM30,28H31V29H30zM31,28H32V29H31zM32,28H33V29H32zM37,28H38V29H37zM38,28H39V29H38zM2,29H3V30H2zM6,29H7V30H6zM9,29H10V30H9zM11,29H12V30H11zM15,29H16V30H15zM16,29H17V30H16zM18,29H19V30H18zM23,29H24V30H23zM24,29H25V30H24zM28,29H29V30H28zM30,29H31V30H30zM31,29H32V30H31zM32,29H33V30H32zM33,29H34V30H33zM35,29H36V30H35zM37,29H38V30H37zM38,29H39V30H38zM2,30H3V31H2zM8,30H9V31H8zM9,30H10V31H9zM13,30H14V31H13zM14,30H15V31H14zM15,30H16V31H15zM16,30H17V31H16zM19,30H20V31H19zM20,30H21V31H20zM22,30H23V31H22zM24,30H25V31H24zM27,30H28V31H27zM28,30H29V31H28zM30,30H31V31H30zM31,30H32V31H31zM32,30H33V31H32zM33,30H34V31H33zM34,30H35V31H34zM35,30H36V31H35zM36,30H37V31H36zM38,30H39V31H38zM10,31H11V32H10zM12,31H13V32H12zM16,31H17V32H16zM21,31H22V32H21zM22,31H23V32H22zM23,31H24V32H23zM25,31H26V32H25zM28,31H29V32H28zM29,31H30V32H29zM30,31H31V32H30zM34,31H35V32H34zM35,31H36V32H35zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM7,32H8V33H7zM8,32H9V33H8zM12,32H13V33H12zM13,32H14V33H13zM14,32H15V33H14zM16,32H17V33H16zM17,32H18V33H17zM20,32H21V33H20zM22,32H23V33H22zM23,32H24V33H23zM26,32H27V33H26zM27,32H28V33H27zM30,32H31V33H30zM32,32H33V33H32zM34,32H35V33H34zM36,32H37V33H36zM37,32H38V33H37zM38,32H39V33H38zM2,33H3V34H2zM8,33H9V34H8zM10,33H11V34H10zM12,33H13V34H12zM13,33H14V34H13zM16,33H17V34H16zM17,33H18V34H17zM21,33H22V34H21zM23,33H24V34H23zM24,33H25V34H24zM26,33H27V34H26zM28,33H29V34H28zM30,33H31V34H30zM34,33H35V34H34zM35,33H36V34H35zM37,33H38V34H37zM38,33H39V34H38zM2,34H3V35H2zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM8,34H9V35H8zM10,34H11V35H10zM11,34H12V35H11zM12,34H13V35H12zM13,34H14V35H13zM14,34H15V35H14zM15,34H16V35H15zM17,34H18V35H17zM19,34H20V35H19zM20,34H21V35H20zM25,34H26V35H25zM26,34H27V35H26zM27,34H28V35H27zM29,34H30V35H29zM30,34H31V35H30zM31,34H32V35H31zM32,34H33V35H32zM33,34H34V35H33zM34,34H35V35H34zM36,34H37V35H36zM38,34H39V35H38zM2,35H3V36H2zM4,35H5V36H4zM5,35H6V36H5zM6,35H7V36H6zM8,35H9V36H8zM10,35H11V36H10zM11,35H12V36H11zM12,35H13V36H12zM13,35H14V36H13zM14,35H15V36H14zM15,35H16V36H15zM17,35H18V36H17zM20,35H21V36H20zM21,35H22V36H21zM22,35H23V36H22zM25,35H26V36H25zM31,35H32V36H31zM32,35H33V36H32zM34,35H35V36H34zM36,35H37V36H36zM37,35H38V36H37zM38,35H39V36H38zM2,36H3V37H2zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM8,36H9V37H8zM10,36H11V37H10zM17,36H18V37H17zM18,36H19V37H18zM20,36H21V37H20zM22,36H23V37H22zM24,36H25V37H24zM28,36H29V37H28zM30,36H31V37H30zM37,36H38V37H37zM38,36H39V37H38zM2,37H3V38H2zM8,37H9V38H8zM11,37H12V38H11zM14,37H15V38H14zM15,37H16V38H15zM16,37H17V38H16zM18,37H19V38H18zM22,37H23V38H22zM23,37H24V38H23zM24,37H25V38H24zM25,37H26V38H25zM29,37H30V38H29zM30,37H31V38H30zM31,37H32V38H31zM32,37H33V38H32zM34,37H35V38H34zM38,37H39V38H38zM2,38H3V39H2zM3,38H4V39H3zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM7,38H8V39H7zM8,38H9V39H8zM10,38H11V39H10zM11,38H12V39H11zM12,38H13V39H12zM13,38H14V39H13zM18,38H19V39H18zM19,38H20V39H19zM20,38H21V39H20zM21,38H22V39H21zM22,38H23V39H22zM24,38H25V39H24zM25,38H26V39H25zM26,38H27V39H26zM27,38H28V39H27zM28,38H29V39H28zM31,38H32V39H31zM34,38H35V39H34zM35,38H36V39H35zM36,38H37V39H36zM37,38H38V39H37zM38,38H39V39H38z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></template> <div id="tela"><div class="caixa" id="tela-conteudo"></div></div> <script> /* =====================================================================
+   DESCASCA A BATATA — Fábrica de Jogos ARCKHÉ (versão 0.2.0)
    ---------------------------------------------------------------------
-   QUER CRIAR A SUA VERSêO? Comece mudando os valores do CONFIG abaixo.
+   QUER CRIAR A SUA VERSão? Comece mudando os valores do CONFIG abaixo.
    Salve o arquivo e abra de novo no navegador para ver o efeito.
    Depois, peça para uma IA: "neste jogo, adicione um legume novo que..."
    ===================================================================== */
@@ -147,7 +42,7 @@ const CONFIG = {
 
   // Quanto da casca precisa sair para o legume contar como descascado (0.95 = 95%)
   porcentagemPronto: 0.95,
-  // Tamanho do raspador (fraçêo do legume). Maior = descasca mais rápido.
+  // Tamanho do raspador (fração do legume). Maior = descasca mais rápido.
   raioBase: 0.11,
   // A cada quantos % descascados cai +1 moeda durante a raspagem
   moedaACadaPorcento: 10,
@@ -160,7 +55,7 @@ const CONFIG = {
 
   // Legumes: aparecem quando você chega no "nivel" indicado.
   // forma: "batata", "cenoura", "batataDoce" ou "abacaxi"
-  // raro: chance (0 a 1) de aparecer; se nêo tiver, aparece normal
+  // raro: chance (0 a 1) de aparecer; se não tiver, aparece normal
   legumes: [
     { id: "batata",     nome: "Batata",         emoji: "🥔", forma: "batata",     casca: "#a8743f", pinta: "#7a5128", polpa: "#AA85B1", nivel: 1, valor: 8,  xp: 10 },
     { id: "cenoura",    nome: "Cenoura",        emoji: "🥕", forma: "cenoura",    casca: "#c2410c", pinta: "#7c2d12", polpa: "#fb923c", nivel: 2, valor: 12, xp: 12 },
@@ -254,7 +149,7 @@ function redimensiona() {
 }
 addEventListener("resize", redimensiona); redimensiona();
 
-// ---------- som (WebAudio, liga/desliga com o botêo 🔊 ou tecla M) ----------
+// ---------- som (WebAudio, liga/desliga com o botão 🔊 ou tecla M) ----------
 let audio = null, somLigado = true, ultimoRaspa = 0, ruido = null;
 function iniciaAudio() {
   if (audio || DEMO) return;
@@ -305,7 +200,7 @@ const precoUp = k => Math.round(CONFIG.upgrades[k].preco * Math.pow(CONFIG.upgra
 const legumesLiberados = () => CONFIG.legumes.filter(l => l.nivel <= P.nivel);
 
 // ---------- o legume (casca em canvas separado + grade para medir %) ----------
-const R = 384, N = 64;           // resoluçêo da casca e da grade de medida
+const R = 384, N = 64;           // resolução da casca e da grade de medida
 let leg = null;                  // legume atual
 function formaPath(forma, sem) { // desenha o contorno da forma numa caixa R×R
   const p = new Path2D(), c = R / 2, h = R / 2 * 0.94;
@@ -333,7 +228,7 @@ function formaPath(forma, sem) { // desenha o contorno da forma numa caixa R×R
   return p;
 }
 function novoLegume() {
-  // sorteia: dourada é rara; se a missêo pede um legume, ele aparece mais vezes
+  // sorteia: dourada é rara; se a missão pede um legume, ele aparece mais vezes
   const lib = legumesLiberados();
   let tipo = null;
   const pede = missao && missao.tipo === "legume" ? lib.find(l => l.id === missao.legume) : null;
@@ -342,7 +237,7 @@ function novoLegume() {
   else if (pede && Math.random() < 0.6) tipo = pede;
   else { const comuns = lib.filter(l => !l.raro); tipo = comuns.length > 1 && Math.random() < 0.55 ? comuns.at(-1) : escolhe(comuns); }
   const sem = rnd(0, 6.28), path = formaPath(tipo.forma, sem);
-  // máscara: quais células da grade sêo do legume
+  // máscara: quais células da grade são do legume
   const tmp = document.createElement("canvas").getContext("2d");
   const mask = new Uint8Array(N * N); let total = 0;
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
@@ -402,7 +297,7 @@ function raspa(u, v, r) {
       const k = j * N + i;
       if (leg.mask[k] === 1 && Math.hypot(i + 0.5 - gx, j + 0.5 - gy) <= gr) { leg.mask[k] = 2; novas++; }
     }
-  // apaga a casca no desenho (um pouco maior que a grade, para nêo sobrar fiapo)
+  // apaga a casca no desenho (um pouco maior que a grade, para não sobrar fiapo)
   const g = leg.casca.getContext("2d");
   g.globalCompositeOperation = "destination-out";
   g.beginPath(); g.arc((u + 1) / 2 * R, (v + 1) / 2 * R, r / 2 * R * 1.12, 0, 7); g.fill();
@@ -419,7 +314,7 @@ function raspa(u, v, r) {
   }
   return novas;
 }
-// raspa ao longo de um traço (para o dedo rápido nêo deixar buraco)
+// raspa ao longo de um traço (para o dedo rápido não deixar buraco)
 function raspaTraco(x0, y0, x1, y1) {
   const r = raioAtual(), d = Math.hypot(x1 - x0, y1 - y0), passos = Math.max(1, Math.ceil(d / (r * 0.35)));
   for (let s = 1; s <= passos; s++) raspa(x0 + (x1 - x0) * s / passos, y0 + (y1 - y0) * s / passos, r);
@@ -484,7 +379,7 @@ function terminaLegume() {
 let missao = null, idxMissao = 0;
 function novaMissao() {
   const lib = legumesLiberados().map(l => l.id);
-  // pula missões de legumes que ainda nêo apareceram
+  // pula missões de legumes que ainda não apareceram
   for (let k = 0; k < CONFIG.missoes.length; k++) {
     const m = CONFIG.missoes[idxMissao % CONFIG.missoes.length]; idxMissao++;
     if (m.tipo === "legume" && !lib.includes(m.legume)) continue;
@@ -658,7 +553,7 @@ function passo(dt) {
     passoDemo(dt);
     if (relogio - inicioDemo > 300) novaPartida();   // a cada 5 min a vitrine recomeça do zero
   }
-  // missêo com tempo
+  // missão com tempo
   if (missao && missao.tempo > 0) {
     missao.resta -= dt;
     if (missao.resta <= 0) { aviso(`${missao.cli.rosto} ${missao.cli.nome} cansou de esperar…<br><span style="font-size:.7em">Sem problema, chegou outro cliente!</span>`, 2); missao = null; novaMissao(); }
@@ -681,7 +576,7 @@ function atualizaHud() {
 }
 
 // ---------- desenho ----------
-function desenhaFolhas(forma, x, y, s, t) {   // folhas da cenoura e coroa do abacaxi (nêo descascam)
+function desenhaFolhas(forma, x, y, s, t) {   // folhas da cenoura e coroa do abacaxi (não descascam)
   ctx.save(); ctx.translate(x, y); ctx.scale(s / R, s / R);
   ctx.strokeStyle = "#0a0a14"; ctx.lineWidth = 6;
   const balanca = Math.sin(t * 3) * 0.06;
@@ -864,36 +759,74 @@ function telaInicio() {
     <p style="font-size:14px"><b>Teclado:</b> setas/WASD raspam · <b>1–4</b> compram na loja · <b>M</b> liga/desliga o som</p>
     ${tem ? `<p>Você já descascou <b>${P.total}</b> legumes · nível <b>${P.nivel}</b> · maior combo <b>x${P.recordeCombo}</b></p>` : ""}
     <div class="linha"><button class="btn" onclick="novaPartida()">▶ ${tem ? "Continuar" : "Jogar"}</button>
-    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versêo</button></div>
+    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versão</button></div>
     ${tem ? `<p><button class="btn sec" style="font-size:12px;padding:6px 10px" onclick="zerar()">↺ Começar do zero</button></p>` : ""}
     <p style="font-size:12px;color:#888;margin-top:14px">Fábrica de Jogos ARCKHÉ · v${VERSAO}</p>`);
 }
 function zerar() { P = progressoNovo(); salva(); telaInicio(); }
 function telaCriar() {
   rodando = false;
-  tela(`<h1>🛠️ Crie a sua versêo</h1>
+  tela(`<h1>🛠️ Crie a sua versão</h1>
     <p><b>1.</b> Baixe este jogo (é um arquivo só).<br>
     <b>2.</b> Abra o arquivo num editor de texto e mude o <b>CONFIG</b> no topo: legumes, cores, preços, missões, clientes.<br>
     <b>3.</b> Quer mais? Cole o arquivo numa IA (ChatGPT, Gemini, Claude) e peça, por exemplo:</p>
     <pre>Neste jogo de descascar, adicione uma cebola que
 faz a tela "chorar" (gotas azuis caindo) enquanto
-você descasca, e uma missêo "Descasque 2 cebolas
+você descasca, e uma missão "Descasque 2 cebolas
 sem chorar demais". Explique o que você mudou.</pre>
     <div class="linha"><button class="btn" onclick="baixar()">⬇ Baixar o jogo</button>
     <button class="btn sec" onclick="telaInicio()">Voltar</button></div>
-    <p style="font-size:13px">Aprenda a criar jogos com IA, de graça, no <b>ARCKHÉ AI</b>.</p>`);
+    <p style="font-size:13px">Aprenda a criar jogos com IA, de graça, no <b>Arckhé</b>.</p>`);
 }
 function baixar() {
   const blob = new Blob([FONTE_HTML], { type: "text/html" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "meu-descasca-a-batata.html"; a.click();
 }
 
-// estado para testes automáticos (nêo mexe em nada)
+// estado para testes automáticos (não mexe em nada)
 window.estadoJogo = () => ({ moedas: P.moedas, total: P.total, nivel: P.nivel, missoesFeitas, ferramenta: P.ferramenta,
                              pct: leg ? leg.limpas / leg.total : 0, rodando });
 
 if (DEMO) { $("b-som").classList.add("hidden"); novaPartida(); } else telaInicio();
-requestAnimationFrame(laco);
-</script>
-</body>
-</html>
+requestAnimationFrame(laco); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

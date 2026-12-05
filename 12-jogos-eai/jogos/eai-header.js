@@ -212,7 +212,7 @@
         <div class="eai-top-links">
             <a href="https://ARCKHÉ AI/?src=mostratec" target="_blank" class="eai-link eai-link-ARCKHÉ">
                 <span style="font-size: 1.1rem;">🌊</span>
-                <span class="text">ARCKHÉ AI</span>
+                <span class="text">Arckhé</span>
             </a>
             <a href="../" class="eai-link eai-link-home">
                 <span style="font-size: 1.1rem;">🎮</span>

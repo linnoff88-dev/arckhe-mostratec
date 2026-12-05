@@ -1,160 +1,38 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Faça sua Comida — Fábrica de Jogos ARCKHÉ</title>
-<style>
-  :root { --amarelo:#6C67BD; --preto:#0a0a14; --texto:#f5f5f5; --painel:#1a1a2ee6; --borda:#26263a }
-  /* a página rola (para mostrar o painel ARCKHÉ AI embaixo), mas o jogo fica fixo atrás */
-  html { overflow-x:hidden; overflow-y:auto; overscroll-behavior:none }
-  html,body { margin:0; background:var(--preto); color:var(--texto);
-              touch-action:pan-y; user-select:none; -webkit-user-select:none; font-family:system-ui,-apple-system,"Segoe UI",sans-serif }
-  #c { display:block; position:fixed; inset:0; width:100vw; height:100vh; touch-action:none }  /* só o canvas trava o gesto */
-
-  /* HUD: faixa do topo com moedas, nível + XP, tempo, missêo e loja */
-  #hud { position:fixed; top:0; left:0; right:0; padding:7px 10px 6px; display:flex; flex-direction:column; gap:6px;
-         background:#0a0a14; border-bottom:2px solid #000; z-index:2; font-weight:800 }
-  .l1 { display:flex; align-items:center; gap:10px; font-size:clamp(15px,2.4vw,21px) }
-  #hud-moedas { color:var(--amarelo); min-width:72px; display:inline-block }
-  #hud-moedas.bump { animation:bump .35s }
-  @keyframes bump { 40% { transform:scale(1.3) } }
-  #nivel { flex:1; display:flex; align-items:center; gap:8px; min-width:0 }
-  #nv-txt { color:var(--amarelo); white-space:nowrap; font-size:clamp(13px,2vw,17px) }
-  .barra { height:10px; background:#00000088; border-radius:6px; overflow:hidden; border:1px solid #3f3f46 }
-  .barra > div { height:100%; width:0; background:var(--amarelo); border-radius:6px; transition:width .25s }
-  #nivel .barra { flex:1 }
-  #xp-barra { background:linear-gradient(90deg,#22c55e,#a3e635) !important }
-  #hud-tempo { white-space:nowrap }
-  .l2 { display:flex; gap:8px; align-items:stretch }
-  #missao { flex:1; background:var(--painel); border:2px solid var(--amarelo); border-radius:12px; padding:4px 10px 5px; min-width:0 }
-  #missao .topo { display:flex; justify-content:space-between; gap:8px; font-size:clamp(14px,2vw,17px) }
-  #m-txt { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-  #m-prog { color:var(--amarelo); white-space:nowrap }
-  #missao .barra { margin-top:4px; height:6px }
-  #m-barra { background:#22c55e !important }
-  #missao.festa { animation:pop .9s ease-out }
-  @keyframes pop { 0%{transform:scale(1)} 25%{transform:scale(1.06); background:#6C67BD; color:#0a0a14} 100%{transform:scale(1)} }
-  #b-loja { padding:6px 12px; white-space:nowrap }
-  #b-loja.pode { animation:pulsa 1s infinite }
-  @keyframes pulsa { 50% { box-shadow:0 0 0 4px #6c67bd99, 0 4px 0 #6C67BD } }
-
-  .btn { background:var(--amarelo); color:#0a0a14; border:0; border-radius:12px; font-weight:800;
-         padding:12px 16px; font-size:clamp(14px,2vw,17px); cursor:pointer; box-shadow:0 4px 0 #6C67BD }
-  .btn:disabled { background:#555; color:#bbb; box-shadow:none }
-  .btn.sec { background:#1f2937; color:#fff; box-shadow:0 4px 0 #000 }
-  #tela { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(12,12,16,.9); z-index:5 }
-  #tela .caixa { max-width:560px; width:calc(100% - 32px); max-height:calc(100% - 24px); overflow:auto; text-align:center; padding:20px; border:1px solid #333; border-radius:16px; background:#14141f; box-sizing:border-box }
-  #tela h1 { margin:.2em 0; font-size:clamp(28px,6vw,46px); color:var(--amarelo) }
-  #tela p { line-height:1.45; color:#d4d4d8 }
-  #tela .linha { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px }
-  #tela table { margin:10px auto; border-collapse:collapse; font-size:17px }
-  #tela td { padding:4px 12px; text-align:left }
-  #tela .nv { display:inline-block; background:#1f2937; border-radius:10px; padding:8px 14px; font-weight:800; color:var(--amarelo) }
-  .cards { display:grid; gap:10px; margin:12px 0 }
-  .card { display:flex; align-items:center; gap:10px; background:#1f1f29; border:1px solid #333; border-radius:12px; padding:10px; text-align:left; font-weight:800 }
-  .card .e { font-size:30px } .card .t { flex:1 } .card small { color:#a1a1aa; display:block; font-weight:400; margin-top:2px }
-  #aviso { position:fixed; left:50%; bottom:72px; transform:translateX(-50%); background:#000d; padding:8px 14px; border-radius:10px;
-           font-weight:700; pointer-events:none; opacity:0; transition:opacity .3s; max-width:calc(100% - 40px); text-align:center; font-size:clamp(13px,2vw,16px); z-index:3 }
-  /* faixa grande de comemoraçêo (missêo e nível) */
-  #festa { position:fixed; left:50%; top:40%; transform:translate(-50%,-50%); text-align:center; pointer-events:none; opacity:0; z-index:4; width:92% }
-  #festa .g { font-size:clamp(32px,8vw,68px); font-weight:900; color:var(--amarelo); -webkit-text-stroke:2px #0a0a14; text-shadow:0 5px 0 #0a0a14 }
-  #festa .p { font-size:clamp(15px,2.6vw,22px); font-weight:800; color:#fff; text-shadow:0 2px 4px #000, 0 0 8px #000; margin-top:6px }
-  #festa.mostra { animation:festa 2.6s ease-out }
-  @keyframes festa { 0%{opacity:0; transform:translate(-50%,-50%) scale(.4)} 12%{opacity:1; transform:translate(-50%,-50%) scale(1.1)}
-                     20%{transform:translate(-50%,-50%) scale(1)} 80%{opacity:1} 100%{opacity:0; transform:translate(-50%,-60%) scale(1)} }
-  #rodape { position:fixed; bottom:48px; left:0; right:0; text-align:center; font-size:11px; color:#71717a; pointer-events:none; z-index:1 }
-  .hidden { display:none !important }
-  pre { text-align:left; background:#0b0b0f; padding:10px; border-radius:10px; overflow:auto; max-height:40vh; font-size:12px; white-space:pre-wrap }
-
-  /* ---------- painel ARCKHÉ AI embaixo do jogo (deslize a tela para cima) ---------- */
-  #rolagem { position:relative; z-index:4; pointer-events:none }
-  #espaco { height:calc(100vh - 46px); height:calc(100dvh - 46px) }
-  #painel { pointer-events:auto; background:var(--preto); touch-action:pan-y; text-align:center; padding-bottom:28px }
-  #puxador { display:block; width:100%; height:46px; border:0; background:var(--amarelo); color:#0a0a14; cursor:pointer;
-             font:800 clamp(14px,3.8vw,18px)/46px Sora,system-ui,sans-serif; box-shadow:0 -4px 14px #0008 }
-  #painel .faixa-g { background:var(--amarelo); color:#0a0a14; font:800 clamp(24px,7vw,44px)/1.15 Sora,system-ui,sans-serif;
-                     padding:22px 16px 26px; border-top:4px solid var(--preto) }
-  #painel .faixa-g b { display:inline-block; background:var(--preto); color:var(--amarelo); padding:2px 14px; border-radius:10px; margin-top:8px }
-  #painel .qr-g { display:inline-block; background:#fff; color:#111; border-radius:16px; padding:14px 14px 10px; margin:22px 16px 10px }
-  #painel .qr-g svg { width:min(64vw,260px); height:auto; display:block }
-  #painel .qr-g p { margin:8px 0 0; font-weight:800 }
-  #painel .acoes-p { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:12px 16px }
-  #painel .txt-p { color:#d4d4d8; max-width:520px; margin:10px auto 0; padding:0 16px; line-height:1.5 }
-  #painel a { color:var(--amarelo) }
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body>
-<canvas id="c"></canvas>
-<div id="hud">
-  <div class="l1">
-    <span id="hud-moedas">🪙 0</span>
-    <div id="nivel"><span id="nv-txt">⭐ Nível 1</span><div class="barra"><div id="xp-barra"></div></div></div>
-    <span id="hud-tempo">⏱ 4:00</span>
-  </div>
-  <div class="l2">
-    <div id="missao">
-      <div class="topo"><span id="m-txt">🎯 Missêo</span><span id="m-prog">0/1</span></div>
-      <div class="barra"><div id="m-barra"></div></div>
-    </div>
-    <button class="btn" id="b-loja">🛒 Loja</button>
-  </div>
-</div>
-<div id="aviso"></div>
-<div id="festa"><div class="g" id="festa-g"></div><div class="p" id="festa-p"></div></div>
-<div id="rodape">Fábrica de Jogos ARCKHÉ · v0.2.0</div>
-<div id="rolagem">
-  <div id="espaco"></div>
-  <div id="painel">
-    <button id="puxador">⬆ ARCKHÉ AI · Jogue no seu celular</button>
-    <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>ARCKHÉ AI</b></div>
-    <div class="qr-g"><div id="qr-painel"></div><p>📱 Jogue no seu celular</p></div>
-    <div class="acoes-p">
-      <button class="btn" id="p-baixar">⬇ Baixar o jogo</button>
-      <button class="btn" id="p-voltar">⬆ Voltar ao jogo</button>
-    </div>
-    <p class="txt-p">Baixe o jogo, abra num editor de texto e mude o <b>CONFIG</b>. Depois peça para uma IA criar ingredientes, cardápios e missões novas.
-      Mais jogos na <a href="../../">Fábrica de Jogos ARCKHÉ</a> · cursos grátis em <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a></p>
-  </div>
-</div>
-<div id="tela"><div class="caixa" id="tela-conteudo"></div></div>
-<!-- QR code com o endereço do jogo (vem do arquivo qr-jogo.svg; fica aqui dentro para funcionar sem internet) -->
-<template id="tpl-qr"><svg version="1.1" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM11,2H12V3H11zM16,2H17V3H16zM20,2H21V3H20zM21,2H22V3H21zM22,2H23V3H22zM25,2H26V3H25zM26,2H27V3H26zM30,2H31V3H30zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM35,2H36V3H35zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM2,3H3V4H2zM8,3H9V4H8zM11,3H12V4H11zM13,3H14V4H13zM16,3H17V4H16zM17,3H18V4H17zM22,3H23V4H22zM23,3H24V4H23zM27,3H28V4H27zM29,3H30V4H29zM32,3H33V4H32zM38,3H39V4H38zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM12,4H13V5H12zM15,4H16V5H15zM18,4H19V5H18zM20,4H21V5H20zM23,4H24V5H23zM24,4H25V5H24zM26,4H27V5H26zM28,4H29V5H28zM32,4H33V5H32zM34,4H35V5H34zM35,4H36V5H35zM36,4H37V5H36zM38,4H39V5H38zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM13,5H14V6H13zM14,5H15V6H14zM16,5H17V6H16zM19,5H20V6H19zM21,5H22V6H21zM22,5H23V6H22zM24,5H25V6H24zM26,5H27V6H26zM27,5H28V6H27zM30,5H31V6H30zM32,5H33V6H32zM34,5H35V6H34zM35,5H36V6H35zM36,5H37V6H36zM38,5H39V6H38zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM13,6H14V7H13zM15,6H16V7H15zM20,6H21V7H20zM21,6H22V7H21zM22,6H23V7H22zM25,6H26V7H25zM27,6H28V7H27zM30,6H31V7H30zM32,6H33V7H32zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM38,6H39V7H38zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM11,7H12V8H11zM12,7H13V8H12zM13,7H14V8H13zM14,7H15V8H14zM15,7H16V8H15zM18,7H19V8H18zM22,7H23V8H22zM23,7H24V8H23zM24,7H25V8H24zM26,7H27V8H26zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM32,7H33V8H32zM38,7H39V8H38zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM30,8H31V9H30zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM35,8H36V9H35zM36,8H37V9H36zM37,8H38V9H37zM38,8H39V9H38zM10,9H11V10H10zM11,9H12V10H11zM17,9H18V10H17zM20,9H21V10H20zM23,9H24V10H23zM24,9H25V10H24zM25,9H26V10H25zM28,9H29V10H28zM29,9H30V10H29zM30,9H31V10H30zM2,10H3V11H2zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM7,10H8V11H7zM8,10H9V11H8zM12,10H13V11H12zM13,10H14V11H13zM15,10H16V11H15zM19,10H20V11H19zM24,10H25V11H24zM25,10H26V11H25zM26,10H27V11H26zM27,10H28V11H27zM28,10H29V11H28zM29,10H30V11H29zM32,10H33V11H32zM33,10H34V11H33zM34,10H35V11H34zM35,10H36V11H35zM36,10H37V11H36zM3,11H4V12H3zM4,11H5V12H4zM6,11H7V12H6zM7,11H8V12H7zM10,11H11V12H10zM12,11H13V12H12zM17,11H18V12H17zM18,11H19V12H18zM20,11H21V12H20zM21,11H22V12H21zM22,11H23V12H22zM24,11H25V12H24zM25,11H26V12H25zM27,11H28V12H27zM30,11H31V12H30zM33,11H34V12H33zM35,11H36V12H35zM36,11H37V12H36zM37,11H38V12H37zM2,12H3V13H2zM5,12H6V13H5zM6,12H7V13H6zM8,12H9V13H8zM11,12H12V13H11zM14,12H15V13H14zM22,12H23V13H22zM24,12H25V13H24zM27,12H28V13H27zM28,12H29V13H28zM29,12H30V13H29zM30,12H31V13H30zM33,12H34V13H33zM37,12H38V13H37zM38,12H39V13H38zM2,13H3V14H2zM3,13H4V14H3zM4,13H5V14H4zM9,13H10V14H9zM10,13H11V14H10zM13,13H14V14H13zM15,13H16V14H15zM18,13H19V14H18zM22,13H23V14H22zM23,13H24V14H23zM24,13H25V14H24zM25,13H26V14H25zM26,13H27V14H26zM30,13H31V14H30zM31,13H32V14H31zM32,13H33V14H32zM33,13H34V14H33zM34,13H35V14H34zM38,13H39V14H38zM6,14H7V15H6zM8,14H9V15H8zM9,14H10V15H9zM10,14H11V15H10zM11,14H12V15H11zM14,14H15V15H14zM19,14H20V15H19zM21,14H22V15H21zM26,14H27V15H26zM27,14H28V15H27zM28,14H29V15H28zM31,14H32V15H31zM32,14H33V15H32zM34,14H35V15H34zM35,14H36V15H35zM36,14H37V15H36zM37,14H38V15H37zM38,14H39V15H38zM11,15H12V16H11zM12,15H13V16H12zM13,15H14V16H13zM16,15H17V16H16zM18,15H19V16H18zM20,15H21V16H20zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM25,15H26V16H25zM26,15H27V16H26zM30,15H31V16H30zM33,15H34V16H33zM5,16H6V17H5zM6,16H7V17H6zM8,16H9V17H8zM9,16H10V17H9zM15,16H16V17H15zM16,16H17V17H16zM17,16H18V17H17zM20,16H21V17H20zM26,16H27V17H26zM27,16H28V17H27zM28,16H29V17H28zM29,16H30V17H29zM33,16H34V17H33zM34,16H35V17H34zM35,16H36V17H35zM37,16H38V17H37zM38,16H39V17H38zM3,17H4V18H3zM4,17H5V18H4zM6,17H7V18H6zM9,17H10V18H9zM11,17H12V18H11zM12,17H13V18H12zM13,17H14V18H13zM18,17H19V18H18zM21,17H22V18H21zM23,17H24V18H23zM24,17H25V18H24zM25,17H26V18H25zM26,17H27V18H26zM28,17H29V18H28zM29,17H30V18H29zM30,17H31V18H30zM33,17H34V18H33zM34,17H35V18H34zM5,18H6V19H5zM8,18H9V19H8zM9,18H10V19H9zM14,18H15V19H14zM15,18H16V19H15zM16,18H17V19H16zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM20,18H21V19H20zM24,18H25V19H24zM26,18H27V19H26zM27,18H28V19H27zM28,18H29V19H28zM29,18H30V19H29zM31,18H32V19H31zM32,18H33V19H32zM34,18H35V19H34zM36,18H37V19H36zM38,18H39V19H38zM6,19H7V20H6zM7,19H8V20H7zM9,19H10V20H9zM10,19H11V20H10zM11,19H12V20H11zM12,19H13V20H12zM13,19H14V20H13zM14,19H15V20H14zM15,19H16V20H15zM17,19H18V20H17zM20,19H21V20H20zM21,19H22V20H21zM22,19H23V20H22zM24,19H25V20H24zM25,19H26V20H25zM35,19H36V20H35zM37,19H38V20H37zM4,20H5V21H4zM6,20H7V21H6zM7,20H8V21H7zM8,20H9V21H8zM11,20H12V21H11zM12,20H13V21H12zM14,20H15V21H14zM15,20H16V21H15zM16,20H17V21H16zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM22,20H23V21H22zM24,20H25V21H24zM27,20H28V21H27zM28,20H29V21H28zM29,20H30V21H29zM30,20H31V21H30zM31,20H32V21H31zM33,20H34V21H33zM36,20H37V21H36zM37,20H38V21H37zM38,20H39V21H38zM4,21H5V22H4zM10,21H11V22H10zM11,21H12V22H11zM13,21H14V22H13zM14,21H15V22H14zM15,21H16V22H15zM16,21H17V22H16zM17,21H18V22H17zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM26,21H27V22H26zM28,21H29V22H28zM33,21H34V22H33zM38,21H39V22H38zM4,22H5V23H4zM5,22H6V23H5zM6,22H7V23H6zM8,22H9V23H8zM10,22H11V23H10zM11,22H12V23H11zM12,22H13V23H12zM14,22H15V23H14zM17,22H18V23H17zM19,22H20V23H19zM20,22H21V23H20zM21,22H22V23H21zM22,22H23V23H22zM24,22H25V23H24zM26,22H27V23H26zM27,22H28V23H27zM28,22H29V23H28zM29,22H30V23H29zM30,22H31V23H30zM31,22H32V23H31zM32,22H33V23H32zM34,22H35V23H34zM35,22H36V23H35zM36,22H37V23H36zM6,23H7V24H6zM7,23H8V24H7zM9,23H10V24H9zM10,23H11V24H10zM12,23H13V24H12zM13,23H14V24H13zM14,23H15V24H14zM15,23H16V24H15zM16,23H17V24H16zM18,23H19V24H18zM19,23H20V24H19zM20,23H21V24H20zM21,23H22V24H21zM22,23H23V24H22zM23,23H24V24H23zM25,23H26V24H25zM27,23H28V24H27zM30,23H31V24H30zM35,23H36V24H35zM37,23H38V24H37zM3,24H4V25H3zM4,24H5V25H4zM5,24H6V25H5zM7,24H8V25H7zM8,24H9V25H8zM10,24H11V25H10zM16,24H17V25H16zM17,24H18V25H17zM18,24H19V25H18zM19,24H20V25H19zM23,24H24V25H23zM24,24H25V25H24zM27,24H28V25H27zM28,24H29V25H28zM29,24H30V25H29zM30,24H31V25H30zM31,24H32V25H31zM33,24H34V25H33zM34,24H35V25H34zM35,24H36V25H35zM37,24H38V25H37zM38,24H39V25H38zM2,25H3V26H2zM3,25H4V26H3zM6,25H7V26H6zM11,25H12V26H11zM14,25H15V26H14zM16,25H17V26H16zM17,25H18V26H17zM18,25H19V26H18zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM28,25H29V26H28zM29,25H30V26H29zM31,25H32V26H31zM33,25H34V26H33zM34,25H35V26H34zM4,26H5V27H4zM5,26H6V27H5zM8,26H9V27H8zM9,26H10V27H9zM12,26H13V27H12zM15,26H16V27H15zM20,26H21V27H20zM24,26H25V27H24zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM31,26H32V27H31zM32,26H33V27H32zM34,26H35V27H34zM36,26H37V27H36zM38,26H39V27H38zM2,27H3V28H2zM4,27H5V28H4zM5,27H6V28H5zM9,27H10V28H9zM10,27H11V28H10zM13,27H14V28H13zM14,27H15V28H14zM16,27H17V28H16zM17,27H18V28H17zM18,27H19V28H18zM19,27H20V28H19zM20,27H21V28H20zM21,27H22V28H21zM22,27H23V28H22zM25,27H26V28H25zM27,27H28V28H27zM28,27H29V28H28zM30,27H31V28H30zM33,27H34V28H33zM35,27H36V28H35zM2,28H3V29H2zM8,28H9V29H8zM10,28H11V29H10zM11,28H12V29H11zM12,28H13V29H12zM19,28H20V29H19zM22,28H23V29H22zM23,28H24V29H23zM24,28H25V29H24zM26,28H27V29H26zM29,28H30V29H29zM30,28H31V29H30zM31,28H32V29H31zM32,28H33V29H32zM37,28H38V29H37zM38,28H39V29H38zM2,29H3V30H2zM4,29H5V30H4zM7,29H8V30H7zM9,29H10V30H9zM10,29H11V30H10zM11,29H12V30H11zM14,29H15V30H14zM15,29H16V30H15zM16,29H17V30H16zM18,29H19V30H18zM21,29H22V30H21zM23,29H24V30H23zM24,29H25V30H24zM25,29H26V30H25zM28,29H29V30H28zM30,29H31V30H30zM31,29H32V30H31zM32,29H33V30H32zM33,29H34V30H33zM35,29H36V30H35zM37,29H38V30H37zM2,30H3V31H2zM5,30H6V31H5zM6,30H7V31H6zM7,30H8V31H7zM8,30H9V31H8zM11,30H12V31H11zM13,30H14V31H13zM14,30H15V31H14zM19,30H20V31H19zM20,30H21V31H20zM22,30H23V31H22zM24,30H25V31H24zM27,30H28V31H27zM28,30H29V31H28zM30,30H31V31H30zM31,30H32V31H31zM32,30H33V31H32zM33,30H34V31H33zM34,30H35V31H34zM35,30H36V31H35zM36,30H37V31H36zM37,30H38V31H37zM10,31H11V32H10zM15,31H16V32H15zM19,31H20V32H19zM21,31H22V32H21zM22,31H23V32H22zM23,31H24V32H23zM25,31H26V32H25zM28,31H29V32H28zM29,31H30V32H29zM30,31H31V32H30zM34,31H35V32H34zM35,31H36V32H35zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM7,32H8V33H7zM8,32H9V33H8zM12,32H13V33H12zM13,32H14V33H13zM17,32H18V33H17zM19,32H20V33H19zM22,32H23V33H22zM23,32H24V33H23zM26,32H27V33H26zM27,32H28V33H27zM30,32H31V33H30zM32,32H33V33H32zM34,32H35V33H34zM36,32H37V33H36zM37,32H38V33H37zM38,32H39V33H38zM2,33H3V34H2zM8,33H9V34H8zM10,33H11V34H10zM11,33H12V34H11zM13,33H14V34H13zM15,33H16V34H15zM17,33H18V34H17zM19,33H20V34H19zM20,33H21V34H20zM21,33H22V34H21zM23,33H24V34H23zM24,33H25V34H24zM26,33H27V34H26zM28,33H29V34H28zM30,33H31V34H30zM34,33H35V34H34zM35,33H36V34H35zM37,33H38V34H37zM38,33H39V34H38zM2,34H3V35H2zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM8,34H9V35H8zM10,34H11V35H10zM11,34H12V35H11zM13,34H14V35H13zM15,34H16V35H15zM17,34H18V35H17zM18,34H19V35H18zM25,34H26V35H25zM26,34H27V35H26zM27,34H28V35H27zM29,34H30V35H29zM30,34H31V35H30zM31,34H32V35H31zM32,34H33V35H32zM33,34H34V35H33zM34,34H35V35H34zM36,34H37V35H36zM38,34H39V35H38zM2,35H3V36H2zM4,35H5V36H4zM5,35H6V36H5zM6,35H7V36H6zM8,35H9V36H8zM10,35H11V36H10zM11,35H12V36H11zM13,35H14V36H13zM16,35H17V36H16zM17,35H18V36H17zM20,35H21V36H20zM21,35H22V36H21zM22,35H23V36H22zM25,35H26V36H25zM31,35H32V36H31zM32,35H33V36H32zM34,35H35V36H34zM36,35H37V36H36zM38,35H39V36H38zM2,36H3V37H2zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM8,36H9V37H8zM10,36H11V37H10zM12,36H13V37H12zM13,36H14V37H13zM14,36H15V37H14zM16,36H17V37H16zM17,36H18V37H17zM18,36H19V37H18zM20,36H21V37H20zM22,36H23V37H22zM24,36H25V37H24zM28,36H29V37H28zM30,36H31V37H30zM37,36H38V37H37zM38,36H39V37H38zM2,37H3V38H2zM8,37H9V38H8zM12,37H13V38H12zM14,37H15V38H14zM15,37H16V38H15zM16,37H17V38H16zM17,37H18V38H17zM22,37H23V38H22zM23,37H24V38H23zM24,37H25V38H24zM25,37H26V38H25zM29,37H30V38H29zM30,37H31V38H30zM31,37H32V38H31zM32,37H33V38H32zM34,37H35V38H34zM38,37H39V38H38zM2,38H3V39H2zM3,38H4V39H3zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM7,38H8V39H7zM8,38H9V39H8zM10,38H11V39H10zM11,38H12V39H11zM12,38H13V39H12zM15,38H16V39H15zM16,38H17V39H16zM17,38H18V39H17zM18,38H19V39H18zM19,38H20V39H19zM20,38H21V39H20zM21,38H22V39H21zM22,38H23V39H22zM24,38H25V39H24zM25,38H26V39H25zM26,38H27V39H26zM27,38H28V39H27zM28,38H29V39H28zM31,38H32V39H31zM34,38H35V39H34zM35,38H36V39H35zM36,38H37V39H36zM37,38H38V39H37zM38,38H39V39H38z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none" /></svg></template>
-
-<script>
-/* =====================================================================
-   FAÇA SUA COMIDA — Fábrica de Jogos ARCKHÉ (versêo 0.2.0)
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"> <title>Faça sua Comida — Fábrica de Jogos ARCKHÉ</title> <style>:root{--amarelo:#6C67BD;--preto:#0a0a14;--texto:#f5f5f5;--painel:#1a1a2ee6;--borda:#26263a}html{overflow-x:hidden;overflow-y:auto;overscroll-behavior:none}body,html{margin:0;background:var(--preto);color:var(--texto);touch-action:pan-y;user-select:none;-webkit-user-select:none;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}#c{display:block;position:fixed;inset:0;width:100vw;height:100vh;touch-action:none}#hud{position:fixed;top:0;left:0;right:0;padding:7px 10px 6px;display:flex;flex-direction:column;gap:6px;background:#0a0a14;border-bottom:2px solid #000;z-index:2;font-weight:800}.l1{display:flex;align-items:center;gap:10px;font-size:clamp(15px,2.4vw,21px)}#hud-moedas{color:var(--amarelo);min-width:72px;display:inline-block}#hud-moedas.bump{animation:bump .35s}@keyframes bump{40%{transform:scale(1.3)}}#nivel{flex:1;display:flex;align-items:center;gap:8px;min-width:0}#nv-txt{color:var(--amarelo);white-space:nowrap;font-size:clamp(13px,2vw,17px)}.barra{height:10px;background:#00000088;border-radius:6px;overflow:hidden;border:1px solid #3f3f46}.barra>div{height:100%;width:0;background:var(--amarelo);border-radius:6px;transition:width .25s}#nivel .barra{flex:1}#xp-barra{background:linear-gradient(90deg,#22c55e,#a3e635)!important}#hud-tempo{white-space:nowrap}.l2{display:flex;gap:8px;align-items:stretch}#missao{flex:1;background:var(--painel);border:2px solid var(--amarelo);border-radius:12px;padding:4px 10px 5px;min-width:0}#missao .topo{display:flex;justify-content:space-between;gap:8px;font-size:clamp(14px,2vw,17px)}#m-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#m-prog{color:var(--amarelo);white-space:nowrap}#missao .barra{margin-top:4px;height:6px}#m-barra{background:#22c55e!important}#missao.festa{animation:pop .9s ease-out}@keyframes pop{0%{transform:scale(1)}25%{transform:scale(1.06);background:#6c67bd;color:#0a0a14}100%{transform:scale(1)}}#b-loja{padding:6px 12px;white-space:nowrap}#b-loja.pode{animation:pulsa 1s infinite}@keyframes pulsa{50%{box-shadow:0 0 0 4px #6c67bd99,0 4px 0 #6c67bd}}.btn{background:var(--amarelo);color:#0a0a14;border:0;border-radius:12px;font-weight:800;padding:12px 16px;font-size:clamp(14px,2vw,17px);cursor:pointer;box-shadow:0 4px 0 #6c67bd}.btn:disabled{background:#555;color:#bbb;box-shadow:none}.btn.sec{background:#1f2937;color:#fff;box-shadow:0 4px 0 #000}#tela{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(12,12,16,.9);z-index:5}#tela .caixa{max-width:560px;width:calc(100% - 32px);max-height:calc(100% - 24px);overflow:auto;text-align:center;padding:20px;border:1px solid #333;border-radius:16px;background:#14141f;box-sizing:border-box}#tela h1{margin:.2em 0;font-size:clamp(28px,6vw,46px);color:var(--amarelo)}#tela p{line-height:1.45;color:#d4d4d8}#tela .linha{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}#tela table{margin:10px auto;border-collapse:collapse;font-size:17px}#tela td{padding:4px 12px;text-align:left}#tela .nv{display:inline-block;background:#1f2937;border-radius:10px;padding:8px 14px;font-weight:800;color:var(--amarelo)}.cards{display:grid;gap:10px;margin:12px 0}.card{display:flex;align-items:center;gap:10px;background:#1f1f29;border:1px solid #333;border-radius:12px;padding:10px;text-align:left;font-weight:800}.card .e{font-size:30px}.card .t{flex:1}.card small{color:#a1a1aa;display:block;font-weight:400;margin-top:2px}#aviso{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);background:#000d;padding:8px 14px;border-radius:10px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .3s;max-width:calc(100% - 40px);text-align:center;font-size:clamp(13px,2vw,16px);z-index:3}#festa{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;opacity:0;z-index:4;width:92%}#festa .g{font-size:clamp(32px,8vw,68px);font-weight:900;color:var(--amarelo);-webkit-text-stroke:2px #0a0a14;text-shadow:0 5px 0 #0a0a14}#festa .p{font-size:clamp(15px,2.6vw,22px);font-weight:800;color:#fff;text-shadow:0 2px 4px #000,0 0 8px #000;margin-top:6px}#festa.mostra{animation:festa 2.6s ease-out}@keyframes festa{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}20%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}#rodape{position:fixed;bottom:48px;left:0;right:0;text-align:center;font-size:11px;color:#71717a;pointer-events:none;z-index:1}.hidden{display:none!important}pre{text-align:left;background:#0b0b0f;padding:10px;border-radius:10px;overflow:auto;max-height:40vh;font-size:12px;white-space:pre-wrap}#rolagem{position:relative;z-index:4;pointer-events:none}#espaco{height:calc(100vh - 46px);height:calc(100dvh - 46px)}#painel{pointer-events:auto;background:var(--preto);touch-action:pan-y;text-align:center;padding-bottom:28px}#puxador{display:block;width:100%;height:46px;border:0;background:var(--amarelo);color:#0a0a14;cursor:pointer;font:800 clamp(14px,3.8vw,18px)/46px Sora,system-ui,sans-serif;box-shadow:0 -4px 14px #0008}#painel .faixa-g{background:var(--amarelo);color:#0a0a14;font:800 clamp(24px,7vw,44px)/1.15 Sora,system-ui,sans-serif;padding:22px 16px 26px;border-top:4px solid var(--preto)}#painel .faixa-g b{display:inline-block;background:var(--preto);color:var(--amarelo);padding:2px 14px;border-radius:10px;margin-top:8px}#painel .qr-g{display:inline-block;background:#fff;color:#111;border-radius:16px;padding:14px 14px 10px;margin:22px 16px 10px}#painel .qr-g svg{width:min(64vw,260px);height:auto;display:block}#painel .qr-g p{margin:8px 0 0;font-weight:800}#painel .acoes-p{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 16px}#painel .txt-p{color:#d4d4d8;max-width:520px;margin:10px auto 0;padding:0 16px;line-height:1.5}#painel a{color:var(--amarelo)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <canvas id="c"></canvas> <div id="hud"> <div class="l1"> <span id="hud-moedas">🪙 0</span> <div id="nivel"><span id="nv-txt">⭐ Nível 1</span><div class="barra"><div id="xp-barra"></div></div></div> <span id="hud-tempo">⏱ 4:00</span> </div> <div class="l2"> <div id="missao"> <div class="topo"><span id="m-txt">🎯 Missão</span><span id="m-prog">0/1</span></div> <div class="barra"><div id="m-barra"></div></div> </div> <button class="btn" id="b-loja">🛒 Loja</button> </div> </div> <div id="aviso"></div> <div id="festa"><div class="g" id="festa-g"></div><div class="p" id="festa-p"></div></div> <div id="rodape">Fábrica de Jogos ARCKHÉ · v0.2.0</div> <div id="rolagem"> <div id="espaco"></div> <div id="painel"> <button id="puxador">⬆ ARCKHÉ AI · Jogue no seu celular</button> <div class="faixa-g">Aprenda a criar jogos com IA<br>de graça<br><b>Arckhé</b></div> <div class="qr-g"><div id="qr-painel"></div><p>📱 Jogue no seu celular</p></div> <div class="acoes-p"> <button class="btn" id="p-baixar">⬇ Baixar o jogo</button> <button class="btn" id="p-voltar">⬆ Voltar ao jogo</button> </div> <p class="txt-p">Baixe o jogo, abra num editor de texto e mude o <b>CONFIG</b>. Depois peça para uma IA criar ingredientes, cardápios e missões novas. Mais jogos na <a href="../../">Fábrica de Jogos ARCKHÉ</a> · cursos grátis em <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a></p> </div> </div> <div id="tela"><div class="caixa" id="tela-conteudo"></div></div> <template id="tpl-qr"><svg version="1.1" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM11,2H12V3H11zM16,2H17V3H16zM20,2H21V3H20zM21,2H22V3H21zM22,2H23V3H22zM25,2H26V3H25zM26,2H27V3H26zM30,2H31V3H30zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM35,2H36V3H35zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM2,3H3V4H2zM8,3H9V4H8zM11,3H12V4H11zM13,3H14V4H13zM16,3H17V4H16zM17,3H18V4H17zM22,3H23V4H22zM23,3H24V4H23zM27,3H28V4H27zM29,3H30V4H29zM32,3H33V4H32zM38,3H39V4H38zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM12,4H13V5H12zM15,4H16V5H15zM18,4H19V5H18zM20,4H21V5H20zM23,4H24V5H23zM24,4H25V5H24zM26,4H27V5H26zM28,4H29V5H28zM32,4H33V5H32zM34,4H35V5H34zM35,4H36V5H35zM36,4H37V5H36zM38,4H39V5H38zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM13,5H14V6H13zM14,5H15V6H14zM16,5H17V6H16zM19,5H20V6H19zM21,5H22V6H21zM22,5H23V6H22zM24,5H25V6H24zM26,5H27V6H26zM27,5H28V6H27zM30,5H31V6H30zM32,5H33V6H32zM34,5H35V6H34zM35,5H36V6H35zM36,5H37V6H36zM38,5H39V6H38zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM13,6H14V7H13zM15,6H16V7H15zM20,6H21V7H20zM21,6H22V7H21zM22,6H23V7H22zM25,6H26V7H25zM27,6H28V7H27zM30,6H31V7H30zM32,6H33V7H32zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM38,6H39V7H38zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM11,7H12V8H11zM12,7H13V8H12zM13,7H14V8H13zM14,7H15V8H14zM15,7H16V8H15zM18,7H19V8H18zM22,7H23V8H22zM23,7H24V8H23zM24,7H25V8H24zM26,7H27V8H26zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM32,7H33V8H32zM38,7H39V8H38zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM30,8H31V9H30zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM35,8H36V9H35zM36,8H37V9H36zM37,8H38V9H37zM38,8H39V9H38zM10,9H11V10H10zM11,9H12V10H11zM17,9H18V10H17zM20,9H21V10H20zM23,9H24V10H23zM24,9H25V10H24zM25,9H26V10H25zM28,9H29V10H28zM29,9H30V10H29zM30,9H31V10H30zM2,10H3V11H2zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM7,10H8V11H7zM8,10H9V11H8zM12,10H13V11H12zM13,10H14V11H13zM15,10H16V11H15zM19,10H20V11H19zM24,10H25V11H24zM25,10H26V11H25zM26,10H27V11H26zM27,10H28V11H27zM28,10H29V11H28zM29,10H30V11H29zM32,10H33V11H32zM33,10H34V11H33zM34,10H35V11H34zM35,10H36V11H35zM36,10H37V11H36zM3,11H4V12H3zM4,11H5V12H4zM6,11H7V12H6zM7,11H8V12H7zM10,11H11V12H10zM12,11H13V12H12zM17,11H18V12H17zM18,11H19V12H18zM20,11H21V12H20zM21,11H22V12H21zM22,11H23V12H22zM24,11H25V12H24zM25,11H26V12H25zM27,11H28V12H27zM30,11H31V12H30zM33,11H34V12H33zM35,11H36V12H35zM36,11H37V12H36zM37,11H38V12H37zM2,12H3V13H2zM5,12H6V13H5zM6,12H7V13H6zM8,12H9V13H8zM11,12H12V13H11zM14,12H15V13H14zM22,12H23V13H22zM24,12H25V13H24zM27,12H28V13H27zM28,12H29V13H28zM29,12H30V13H29zM30,12H31V13H30zM33,12H34V13H33zM37,12H38V13H37zM38,12H39V13H38zM2,13H3V14H2zM3,13H4V14H3zM4,13H5V14H4zM9,13H10V14H9zM10,13H11V14H10zM13,13H14V14H13zM15,13H16V14H15zM18,13H19V14H18zM22,13H23V14H22zM23,13H24V14H23zM24,13H25V14H24zM25,13H26V14H25zM26,13H27V14H26zM30,13H31V14H30zM31,13H32V14H31zM32,13H33V14H32zM33,13H34V14H33zM34,13H35V14H34zM38,13H39V14H38zM6,14H7V15H6zM8,14H9V15H8zM9,14H10V15H9zM10,14H11V15H10zM11,14H12V15H11zM14,14H15V15H14zM19,14H20V15H19zM21,14H22V15H21zM26,14H27V15H26zM27,14H28V15H27zM28,14H29V15H28zM31,14H32V15H31zM32,14H33V15H32zM34,14H35V15H34zM35,14H36V15H35zM36,14H37V15H36zM37,14H38V15H37zM38,14H39V15H38zM11,15H12V16H11zM12,15H13V16H12zM13,15H14V16H13zM16,15H17V16H16zM18,15H19V16H18zM20,15H21V16H20zM21,15H22V16H21zM22,15H23V16H22zM23,15H24V16H23zM25,15H26V16H25zM26,15H27V16H26zM30,15H31V16H30zM33,15H34V16H33zM5,16H6V17H5zM6,16H7V17H6zM8,16H9V17H8zM9,16H10V17H9zM15,16H16V17H15zM16,16H17V17H16zM17,16H18V17H17zM20,16H21V17H20zM26,16H27V17H26zM27,16H28V17H27zM28,16H29V17H28zM29,16H30V17H29zM33,16H34V17H33zM34,16H35V17H34zM35,16H36V17H35zM37,16H38V17H37zM38,16H39V17H38zM3,17H4V18H3zM4,17H5V18H4zM6,17H7V18H6zM9,17H10V18H9zM11,17H12V18H11zM12,17H13V18H12zM13,17H14V18H13zM18,17H19V18H18zM21,17H22V18H21zM23,17H24V18H23zM24,17H25V18H24zM25,17H26V18H25zM26,17H27V18H26zM28,17H29V18H28zM29,17H30V18H29zM30,17H31V18H30zM33,17H34V18H33zM34,17H35V18H34zM5,18H6V19H5zM8,18H9V19H8zM9,18H10V19H9zM14,18H15V19H14zM15,18H16V19H15zM16,18H17V19H16zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM20,18H21V19H20zM24,18H25V19H24zM26,18H27V19H26zM27,18H28V19H27zM28,18H29V19H28zM29,18H30V19H29zM31,18H32V19H31zM32,18H33V19H32zM34,18H35V19H34zM36,18H37V19H36zM38,18H39V19H38zM6,19H7V20H6zM7,19H8V20H7zM9,19H10V20H9zM10,19H11V20H10zM11,19H12V20H11zM12,19H13V20H12zM13,19H14V20H13zM14,19H15V20H14zM15,19H16V20H15zM17,19H18V20H17zM20,19H21V20H20zM21,19H22V20H21zM22,19H23V20H22zM24,19H25V20H24zM25,19H26V20H25zM35,19H36V20H35zM37,19H38V20H37zM4,20H5V21H4zM6,20H7V21H6zM7,20H8V21H7zM8,20H9V21H8zM11,20H12V21H11zM12,20H13V21H12zM14,20H15V21H14zM15,20H16V21H15zM16,20H17V21H16zM17,20H18V21H17zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM22,20H23V21H22zM24,20H25V21H24zM27,20H28V21H27zM28,20H29V21H28zM29,20H30V21H29zM30,20H31V21H30zM31,20H32V21H31zM33,20H34V21H33zM36,20H37V21H36zM37,20H38V21H37zM38,20H39V21H38zM4,21H5V22H4zM10,21H11V22H10zM11,21H12V22H11zM13,21H14V22H13zM14,21H15V22H14zM15,21H16V22H15zM16,21H17V22H16zM17,21H18V22H17zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM26,21H27V22H26zM28,21H29V22H28zM33,21H34V22H33zM38,21H39V22H38zM4,22H5V23H4zM5,22H6V23H5zM6,22H7V23H6zM8,22H9V23H8zM10,22H11V23H10zM11,22H12V23H11zM12,22H13V23H12zM14,22H15V23H14zM17,22H18V23H17zM19,22H20V23H19zM20,22H21V23H20zM21,22H22V23H21zM22,22H23V23H22zM24,22H25V23H24zM26,22H27V23H26zM27,22H28V23H27zM28,22H29V23H28zM29,22H30V23H29zM30,22H31V23H30zM31,22H32V23H31zM32,22H33V23H32zM34,22H35V23H34zM35,22H36V23H35zM36,22H37V23H36zM6,23H7V24H6zM7,23H8V24H7zM9,23H10V24H9zM10,23H11V24H10zM12,23H13V24H12zM13,23H14V24H13zM14,23H15V24H14zM15,23H16V24H15zM16,23H17V24H16zM18,23H19V24H18zM19,23H20V24H19zM20,23H21V24H20zM21,23H22V24H21zM22,23H23V24H22zM23,23H24V24H23zM25,23H26V24H25zM27,23H28V24H27zM30,23H31V24H30zM35,23H36V24H35zM37,23H38V24H37zM3,24H4V25H3zM4,24H5V25H4zM5,24H6V25H5zM7,24H8V25H7zM8,24H9V25H8zM10,24H11V25H10zM16,24H17V25H16zM17,24H18V25H17zM18,24H19V25H18zM19,24H20V25H19zM23,24H24V25H23zM24,24H25V25H24zM27,24H28V25H27zM28,24H29V25H28zM29,24H30V25H29zM30,24H31V25H30zM31,24H32V25H31zM33,24H34V25H33zM34,24H35V25H34zM35,24H36V25H35zM37,24H38V25H37zM38,24H39V25H38zM2,25H3V26H2zM3,25H4V26H3zM6,25H7V26H6zM11,25H12V26H11zM14,25H15V26H14zM16,25H17V26H16zM17,25H18V26H17zM18,25H19V26H18zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM28,25H29V26H28zM29,25H30V26H29zM31,25H32V26H31zM33,25H34V26H33zM34,25H35V26H34zM4,26H5V27H4zM5,26H6V27H5zM8,26H9V27H8zM9,26H10V27H9zM12,26H13V27H12zM15,26H16V27H15zM20,26H21V27H20zM24,26H25V27H24zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM31,26H32V27H31zM32,26H33V27H32zM34,26H35V27H34zM36,26H37V27H36zM38,26H39V27H38zM2,27H3V28H2zM4,27H5V28H4zM5,27H6V28H5zM9,27H10V28H9zM10,27H11V28H10zM13,27H14V28H13zM14,27H15V28H14zM16,27H17V28H16zM17,27H18V28H17zM18,27H19V28H18zM19,27H20V28H19zM20,27H21V28H20zM21,27H22V28H21zM22,27H23V28H22zM25,27H26V28H25zM27,27H28V28H27zM28,27H29V28H28zM30,27H31V28H30zM33,27H34V28H33zM35,27H36V28H35zM2,28H3V29H2zM8,28H9V29H8zM10,28H11V29H10zM11,28H12V29H11zM12,28H13V29H12zM19,28H20V29H19zM22,28H23V29H22zM23,28H24V29H23zM24,28H25V29H24zM26,28H27V29H26zM29,28H30V29H29zM30,28H31V29H30zM31,28H32V29H31zM32,28H33V29H32zM37,28H38V29H37zM38,28H39V29H38zM2,29H3V30H2zM4,29H5V30H4zM7,29H8V30H7zM9,29H10V30H9zM10,29H11V30H10zM11,29H12V30H11zM14,29H15V30H14zM15,29H16V30H15zM16,29H17V30H16zM18,29H19V30H18zM21,29H22V30H21zM23,29H24V30H23zM24,29H25V30H24zM25,29H26V30H25zM28,29H29V30H28zM30,29H31V30H30zM31,29H32V30H31zM32,29H33V30H32zM33,29H34V30H33zM35,29H36V30H35zM37,29H38V30H37zM2,30H3V31H2zM5,30H6V31H5zM6,30H7V31H6zM7,30H8V31H7zM8,30H9V31H8zM11,30H12V31H11zM13,30H14V31H13zM14,30H15V31H14zM19,30H20V31H19zM20,30H21V31H20zM22,30H23V31H22zM24,30H25V31H24zM27,30H28V31H27zM28,30H29V31H28zM30,30H31V31H30zM31,30H32V31H31zM32,30H33V31H32zM33,30H34V31H33zM34,30H35V31H34zM35,30H36V31H35zM36,30H37V31H36zM37,30H38V31H37zM10,31H11V32H10zM15,31H16V32H15zM19,31H20V32H19zM21,31H22V32H21zM22,31H23V32H22zM23,31H24V32H23zM25,31H26V32H25zM28,31H29V32H28zM29,31H30V32H29zM30,31H31V32H30zM34,31H35V32H34zM35,31H36V32H35zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM7,32H8V33H7zM8,32H9V33H8zM12,32H13V33H12zM13,32H14V33H13zM17,32H18V33H17zM19,32H20V33H19zM22,32H23V33H22zM23,32H24V33H23zM26,32H27V33H26zM27,32H28V33H27zM30,32H31V33H30zM32,32H33V33H32zM34,32H35V33H34zM36,32H37V33H36zM37,32H38V33H37zM38,32H39V33H38zM2,33H3V34H2zM8,33H9V34H8zM10,33H11V34H10zM11,33H12V34H11zM13,33H14V34H13zM15,33H16V34H15zM17,33H18V34H17zM19,33H20V34H19zM20,33H21V34H20zM21,33H22V34H21zM23,33H24V34H23zM24,33H25V34H24zM26,33H27V34H26zM28,33H29V34H28zM30,33H31V34H30zM34,33H35V34H34zM35,33H36V34H35zM37,33H38V34H37zM38,33H39V34H38zM2,34H3V35H2zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM8,34H9V35H8zM10,34H11V35H10zM11,34H12V35H11zM13,34H14V35H13zM15,34H16V35H15zM17,34H18V35H17zM18,34H19V35H18zM25,34H26V35H25zM26,34H27V35H26zM27,34H28V35H27zM29,34H30V35H29zM30,34H31V35H30zM31,34H32V35H31zM32,34H33V35H32zM33,34H34V35H33zM34,34H35V35H34zM36,34H37V35H36zM38,34H39V35H38zM2,35H3V36H2zM4,35H5V36H4zM5,35H6V36H5zM6,35H7V36H6zM8,35H9V36H8zM10,35H11V36H10zM11,35H12V36H11zM13,35H14V36H13zM16,35H17V36H16zM17,35H18V36H17zM20,35H21V36H20zM21,35H22V36H21zM22,35H23V36H22zM25,35H26V36H25zM31,35H32V36H31zM32,35H33V36H32zM34,35H35V36H34zM36,35H37V36H36zM38,35H39V36H38zM2,36H3V37H2zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM8,36H9V37H8zM10,36H11V37H10zM12,36H13V37H12zM13,36H14V37H13zM14,36H15V37H14zM16,36H17V37H16zM17,36H18V37H17zM18,36H19V37H18zM20,36H21V37H20zM22,36H23V37H22zM24,36H25V37H24zM28,36H29V37H28zM30,36H31V37H30zM37,36H38V37H37zM38,36H39V37H38zM2,37H3V38H2zM8,37H9V38H8zM12,37H13V38H12zM14,37H15V38H14zM15,37H16V38H15zM16,37H17V38H16zM17,37H18V38H17zM22,37H23V38H22zM23,37H24V38H23zM24,37H25V38H24zM25,37H26V38H25zM29,37H30V38H29zM30,37H31V38H30zM31,37H32V38H31zM32,37H33V38H32zM34,37H35V38H34zM38,37H39V38H38zM2,38H3V39H2zM3,38H4V39H3zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM7,38H8V39H7zM8,38H9V39H8zM10,38H11V39H10zM11,38H12V39H11zM12,38H13V39H12zM15,38H16V39H15zM16,38H17V39H16zM17,38H18V39H17zM18,38H19V39H18zM19,38H20V39H19zM20,38H21V39H20zM21,38H22V39H21zM22,38H23V39H22zM24,38H25V39H24zM25,38H26V39H25zM26,38H27V39H26zM27,38H28V39H27zM28,38H29V39H28zM31,38H32V39H31zM34,38H35V39H34zM35,38H36V39H35zM36,38H37V39H36zM37,38H38V39H37zM38,38H39V39H38z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></template> <script> /* =====================================================================
+   FAÇA SUA COMIDA — Fábrica de Jogos ARCKHÉ (versão 0.2.0)
    ---------------------------------------------------------------------
-   QUER CRIAR A SUA VERSêO? Comece mudando os valores do CONFIG abaixo.
+   QUER CRIAR A SUA VERSão? Comece mudando os valores do CONFIG abaixo.
    Salve o arquivo e abra de novo no navegador para ver o efeito.
    Depois, peça para uma IA: "neste jogo, adicione um cardápio de..."
    ===================================================================== */
@@ -169,7 +47,7 @@ const CONFIG = {
   pacienciaPorNivel: -1.5,     // a cada nível, ele espera um pouco menos
   pacienciaMinima: 24,         // nunca espera menos que isso
   pacienciaPorItem: 2,         // pedido grande = mais paciência
-  intervaloCliente: 0.7,       // segundos até chegar um cliente novo no balcêo vazio
+  intervaloCliente: 0.7,       // segundos até chegar um cliente novo no balcão vazio
   dicaAteNivel: 2,             // até esse nível, o próximo ingrediente certo pisca (ajuda de quem está começando)
 
   // ---------- DINHEIRO E RAPIDEZ ----------
@@ -179,14 +57,14 @@ const CONFIG = {
   segundosPorItem: 1.8,        // tempo "justo" por ingrediente; mais rápido que isso = gorjeta cheia
 
   // ---------- NÍVEIS ----------
-  // XP: 1 por cliente atendido (+1 se foi rápido) e +2 por missêo.
+  // XP: 1 por cliente atendido (+1 se foi rápido) e +2 por missão.
   xpParaSubir: [4, 6, 7, 8, 9, 10, 11, 12, 13, 14],  // XP para ir do nível 1→2, 2→3...; depois repete o último
   moedasPorNivel: 10,          // bônus ao subir de nível (vezes o número do nível)
 
   // ---------- INGREDIENTES ----------
   // nivel: a partir de qual nível ele aparece · cor: usada se você criar um ingrediente sem desenho próprio
   ingredientes: {
-    pao:         { nome: "Pêo",         nivel: 1,  cor: "#e8a33d" },
+    pao:         { nome: "Pão",         nivel: 1,  cor: "#e8a33d" },
     carne:       { nome: "Carne",       nivel: 1,  cor: "#6b3a1f" },
     queijo:      { nome: "Queijo",      nivel: 2,  cor: "#6c67bd" },
     alface:      { nome: "Alface",      nivel: 2,  cor: "#4ade80" },
@@ -197,7 +75,7 @@ const CONFIG = {
     mussarela:   { nome: "Mussarela",   nivel: 3,  cor: "#AA85B1" },
     calabresa:   { nome: "Calabresa",   nivel: 4,  cor: "#b91c1c" },
     azeitona:    { nome: "Azeitona",    nivel: 6,  cor: "#1f2937" },
-    manjericao:  { nome: "Manjericêo",  nivel: 8,  cor: "#16a34a" },
+    manjericao:  { nome: "Manjericão",  nivel: 8,  cor: "#16a34a" },
     acai:        { nome: "Açaí",        nivel: 5,  cor: "#6b21a8" },
     banana:      { nome: "Banana",      nivel: 5,  cor: "#AA85B1" },
     granola:     { nome: "Granola",     nivel: 5,  cor: "#6C67BD" },
@@ -208,7 +86,7 @@ const CONFIG = {
     milho:       { nome: "Milho",       nivel: 8,  cor: "#6c67bd" },
     alga:        { nome: "Alga",        nivel: 9,  cor: "#14532d" },
     arroz:       { nome: "Arroz",       nivel: 9,  cor: "#f8fafc" },
-    salmao:      { nome: "Salmêo",      nivel: 9,  cor: "#fb923c" },
+    salmao:      { nome: "Salmão",      nivel: 9,  cor: "#fb923c" },
     pepino:      { nome: "Pepino",      nivel: 10, cor: "#15803d" },
     gergelim:    { nome: "Gergelim",    nivel: 11, cor: "#fef3c7" },
   },
@@ -234,18 +112,18 @@ const CONFIG = {
   // precos: um preço por nível da melhoria (a lista acaba = nível máximo)
   melhorias: {
     chapa:     { nome: "Chapa mais rápida", emoji: "🔥", desc: "Ingredientes chegam mais rápido na bandeja", precos: [30, 70, 140, 250] },
-    balcao:    { nome: "Mais um balcêo",    emoji: "🪑", desc: "Mais um cliente ao mesmo tempo",           precos: [45, 140] },
-    decoracao: { nome: "Decoraçêo",         emoji: "🪴", desc: "Clientes esperam mais e dêo mais gorjeta", precos: [35, 90, 200] },
+    balcao:    { nome: "Mais um balcão",    emoji: "🪑", desc: "Mais um cliente ao mesmo tempo",           precos: [45, 140] },
+    decoracao: { nome: "Decoração",         emoji: "🪴", desc: "Clientes esperam mais e dão mais gorjeta", precos: [35, 90, 200] },
   },
   efeitoChapa: 0.25,           // cada nível da chapa corta 25% do tempo de preparo
-  decoracaoPaciencia: 6,       // +6 s de paciência por nível de decoraçêo
-  decoracaoGorjeta: 0.15,      // +15% de gorjeta por nível de decoraçêo
+  decoracaoPaciencia: 6,       // +6 s de paciência por nível de decoração
+  decoracaoGorjeta: 0.15,      // +15% de gorjeta por nível de decoração
 
   // ---------- MISSÕES ----------
-  // Sempre tem 1 missêo na tela. Cumpriu? Comemoraçêo, moedas, XP e a próxima na hora.
+  // Sempre tem 1 missão na tela. Cumpriu? Comemoração, moedas, XP e a próxima na hora.
   // tipo: "atender" (clientes) · "prato" (prato: id do cardápio) · "combo" (seguidos sem erro)
   //       "gorjeta" (moedas de gorjeta) · "rapido" (monte e entregue em até "segundos") · "melhoria" (compre na loja)
-  prazoMissao: 45,             // se demorar mais que isso, vem outra missêo (sem castigo)
+  prazoMissao: 45,             // se demorar mais que isso, vem outra missão (sem castigo)
   xpMissao: 2,
   missoes: [
     { tipo: "atender",  n: 2,  texto: "Atenda {n} clientes",          premio: 15 },
@@ -272,7 +150,7 @@ const CONFIG = {
     chegou:  ["Oi!", "Tô com fome!", "Capricha!", "Olá!"],
     feliz:   ["Delícia!", "Perfeito!", "Hmmm!", "Voltarei!", "Top!"],
     rapido:  ["Que rápido!", "Uau, voou!", "Relâmpago!"],
-    erro:    ["Nêo foi isso que pedi!", "Ordem errada!", "Hmm... tá diferente"],
+    erro:    ["Não foi isso que pedi!", "Ordem errada!", "Hmm... tá diferente"],
     demorou: ["Demorou demais!", "Vou embora..."],
   },
   cores: { parede: "#ffedd5", azulejo: "#fed7aa", balcao: "#6C67BD", balcaoTopo: "#c2650f", bandeja: "#292524", despensa: "#18181b" },
@@ -280,7 +158,7 @@ const CONFIG = {
 /* ===================== daqui para baixo é o motor ===================== */
 
 const VERSAO = "0.2.0";
-const FONTE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML;  // cópia do jogo para o botêo "Baixar"
+const FONTE_HTML = "<!doctype html>\n" + document.documentElement.outerHTML;  // cópia do jogo para o botão "Baixar"
 const cv = document.getElementById("c"), ctx = cv.getContext("2d");
 const $ = id => document.getElementById(id);
 const QR_SVG = $("tpl-qr").innerHTML;     // o desenho do QR code (fica no <template> lá em cima)
@@ -324,7 +202,7 @@ const somAcerto = () => [660, 880, 1100].forEach((f, i) => som(f, 0.12, "triangl
 const somErro = () => som(170, 0.28, "sawtooth");
 const somFesta = () => [523, 659, 784, 1047].forEach((f, i) => som(f, 0.16, "triangle", i * 0.09));
 
-// ---------- avisos e comemoraçêo ----------
+// ---------- avisos e comemoração ----------
 let avisoTimer = 0;
 function aviso(txt) { const a = $("aviso"); a.textContent = txt; a.style.opacity = 1; avisoTimer = 1.8; }
 function festa(grande, pequeno) {
@@ -338,7 +216,7 @@ function redimensiona() { dpr = window.devicePixelRatio || 1; cv.width = innerWi
 addEventListener("resize", redimensiona); redimensiona();
 
 // ---------- regras de nível ----------
-let J = null;                 // estado da partida (null = ainda nêo começou)
+let J = null;                 // estado da partida (null = ainda não começou)
 let rodando = false, pausado = false;
 const nivelAtual = () => J ? J.nivel : (salvo.nivel || 1);
 const xpPrecisa = n => CONFIG.xpParaSubir[Math.min(n - 1, CONFIG.xpParaSubir.length - 1)];
@@ -523,7 +401,7 @@ function cumpreMissao() {
   const d = J.missao.def;
   J.feitas.add(J.missao.idx); J.missoesCumpridas++;
   ganhaMoedas(d.premio);
-  festa("✅ MISSêO CUMPRIDA!", `+${d.premio} 🪙   +${CONFIG.xpMissao} XP`); somFesta();
+  festa("✅ MISSão CUMPRIDA!", `+${d.premio} 🪙   +${CONFIG.xpMissao} XP`); somFesta();
   const r = $("missao").getBoundingClientRect();
   confete(r.left + r.width / 2, r.bottom + 10);
   novaMissao();
@@ -595,7 +473,7 @@ function demo(dt) {
   const k = c.montado.length + c.fila;
   if (k < c.pedido.length) {
     let id = c.pedido[k];
-    if (Math.random() < 0.04) { const outros = idsDespensa().filter(x => x !== id); if (outros.length) id = sorteia(outros); }  // às vezes erra, para mostrar a reclamaçêo
+    if (Math.random() < 0.04) { const outros = idsDespensa().filter(x => x !== id); if (outros.length) id = sorteia(outros); }  // às vezes erra, para mostrar a reclamação
     tocaIngrediente(id);
   } else if (!c.pendente) { J.acaoDemo = 0.5; entregar(c); }
 }
@@ -607,7 +485,7 @@ function passo(dt) {
   if (!J || !rodando || pausado) return;
   J.t += dt; J.tempo -= dt;
   if (J.tempo <= 0) { J.tempo = 0; fimDoDia(); return; }
-  // clientes chegam, esperam e vêo embora
+  // clientes chegam, esperam e vão embora
   for (let i = 0; i < MAX_BALCOES; i++) {
     const c = J.clientes[i];
     if (!c) { if (i < J.balcoes && (J.espera[i] -= dt) <= 0) J.clientes[i] = novoCliente(); continue; }
@@ -631,8 +509,8 @@ function passo(dt) {
     const c = v.cliente; c.montado.push(v.id); c.fila--;
     if (c.pendente && c.fila === 0) { c.pendente = false; entregar(c); }
   }
-  // missêo que demora demais é trocada (sem castigo)
-  if (J.t - J.missao.inicio > CONFIG.prazoMissao) { aviso("⏳ Essa demorou. Bora outra missêo!"); J.feitas.add(J.missao.idx); novaMissao(); }
+  // missão que demora demais é trocada (sem castigo)
+  if (J.t - J.missao.inicio > CONFIG.prazoMissao) { aviso("⏳ Essa demorou. Bora outra missão!"); J.feitas.add(J.missao.idx); novaMissao(); }
   if (DEMO) demo(dt);
   atualizaHUD();
 }
@@ -903,7 +781,7 @@ function desenhaMontagem(c, cx, cy, S) {
   }
 }
 
-// ---------- cena: parede, clientes, balões e balcêo ----------
+// ---------- cena: parede, clientes, balões e balcão ----------
 function desenhaCliente(cl, s, sel, t) {
   const sc = escalaCliente(s);
   let x = s.x;
@@ -998,7 +876,7 @@ function desenhaCena(t) {
   ctx.strokeStyle = CONFIG.cores.azulejo; ctx.lineWidth = 2;
   for (let x = c.x + 18; x < c.x + c.w; x += 36) { ctx.beginPath(); ctx.moveTo(x, c.y); ctx.lineTo(x, c.y + c.h); ctx.stroke(); }
   for (let y = c.y + 18; y < c.y + c.h; y += 36) { ctx.beginPath(); ctx.moveTo(c.x, y); ctx.lineTo(c.x + c.w, y); ctx.stroke(); }
-  // decoraçêo nível 3: toldo listrado
+  // decoração nível 3: toldo listrado
   if (dec >= 3) {
     ctx.lineWidth = 2; ctx.strokeStyle = CONTORNO;
     for (let i = 0, x = c.x; x < c.x + c.w; i++, x += 40) {
@@ -1006,7 +884,7 @@ function desenhaCena(t) {
       fs(i % 2 ? "#fff" : "#ef4444");
     }
   }
-  // decoraçêo nível 2: varal de luzes
+  // decoração nível 2: varal de luzes
   if (dec >= 2) {
     ctx.strokeStyle = "#44403c"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(c.x, c.y + 8);
     for (let x = c.x; x <= c.x + c.w; x += 60) ctx.quadraticCurveTo(x + 30, c.y + 22, x + 60, c.y + 8);
@@ -1018,23 +896,23 @@ function desenhaCena(t) {
       ctx.fillStyle = cores[i % 5]; ctx.beginPath(); ctx.arc(x, yy, 4.5, 0, 7); ctx.fill(); ctx.restore();
     }
   }
-  // decoraçêo nível 1: plantas nas pontas do balcêo (atrás dos clientes)
+  // decoração nível 1: plantas nas pontas do balcão (atrás dos clientes)
   if (dec >= 1) { const s = clamp(c.h / 320, 0.6, 1); desenhaPlanta(c.x + 20 * s, L.balcaoY - 4, s); desenhaPlanta(c.x + c.w - 20 * s, L.balcaoY - 4, s); }
   if (!J) return;
-  // clientes (atrás do balcêo)
+  // clientes (atrás do balcão)
   L.slots.forEach((s, i) => {
     const cl = J.clientes[i];
     if (cl) desenhaCliente(cl, s, i === J.sel, t);
     else { ctx.fillStyle = "#9a341288"; ctx.font = "700 13px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.fillText("próximo cliente…", s.x, L.balcaoY - 30); }
   });
-  // balcêo de madeira
+  // balcão de madeira
   const by = L.balcaoY;
   ctx.fillStyle = CONFIG.cores.balcao; ctx.fillRect(c.x, by, c.w, c.y + c.h - by);
   ctx.strokeStyle = "#78350f"; ctx.lineWidth = 2;
   for (let x = c.x + 30; x < c.x + c.w; x += 60) { ctx.beginPath(); ctx.moveTo(x, by + 6); ctx.lineTo(x, c.y + c.h); ctx.stroke(); }
   ctx.fillStyle = CONFIG.cores.balcaoTopo; ctx.fillRect(c.x, by - 5, c.w, 10);
   ctx.strokeStyle = CONTORNO; ctx.lineWidth = 2; ctx.strokeRect(c.x - 2, by - 5, c.w + 4, 10);
-  // barra de paciência de cada cliente (na frente do balcêo)
+  // barra de paciência de cada cliente (na frente do balcão)
   L.slots.forEach((s, i) => {
     const cl = J.clientes[i]; if (!valido(cl)) return;
     const f = clamp(cl.pac / cl.pacMax, 0, 1), bw = s.w * 0.6, bx = s.x - bw / 2, yy = by + 12;
@@ -1087,7 +965,7 @@ function desenhaDespensa(t) {
   const d = L.despensa, prato = pratoAtual(), cl = J && J.clientes[J.sel];
   ctx.fillStyle = CONFIG.cores.despensa; ctx.fillRect(d.x, d.y, d.w, d.h);
   ctx.fillStyle = "#a1a1aa"; ctx.font = "700 13px system-ui,sans-serif"; ctx.textAlign = "left";
-  ctx.fillText(`Ingredientes · ${prato.nome} — toque na ordem do balêo`, d.x + 10, d.y + 17, d.w - 20);
+  ctx.fillText(`Ingredientes · ${prato.nome} — toque na ordem do balão`, d.x + 10, d.y + 17, d.w - 20);
   // dica para quem está começando: o próximo ingrediente certo brilha
   const proximo = J && J.nivel <= CONFIG.dicaAteNivel && valido(cl) ? cl.pedido[cl.montado.length + cl.fila] : null;
   for (const g of L.ingr) {
@@ -1138,13 +1016,13 @@ function telaInicio() {
   rodando = false;
   const nv = salvo.nivel || 1;
   tela(`<h1>🍔 ${CONFIG.titulo}</h1>
-    <p>Os clientes pedem no <b>balêo</b>. Toque nos <b>ingredientes na ordem</b> para montar o prato na bandeja e toque em <b>ENTREGAR</b>.
+    <p>Os clientes pedem no <b>balão</b>. Toque nos <b>ingredientes na ordem</b> para montar o prato na bandeja e toque em <b>ENTREGAR</b>.
     Quanto mais rápido, maior a <b>gorjeta</b>!</p>
     <p style="font-size:14px">Hambúrguer → pizza → açaí → pastel → sushi: cada nível traz ingrediente novo.<br>
     PC: teclas <b>1–9</b> = ingredientes · <b>Enter</b> = entregar · <b>Backspace</b> = limpar · <b>←/→</b> = trocar cliente · <b>U</b> = loja</p>
     <span class="nv">⭐ Nível ${nv}${salvo.recorde ? ` · Recorde 🪙 ${salvo.recorde}` : ""}</span>
     <div class="linha"><button class="btn" onclick="novaPartida()">▶ Jogar</button>
-    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versêo</button></div>
+    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versão</button></div>
     ${nv > 1 ? `<p style="font-size:12px;margin-top:10px"><a href="#" style="color:#a1a1aa" onclick="recomeca();return false">recomeçar do nível 1</a></p>` : ""}
     <p style="font-size:12px;color:#888;margin-top:10px">Fábrica de Jogos ARCKHÉ · v${VERSAO}</p>`);
 }
@@ -1176,22 +1054,22 @@ function fimDoDia() {
     <p><span class="nv">⭐ Nível ${J.nivel} · +${J.xpPartida} XP</span></p>
     <p>${novo ? "⭐ Novo recorde seu!" : `Seu recorde: 🪙 ${salvo.recorde || 0}`}</p>
     <div class="linha"><button class="btn" onclick="novaPartida()">↻ Jogar de novo</button>
-    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versêo</button></div>`);
+    <button class="btn sec" onclick="telaCriar()">🛠️ Criar a minha versão</button></div>`);
 }
 function telaCriar() {
   rodando = false; pausado = false;
-  tela(`<h1>🛠️ Crie a sua versêo</h1>
+  tela(`<h1>🛠️ Crie a sua versão</h1>
     <p><b>1.</b> Baixe este jogo (é um arquivo só).<br>
     <b>2.</b> Abra o arquivo num editor de texto e mude o <b>CONFIG</b> no topo: <b>ingredientes</b>, <b>cardápios</b>, preços, paciência dos clientes, <b>melhorias</b> e <b>missões</b>.<br>
     <b>3.</b> Quer mais? Cole o arquivo numa IA (ChatGPT, Gemini, Claude) e peça, por exemplo:</p>
     <pre>Neste jogo, crie o cardápio "Tapioca" no nível 4,
 com os ingredientes goma, coco, queijo e presunto,
 cada um desenhado no canvas como os outros.
-Crie também a missêo "Faça 3 tapiocas".
+Crie também a missão "Faça 3 tapiocas".
 Explique o que você mudou.</pre>
     <div class="linha"><button class="btn" onclick="baixar()">⬇ Baixar o jogo</button>
     <button class="btn sec" onclick="telaInicio()">Voltar</button></div>
-    <p style="font-size:13px">Aprenda a criar jogos com IA, de graça, no <b>ARCKHÉ AI</b>.</p>`);
+    <p style="font-size:13px">Aprenda a criar jogos com IA, de graça, no <b>Arckhé</b>.</p>`);
 }
 function baixar() {
   const blob = new Blob([FONTE_HTML], { type: "text/html" });
@@ -1209,7 +1087,45 @@ window.jogo = {
 };
 
 if (DEMO) novaPartida(); else telaInicio();
-requestAnimationFrame(laco);
-</script>
-</body>
-</html>
+requestAnimationFrame(laco); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
