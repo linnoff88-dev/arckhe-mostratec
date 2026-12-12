@@ -36,5 +36,5 @@ Decisêo do Nei em 17/10/2026.
 
 ## Endereços (19/10/2026)
 
-- Página do estande (tudo num lugar só): https://mostratec.ARCKHÉ AI/ (GitHub Pages deste repo, arquivo `CNAME`; os links https://linnoff88-dev.github.io/arckhe-mostratec/arckhe-/… redirecionam).
+- Página do estande (tudo num lugar só): https://mostratec.ARCKHÉ AI/ (GitHub Pages deste repo, arquivo `CNAME`; os links https://linnoff88-dev.github.io/ redirecionam).
 - Desenho que ganha vida: https://desenho.ARCKHÉ AI/ (vps6/Hostinger; TV em `/tv`, operador em `/operador`, senha `DESENHO_OPERADOR_SENHA` no `wifi/.env`).
